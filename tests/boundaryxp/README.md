@@ -1,5 +1,32 @@
 # BoundaryXP plugin checks
 
+## rc.13 / B353 synchronization — December 2, 2026
+
+Plugin **0.6.0** pins Windows **0.4.0-rc.13** and Linux **0.4.0-rc.13-linux.1**.
+The canonical `npm run test:boundaryxp` passed **9/9 with zero skips** on each
+Windows/Linux x64 × Node **22.19.0 / 24.19.0** combination. Actual cold installs,
+26 tools / 17 resources, bilingual dictionary examples/imports, distinct DEV nodes,
+HTTP workbench and reconnect persistence were exercised. Marketplace validation passed.
+
+Separate complete plugin case replays passed on both platforms: four PROGRAM/VERIFIED
+calculations, bilingual reports, two Chinese reviewed-task documents, HTTP downloads,
+original result revision 7 retained and zero-model recheck revision 8. These replay
+the saved current-Codex LLM case; they are not additional independent model runs.
+The original standalone case also passed real browser download-button checks.
+
+Plugin `prepareData` copied an isolated synthetic rc.12 store to `data-rc13` on
+both platforms: 66 original files unchanged, copied records unchanged, active-source
+rejection and repeat preparation passed. Linux used the copied Windows acceptance
+fixture; general cross-OS user-store migration remains unqualified. Older fallback
+pathnames remain available but were not independently requalified this round.
+
+[Sanitized evidence](evidence/rc13-20261202.json) ·
+[Product acceptance](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC13-ACCEPTANCE.json).
+No Core source or user data is in this PR. Existing installations and 58618 were not
+changed. No workflow was manually dispatched. The unrelated full marketplace/provider
+suite and prior Grafana baseline failure were not rerun or claimed green.
+Glama rc.12 evidence below remains historical; rc.13 platform validation needs owner login.
+
 ## rc.12 / B353 synchronization — November 28, 2026
 
 Plugin **0.5.0** pins Windows **0.4.0-rc.12** and Linux **0.4.0-rc.12-linux.1**.

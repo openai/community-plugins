@@ -21,7 +21,7 @@ test('cold packaged install, actual native tools, multiple DEV tasks and persist
     await client.connect();
     const tools = (await client.request('tools/list')).tools;
     const resources = (await client.request('resources/list')).resources;
-    assert.equal(tools.length,21); assert.equal(resources.length,17);
+    assert.equal(tools.length,26); assert.equal(resources.length,17);
     receipt.tools=tools.length; receipt.resources=resources.length;
     for (const language of ['en','zh-CN']) {
       const caps = await client.call('bx_capabilities',{language,help_topic:'tools'});
