@@ -1,0 +1,31 @@
+{
+  "name": "long-task-runbook",
+  "version": "0.4.0",
+  "description": "Resume interrupted agent tasks from checkpoints and verify deliverables before marking work complete.",
+  "author": {
+    "name": "Ethereal-Space-one"
+  },
+  "repository": "https://github.com/Ethereal-Space-one/long-task-runbook",
+  "homepage": "https://github.com/Ethereal-Space-one/long-task-runbook",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Long Task Runbook",
+    "shortDescription": "Resume long agent tasks",
+    "longDescription": "Preserve checkpoints, hand off active work, and verify the deliverables of long-running tasks. Resume from the last confirmed step without redoing work or treating a stale result as proof.",
+    "developerName": "Ethereal-Space-one",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Ethereal-Space-one/long-task-runbook",
+    "supportURL": "https://github.com/Ethereal-Space-one/long-task-runbook/issues",
+    "logo": "./Assets/icon.svg",
+    "composerIcon": "./Assets/icon.svg",
+    "defaultPrompt": [
+      "Organize this multi-step task into checkpoints and define what will count as done.",
+      "Resume from this handoff and verify which work is already complete."
+    ]
+  },
+  "skills": "./skills/"
+}
