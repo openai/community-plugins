@@ -6,7 +6,7 @@
 
 ## Use the installed plugin on your own design
 
-The [product workflow](../../../../plugins/physical-engineering/references/product-workflow.md) starts in an empty project. The downloads below preserve the exact revisions shown on screen.
+The [product workflow](../../../../plugins/physical-engineering/references/product-workflow.md) covers both new designs and changes to existing projects. For another CAD or board editor, see [what to exchange](../../../../plugins/physical-engineering/references/tool-exchange.md). The downloads below preserve the revisions shown on screen.
 
 | In the film | How to do it on another project |
 | --- | --- |

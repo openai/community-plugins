@@ -42,7 +42,7 @@ the coordinates and references with those in your own sheet. Save as
 ```
 
 ```sh
-python3 "$PE_PLUGIN/scripts/circuit.py" wire input/probe.kicad_pro wire.json wired
+python3.14 "$PE_PLUGIN/scripts/circuit.py" wire input/probe.kicad_pro wire.json wired
 ```
 
 List **every** intended reference and pin number, including any pull resistor.
@@ -89,18 +89,23 @@ electrical requirement and board rules. For example, if those pads are at
 }
 ```
 
-```sh
-python3 "$PE_PLUGIN/scripts/circuit.py" route wired/project/probe.kicad_pro route.json routed
-```
-
 The exact board net name includes the leading slash for this local label.
 Both the schematic and board must identify the same two contacts. The first
 and last points must match the respective pad positions on one open connection
 in native DRC. The command adds only the specified segments. It checks schematic
 parity before and after, requires that exact open to disappear, preserves
 unrelated opens and rejects new reported violations. Existing findings can
-remain. Review the counts in `routed/reports/manifest.json`, the native reports
-and the highlighted copper in `routed/project/probe.kicad_pro`.
+remain. Review the counts in `reports/manifest.json` inside your selected
+output directory, the native reports and the highlighted copper in the saved project.
+
+Choose one routing command. To save filled zones with KiCad 9, skip to
+[Refill copper zones](#refill-copper-zones). Otherwise run the command below.
+Keep the same shell for the final checks and stop on any command failure.
+
+```sh
+python3.14 "$PE_PLUGIN/scripts/circuit.py" route wired/project/probe.kicad_pro route.json routed
+project=routed/project/probe.kicad_pro
+```
 
 ## Refill copper zones
 
@@ -111,10 +116,11 @@ KiCad 9 package, check `/usr/bin/python3` for the module. Verify the version
 matches `kicad-cli version`.
 
 ```sh
-export PE_KICAD_PYTHON=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3
+export PE_KICAD_PYTHON=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 "$PE_KICAD_PYTHON" -I -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
-python3 "$PE_PLUGIN/scripts/circuit.py" route wired/project/probe.kicad_pro route.json routed-filled \
+python3.14 "$PE_PLUGIN/scripts/circuit.py" route wired/project/probe.kicad_pro route.json routed-filled \
   --pcbnew-python "$PE_KICAD_PYTHON"
+project=routed-filled/project/probe.kicad_pro
 ```
 
 Use only a trusted interpreter. The helper runs it in isolated mode and
@@ -123,7 +129,6 @@ copper zones, saves the working board and reopens it to check the fills. Use
 PCB Editor for copper zones embedded in footprints. KiCad may normalize board
 formatting. The input and project settings remain intact.
 `reports/manifest.json` records both saved board hashes and filled zone IDs.
-Use `routed-filled/project` for the remaining review if you chose this path.
 
 Without that option, a CLI supporting `--refill-zones` refreshes copper in
 memory for both checks. The saved board can still contain stale fills, so
@@ -134,16 +139,17 @@ allow a draft with `--allow-pending-refill`. Both paths require you to
 
 ## Close the review
 
-Check the enabled rules, exclusions, current paths, reference planes, edge
-clearance, footprint orientation and mechanical fit. Finish remaining routing.
-Run independent checks on the saved revision and inspect the manufacturing
-outputs using [the board guide](board-design.md).
+Finish routing in the selected project. Review rules, exclusions, return paths,
+edge clearance, footprint orientation and mechanical fit. Refill any zones
+and save after the last edit. If you made another copy or opened a new shell,
+set `project` to the final saved `.kicad_pro` before checking and exporting it.
 
 ```sh
-python3 "$PE_PLUGIN/scripts/board.py" verify routed/project/probe.kicad_pro checks
-python3 "$PE_PLUGIN/scripts/board.py" export routed/project/probe.kicad_pro fabrication
+python3.14 "$PE_PLUGIN/scripts/board.py" verify "$project" checks
+python3.14 "$PE_PLUGIN/scripts/board.py" export "$project" fabrication --step
 ```
 
+Inspect the [manufacturing files and populated STEP](board-design.md).
 Keep the plan, original sheet or board and native reports alongside the
 working copy. A passing connection check establishes the reported connectivity
 under the project rules. Electrical performance and hardware behavior still

@@ -1,86 +1,47 @@
 ---
 name: engineer-subsystem
-description: Design mechanical parts and complete assemblies from a brief. Author native KiCad circuits and layouts, test populated board fit, revise printable parts and trace a sourced BOM to fabrication files.
+description: Design or revise hardware across mechanical CAD and PCB layout. Start with a brief, existing native project or STEP models. Use for editable parts, assemblies, KiCad circuits and measured fit.
 ---
 
 # Engineer a subsystem
 
-## Design a complete assembly
+Start with the user's design decision. Identify existing sources and the tool that owns each one. Keep native projects editable. Work on copies or new revisions and preserve unrelated edits. Use only the steps the task needs.
 
-Set `PE_PLUGIN` to the absolute installed plugin root, two directories above this skill directory. Work in the user's project directory. Follow the [assembly guide](../../references/assembly-designs.md) to prepare the pinned runtime once.
+Set `PE_PLUGIN` to the installed root, two directories above this skill directory. Write outputs in the user's workspace. Consult the [brief](../../references/brief-template.md) and [workflow](../../references/product-workflow.md). Resolve missing information from files and drawings first. Ask when ambiguity changes the design or acceptance criteria. Record provisional assumptions.
 
-For a new design, start with an empty recipe directory. Establish the parts, interfaces and acceptance limits with the user. Author the CAD generator, inspection requirements, parts catalog, board notes and handoff described in the guide. Cite manufacturer dimensions, distinguish measurements from assumptions, and include any native board sources with their provenance. Then build into a fresh directory.
+## Choose the shortest useful path
 
-```sh
-python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build "$PWD/my-design" "$PWD/first-take"
-python3 "$PE_PLUGIN/scripts/engineering.py" assembly-verify "$PWD/first-take"
-```
+- **Existing hardware files.** Follow the [exchange guide](../../references/tool-exchange.md). Respect the requested editor. Use available authorized native tools, or ask for the specific saved revision and exports needed. For FreeCAD, Onshape, Altium Designer and other editors, the packaged fit path takes solid STEP. Preserve native history, configuration and installation datums. Never imply a change to an external document from a local export.
+- **Fit only.** Inspect unfamiliar exports with `engineering.py inspect-step FILE`. Resolve incomplete models with the owning designer. Use [assembly-fit](../../references/fit.md) on the two installed solids with an explicit clearance requirement. Save the measured gap, closest points and any interference. No assembly recipe is required.
+- **A board.** Use [KiCad circuit tools](../../references/circuit-authoring.md) for supported wiring and explicit routes. Keep the placed and routed revisions. [Check and export](../../references/board-design.md) using matching native tools. For other editors preserve native reports and supplied files. A purchased module can enter directly through its drawing and model.
+- **A new assembly.** Write a [general recipe](../../references/assembly-designs.md) with the project's own geometry, placements, limits and catalog. Use the [imported display](../../references/imported-assembly.md) for external solids or [slot gauge](../../references/new-assembly.md) for an empty project. Only copy an example when requested. `assembly-init` copies a complete recipe.
+- **A single solid.** Follow the [custom part contract](../../references/custom-part.md). Use the study commands below.
+- **Supporting files from analysis, PLM or sourcing.** Use the user's approved tools and selected data. Preserve raw exports, explicit column mappings, configuration, units, date and assumptions. Review custom scripts before execution. When an external result matters, use `scripts/exchange.py record` to tie it to the actual inputs after producing or reviewing it. Recheck after edits. Map the installed items into the [purchasing workbook](../../references/procurement.md) if needed.
 
-For a product with electronics, follow [the integrated workflow](../../references/product-workflow.md). Start from the interfaces, selected components and constraints. Use the [native circuit tools](../../references/circuit-authoring.md) for editable wiring and routing, then [check and export the board](../../references/board-design.md). Inspect the real populated STEP in the installed pose using [assembly-fit](../../references/fit.md). Keep each failed candidate and measure the revision against the original limits. Trace the exact parts into the [purchasing workbook](../../references/procurement.md). Keep quotes local until the user authorizes disclosure.
+## Build and revise
 
-Open the generated viewer and return the editable CAD, BOM, native sources and measured results. Distinguish a fresh design, a rebuild and a saved router replay. Use the same workflow on an unrelated product without borrowing example dimensions.
+For a new product, identify the constraint most likely to change the architecture. Estimate it early, compare feasible options where useful and show the tradeoff. For an existing product, establish the as-designed revision and any known as-built differences. Keep a baseline for comparison.
 
-Use a reference when the user requests one. The following are independent starting points. The first two copy editable examples. The last builds the supplied [Whoop 65](../../references/whoop-65.md) unchanged.
+For CAD work, set `PE_RUNTIME` and prepare the [pinned runtime](../../references/assembly-designs.md#prepare-the-runtime-once) once. Review received executable code. Set axes, limits, tolerances and the source of each critical dimension before modeling. Keep estimated envelopes identifiable. Check at least one asymmetric feature and any missing package bodies.
 
-```sh
-python3 "$PE_PLUGIN/scripts/engineering.py" assembly-init "$PWD/enclosure" --from sensor-enclosure
-python3 "$PE_PLUGIN/scripts/engineering.py" assembly-init "$PWD/aircraft" --from whoop-65
-python3 "$PE_PLUGIN/scripts/engineering.py" whoop-demo "$PWD/Whoop 65"
-```
-
-## Design a single part or the two-part module
-
-Use the following study workflow for a custom mechanical part or the two-part drone module.
-Read [the brief](../../references/brief-template.md) and
-[compatibility](../../references/compatibility.md). Set `PE_PLUGIN` as above, and
-set `PE_STUDY` to the absolute study directory. Export `PE_RUNTIME` for the study commands.
+For a multi-part design, keep selected external files in `inputs/`, board projects in `boards/` and the editable generator in `geometry/`. Review all attachments and set `"include_inputs": true` if the recipe uses `inputs/`. Declare installed occurrences and checks in `assembly.json`. Include unsupported requirements and how to assess them in `handoff.md`. Build in a fresh directory.
 
 ```sh
-export PE_RUNTIME="${PE_RUNTIME:-$HOME/.cache/physical-engineering/runtime}"
+python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build my-design delivery-a
+python3 "$PE_PLUGIN/scripts/engineering.py" assembly-verify delivery-a
 ```
 
-## Establish the study
+For an existing single-part study, run `resume` first. Its `study.json` identifies the active requirements and selected run. For a new study, use an empty destination. Supply the project's validated requirements and implement them in `src/model.py`. Keep the brief in `src/brief.md`.
 
-1. Resolve the user's goal, interfaces, material assumptions and acceptance
-   limits. Record unresolved requirements. Choose `mechanical-part` for a custom
-   single-solid part with supported measurements, or `drone-module` only for the
-   two-part example. Do not force a new project into the drone dimensions.
-2. Use `python3 "$PE_PLUGIN/scripts/engineering.py" --help`. New studies need an
-   empty directory. Resume existing studies with `python3 "$PE_PLUGIN/scripts/engineering.py" resume "$PE_STUDY"`. `study.json`
-   is authoritative and `context.md` is a generated summary.
-3. Check Python 3.14 and `PE_RUNTIME`. If needed, explain the dependency download
-   and use `python3 "$PE_PLUGIN/scripts/engineering.py" setup --runtime "$PE_RUNTIME"` in an authorized location. Preserve existing CAD
-   installations and respect host permissions.
-4. For a custom part, follow the [model and requirements contract](../../references/custom-part.md),
-   then run `python3 "$PE_PLUGIN/scripts/engineering.py" init "$PE_STUDY" --profile mechanical-part --requirements "$PWD/requirements.json"`. Omitting
-   the file provides a sensor plate starter. Save the functional brief and
-   unresolved requirements in `src/brief.md` so handoffs retain them. Use `python3 "$PE_PLUGIN/scripts/engineering.py" init "$PE_STUDY" --profile drone-module`
-   for the [drone brief](../../references/drone-brief.md).
+```sh
+python3 "$PE_PLUGIN/scripts/engineering.py" init my-part --requirements requirements.json
+# Author the model before building.
+python3 "$PE_PLUGIN/scripts/engineering.py" build my-part
+python3 "$PE_PLUGIN/scripts/engineering.py" verify my-part
+```
 
-## Author and revise
+New studies default to `mechanical-part`. Omitting requirements starts a sensor plate. For an agreed change, use `change my-part --requirements revised.json --reason "…"` and verify the existing geometry first. Only use the specialized [tray study](../../references/session-guide.md) or [Whoop assembly](../../references/whoop-65.md) when requested.
 
-Implement the accepted brief in the study's `src/model.py` and export source.
-The generic starter constructs a plate; replace it for another shape. Keep its
-export contract. Use the separately installed Text-to-CAD authoring/viewing
-capabilities for CAD work. Inspect externally supplied Python before execution.
+Check how parts are assembled, used and serviced. When parts move, check their travel. The [Pip example](../../references/pip/README.md) checks a populated controller’s insertion path and a moving blade near a second board. Keep tolerance and travel assumptions explicit. When an interface fails, keep the original result. Revise the owning feature and rerun the same check. Never weaken limits or edit a checker to obtain a pass. Trace dependent analyses, parts, exports and quotes. Distinguish authored work, imported files, replays and operations still needed in another tool.
 
-Run `python3 "$PE_PLUGIN/scripts/engineering.py" build "$PE_STUDY"`, then use `verify-engineering-design`. Model declarations and
-rendered appearance are not acceptance measurements. A property unsupported by
-the checker needs a separate measurement method; retain it as unresolved.
-
-For a custom part, save revised requirements, set `REASON` to the reason for the change and run
-`python3 "$PE_PLUGIN/scripts/engineering.py" change "$PE_STUDY" --requirements "$PWD/revised-brief.json" --reason "$REASON"`. For the drone example, use
-`--battery B` or `--frame-pitch-x 110`. Never edit the installed checker or weaken
-acceptance limits to make geometry pass. A changed requirement does not update
-old geometry: verify it first, retain the actual result, then revise and build.
-
-Keep failed runs. Routine repairs within the brief need no further approval;
-conflicting requirements need an explicit decision before alteration. Record
-real interventions; unknown usage or cost stays unknown.
-
-## Return
-
-Summarize the selected profile/run, requirement revision, measured results and
-next action. Show the actual CAD view when available. Use
-`prepare-engineering-handoff` to regenerate deliveries. Distinguish the measured
-geometry from unresolved manufacturing, structural and other physical checks.
+Show the editable sources, actual view or measurement, revision and next decision. Use `verify-engineering-design` for independent checks and `prepare-engineering-handoff` for a reproducible delivery. Keep uploads, external messages, PLM writes and purchases within explicit authorization.

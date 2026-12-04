@@ -30,6 +30,7 @@ from scipy.spatial.transform import Rotation
 sys.dont_write_bytecode = True
 import verify_geometry as geometry
 import assembly_fit
+from engineering import digest
 
 
 def numbers(values):
@@ -332,7 +333,7 @@ def verify(folder, recipe):
         path = folder / name
         if not path.is_file() or path.is_symlink() or folder.resolve() not in path.resolve().parents:
             raise ValueError(f"Expected regular exported file {name}")
-        report["inputs"][name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        report["inputs"][name] = digest(path)
         return path
 
     def check(name, passed, actual, expected):
@@ -437,7 +438,7 @@ def verify(folder, recipe):
             lo, hi = gap["min_mm"], gap["max_mm"]
             if a == b or not all(math.isfinite(v) for v in (lo, hi)) or not 0 < lo <= hi:
                 raise ValueError("Gap checks require distinct parts and positive ordered limits")
-            clearance = parts[a].distance_to(parts[b])
+            clearance = assembly_fit.installed_gap(parts, a, b)
             check("gap-" + gap["id"], lo <= clearance <= hi,
                   {"nodes": [a, b], "measured_mm": round(clearance, 4)}, {"min_mm": lo, "max_mm": hi})
         fit_ids = set()

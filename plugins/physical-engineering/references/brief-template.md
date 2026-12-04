@@ -1,25 +1,21 @@
 # Engineering brief
 
-Record requirements before authoring geometry. Use the `mechanical-part` profile
-for a single solid with supported measurements, or the `drone-module` profile for
-its specialized assembly. The [custom-part guide](custom-part.md) defines the
-first contract; the [drone brief](drone-brief.md) defines the example.
+Start with the decision the next engineer needs to make. Fill in the fields that affect it. Keep unknowns visible.
 
-| Field | Record |
+| Question | What to record |
 | --- | --- |
-| Purpose | What the part must do and where it is installed |
-| Interfaces | Mating parts, axes, positions, hole sizes and permitted movement |
-| Shape and space | Required dimensions, datum, maximum envelope and keepouts |
-| Materials/process | Material assumption, density, process and unresolved manufacturing choices |
-| Acceptance | Each measured property, limit, units and tolerance |
-| Unmeasured requirements | Strength, minimum wall, retention, thermal or other requirements needing a separate method |
-| Deliverables | Editable source, STEP/STL, measured report, BOM and rebuild instructions; drawings where supported |
-| Change | What changed, why, and which requirements remain fixed |
+| What are we deciding? | Intended use, proposed change, what must stay fixed and who needs the result. |
+| Which design? | Item IDs, revision, configuration, native editor or PLM record, selected export and source date. |
+| What meets what? | Datums, axes, units, installed transforms, intentional contacts, travel, service access and keepouts. |
+| What counts as passing? | For each requirement, name the property, limit, tolerance, operating conditions, method and evidence file. |
+| What assumptions matter? | Drawing vs measurement vs estimate, missing models, material and process, loads, environment and uncertainty. |
+| What else depends on this? | Circuits, analyses, scripts, suppliers, approved alternates, build quantity and tests affected by a revision. |
+| What should travel? | Editable source, exchange formats, reports, BOM and rebuild instructions. Identify private files, allowed recipients and decisions that need approval. |
 
-Translate supported requirements into the profile's JSON contract. Keep the
-human brief in `src/brief.md` so source snapshots and handoffs retain it. Do not silently drop unsupported requirements
-or label a geometry pass as whole-design acceptance. If requirements conflict,
-record the conflict and obtain a decision before changing acceptance limits.
+## Example brief
 
-Each accepted change gets a new revision and a reason through the CLI. Measure
-the existing geometry first, preserve the result, then revise source and rebuild.
+> A technician must replace a plant monitor battery without disturbing the probe. Keep the existing mounting holes. Compare a removable cover with a sliding tray. Show the removal path with the cables installed. The battery must last 30 days between changes. Use the measured current profile if available and label any estimate. Recommend a prototype, list the parts that change and give me a bench test for each unresolved requirement.
+
+The [battery exercise](tool-exchange.md#keep-an-export-or-analysis-tied-to-its-inputs) shows how firmware timing can change that mechanical decision. Ventilation, condensation and reading accuracy need separate tests.
+
+Use the [exchange guide](tool-exchange.md) to record inputs and outputs. For [assemblies](assembly-designs.md), put measured limits in `assembly.json` and decisions in `handoff.md`. For a [single-part study](custom-part.md), put supported checks in the requirements JSON and save the human brief in `src/brief.md`. When requirements change, preserve the original result and measure the old geometry against the new limits before revising it.

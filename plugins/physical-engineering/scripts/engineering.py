@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resumable, independently measured CAD studies with preserved requirement revisions."""
+"""Measure fit between STEP exports, build assemblies and track mechanical design revisions."""
 from __future__ import annotations
 
 import argparse
@@ -22,8 +22,8 @@ import uuid
 sys.dont_write_bytecode = True
 
 PACKAGE = Path(__file__).resolve().parents[1]
-FIXTURE = PACKAGE / 'fixtures' / 'drone-module'
-PROFILES = {'drone-module': 'drone-module', 'mechanical-part': 'sensor-plate'}
+DEFAULT_PROFILE = 'mechanical-part'
+PROFILES = {'mechanical-part': 'sensor-plate', 'drone-module': 'drone-module'}
 SCHEMA = 1
 
 
@@ -50,7 +50,11 @@ def write_json(path, data):
 
 
 def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    result = hashlib.sha256()
+    with Path(path).open('rb') as source:
+        while chunk := source.read(1024 * 1024):
+            result.update(chunk)
+    return result.hexdigest()
 
 
 def relative(root, name):
@@ -125,7 +129,7 @@ def validate_requirements(profile, requirements):
         from verify_mechanical import validate_requirements as validate
         validate(requirements)
         return
-    expected = read_json(FIXTURE / 'requirements.json')
+    expected = read_json(PACKAGE / 'fixtures' / PROFILES[profile] / 'requirements.json')
     battery = requirements['battery']['selected']
     pitch = requirements['frame']['pitch_mm'][0]
     if battery not in ('A', 'B') or pitch not in (100, 110):
@@ -205,7 +209,7 @@ def writer(root):
         lock.unlink(missing_ok=True)
 
 
-def initialize(root, requirements=None, revision='R001', source=None, name='Engineering study', profile='drone-module'):
+def initialize(root, requirements=None, revision='R001', source=None, name='Engineering study', profile=DEFAULT_PROFILE):
     if root.is_symlink():
         raise Refused('Study directory may not be a symlink')
     if root.exists() and any(root.iterdir()):
@@ -274,7 +278,7 @@ def check_source(root, run):
         raise Refused('Editable source changed after its export; build again before verify or handoff')
 
 
-def run_checks(runtime, state_root, run, stages=None, profile='drone-module'):
+def run_checks(runtime, state_root, run, stages=None, *, profile):
     from cad_backend import run_cad
     output = relative(run, 'checks.json')
     if output.exists():
@@ -452,7 +456,7 @@ def check_drawing(run, revision, checks, runtime=None, stages=None):
             dimension(r'DECK THICKNESS: ' + number + r' MM', [walls['bridge_deck']], 'deck thickness')
 
 
-def report(run, revision, checks, profile='drone-module'):
+def report(run, revision, checks, *, profile):
     lines = ['# Measured design report', '', f'Requirement revision: {revision}', f"Result: **{checks['status'].upper()}**", '',
              '| Check | Result | Measured |', '|---|---|---|']
     for item in checks.get('checks', []):
@@ -466,7 +470,7 @@ def report(run, revision, checks, profile='drone-module'):
     (run / 'report.md').write_text('\n'.join(lines))
 
 
-def make_bom(run, revision, checks, profile='drone-module'):
+def make_bom(run, revision, checks, *, profile):
     import csv
     parts = checks.get('measurements', {}).get('parts', {})
     req = read_json(run / 'requirements.json')
@@ -707,6 +711,7 @@ def reproduce(bundle, destination, runtime):
     if receipt['package_hashes'] != package_hashes():
         raise Refused('Use the reproduction script delivered inside this bundle')
     requirements = read_json(bundle / 'requirements.json')
+    # Handoffs predating the fixture field only supported the two-part demo.
     profile = receipt.get('fixture', 'drone-module')
     initialize(destination, requirements, receipt['requirement_revision'], bundle / 'src',
                'Reproduced subsystem', profile=profile)
@@ -750,11 +755,22 @@ def setup(value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
+        'For revision checks across tools see exchange.py --help. '
         'For editable KiCad circuits see circuit.py --help. '
         'For native board checks and manufacturing exports see board.py --help.'))
     commands = parser.add_subparsers(dest='command', required=True)
-    for name in ('setup', 'init', 'resume', 'change', 'build', 'verify', 'handoff', 'reproduce'):
-        sub = commands.add_parser(name)
+    studies = {
+        'setup': 'Install the pinned CAD runtime',
+        'init': 'Start a single-part study or select an example profile',
+        'resume': 'Read the saved requirements, revisions and runs of a study',
+        'change': 'Revise requirements while preserving the previous geometry',
+        'build': 'Build a study from editable source and measure the exports',
+        'verify': 'Check existing exports against the active requirements',
+        'handoff': 'Regenerate and package a passing study with its source and checks',
+        'reproduce': 'Rebuild a study handoff in a fresh directory and compare the results',
+    }
+    for name, help_text in studies.items():
+        sub = commands.add_parser(name, help=help_text, description=help_text)
         sub.add_argument('--runtime', default=os.environ.get('PE_RUNTIME'))
         if name == 'reproduce':
             sub.add_argument('bundle')
@@ -763,26 +779,38 @@ def main(argv=None):
             sub.add_argument('study')
         if name == 'init':
             sub.add_argument('--name', default='Engineering study')
-            sub.add_argument('--profile', choices=tuple(PROFILES), default='drone-module')
-            sub.add_argument('--requirements', help='Accepted mechanical requirements JSON; defaults to the sensor-plate starter')
+            sub.add_argument('--profile', choices=tuple(PROFILES), default=DEFAULT_PROFILE,
+                             help='Use %(default)s (default) for a custom solid or drone-module for the tray and bridge example')
+            sub.add_argument('--requirements', help='Mechanical-part requirements JSON. Without it, start with the sensor plate. Edit src/model.py to implement your design.')
         if name == 'change':
             sub.add_argument('--requirements', help='New mechanical requirements JSON, preserved as a revision')
-            sub.add_argument('--battery', choices=('A', 'B'))
-            sub.add_argument('--frame-pitch-x', type=int, choices=(100, 110))
+            sub.add_argument('--battery', choices=('A', 'B'), help='Battery variant for the drone-module example')
+            sub.add_argument('--frame-pitch-x', type=int, choices=(100, 110), help='Mount spacing in mm for the drone-module example')
             sub.add_argument('--reason', required=True)
     starter = commands.add_parser('assembly-init', help='Copy an editable assembly design into a new directory')
     starter.add_argument('directory')
-    starter.add_argument('--from', dest='template', choices=('sensor-enclosure', 'whoop-65'), default='sensor-enclosure')
-    fit = commands.add_parser('assembly-fit', help='Measure two STEP exports in their installed poses and save the interference geometry')
-    fit.add_argument('fixed')
-    fit.add_argument('moving')
-    fit.add_argument('directory')
-    fit.add_argument('--min-mm', type=float, required=True)
-    fit.add_argument('--translate-mm', type=float, nargs=3, default=[0, 0, 0])
-    fit.add_argument('--rotate-deg', type=float, nargs=3, default=[0, 0, 0])
-    fit.add_argument('--sweep-radius-mm', type=float)
-    fit.add_argument('--radial-play-mm', type=float, default=0)
-    fit.add_argument('--axial-play-mm', type=float, default=0)
+    starter.add_argument('--from', dest='template', choices=('sensor-enclosure', 'whoop-65'), default='sensor-enclosure',
+                         help='Example recipe to copy (default: %(default)s)')
+    inventory = commands.add_parser('inspect-step', help='List placed STEP occurrences and flag unsuitable fit geometry',
+                                    description='Print the file hash, occurrence names, solid counts and placed bounds in mm. '
+                                    'Check missing packages against the parts list separately.')
+    inventory.add_argument('file', help='STEP export to inspect without editing')
+    inventory.add_argument('--runtime', default=os.environ.get('PE_RUNTIME') or
+                           str(Path.home() / '.cache' / 'physical-engineering' / 'runtime'))
+    fit = commands.add_parser('assembly-fit', help='Measure two STEP exports in their installed poses',
+                              description='Check clearance directly between two solid STEP exports. '
+                              'The report records both file hashes, placement, nearest points and any interference.')
+    fit.add_argument('fixed', help='Reference STEP in assembly coordinates')
+    fit.add_argument('moving', help='Second STEP, already placed unless a transform is supplied')
+    fit.add_argument('directory', help='New or empty directory for fit.json, fit.step and any interference.step')
+    fit.add_argument('--min-mm', type=float, required=True, help='Required clearance in mm. Solid overlap always fails.')
+    fit.add_argument('--rotate-deg', type=float, nargs=3, metavar=('X', 'Y', 'Z'), default=[0, 0, 0],
+                     help='Rotate the second model about its file origin, in fixed X, Y, Z order')
+    fit.add_argument('--translate-mm', type=float, nargs=3, metavar=('X', 'Y', 'Z'), default=[0, 0, 0],
+                     help='Translate the second model in assembly coordinates after rotation')
+    fit.add_argument('--sweep-radius-mm', type=float, help='Check a full turn about local Z using an enclosing cylinder')
+    fit.add_argument('--radial-play-mm', type=float, default=0, help='Expand the sweep radius by this allowance')
+    fit.add_argument('--axial-play-mm', type=float, default=0, help='Extend each end of the sweep by this allowance')
     fit.add_argument('--runtime', default=os.environ.get('PE_RUNTIME') or
                      str(Path.home() / '.cache' / 'physical-engineering' / 'runtime'))
     for name, help_text in (('assembly-build', 'Build and measure an assembly from its editable recipe'),
@@ -798,7 +826,10 @@ def main(argv=None):
             sub.add_argument('--baseline', help='Compare with a previous delivery from the same design and source')
     args = parser.parse_args(argv)
     try:
-        if args.command.startswith('assembly-') or args.command == 'whoop-demo':
+        if args.command == 'inspect-step':
+            import assembly
+            result = assembly.inspect_step(Path(args.file).expanduser().resolve(), runtime_path(args.runtime))
+        elif args.command.startswith('assembly-') or args.command == 'whoop-demo':
             import assembly
             root = study_root(args.directory)
             if args.command == 'assembly-init':
@@ -825,7 +856,7 @@ def main(argv=None):
                     raise Refused('--requirements is supported by the mechanical-part profile')
                 state = initialize(root, read_json(args.requirements) if args.requirements else None,
                                    name=args.name, profile=args.profile)
-                result = {'status': 'initialized', 'requirement_revision': state['active_requirement']}
+                result = {'status': 'initialized', 'profile': state['fixture'], 'requirement_revision': state['active_requirement']}
             elif args.command == 'resume':
                 result = load_study(root)
             else:

@@ -1,18 +1,52 @@
-# Physical Engineering demo
+# Physical Engineering examples and recordings
+
+## Build Pip in Codex
+
+[![Pip, a palm-sized quad with a smiling LED board](../../../plugins/physical-engineering/assets/pip.png)](../../physical-engineering-demo-runbook.md)
+
+[Run the live demo](../../physical-engineering-demo-runbook.md) or [build it yourself](../../../plugins/physical-engineering/references/pip/README.md). Trace a gyro reading into the F405, fit the board through the bottom of the airframe and turn a blade beside the LED face. Open the exploded assembly and follow each part back to its source.
+
+The [plugin guide](../../../plugins/physical-engineering/README.md) covers setup and the [exchange guide](../../../plugins/physical-engineering/references/tool-exchange.md) explains what you can bring from another editor.
+
+## Other exercises
+
+| Question | What to open |
+| --- | --- |
+| Can we accept the thicker display? | [Handheld walkthrough](../../../plugins/physical-engineering/references/imported-assembly.md). Compare a part record and STEP, measure the stack and repeat the check on rebuild. |
+| What happens if the board moves up 0.50 mm? | [Plant monitor live prompts](../../physical-engineering-enclosure-runbook.md). Open the exploded enclosure, inspect the two gaps and follow the board into the workbook. |
+| Does the battery estimate still apply? | [Analysis example](../../../plugins/physical-engineering/references/tool-exchange.md). Change the sampling input and see which saved result needs attention. |
+| Can I start with another editor? | [Independent STEP files](../../../plugins/physical-engineering/references/step-examples.md) from FreeCAD, Onshape and an Altium project. Inspect and measure them locally. |
+| Can I start with an empty project? | [Author a two-part gauge](../../../plugins/physical-engineering/references/new-assembly.md) or [wire and route a KiCad indicator](../../../plugins/physical-engineering/references/new-board/README.md). |
+
+## Recorded examples
+
+- [Lantern 65 film and source kit](lantern-65/README.md). Follow a KiCad
+  board into a mechanical interference check, a revised frame, a parts
+  workbook and a dated supplier quote. The kit links to a presenter script
+  and a silent cut. Check current availability and pricing independently.
+- [Guard and sensor test bench](guard-bench/README.md). Inspect the fixture,
+  recorder design and sourcing records for a proposed physical experiment.
+- [Earlier flight controller study](whoop-flight-controller/README.md).
+  Download its own revision and read-along.
+
+The [rebuild reports](../../physical-engineering-assembly-rebuilds.md)
+preserve measured results for the enclosure and a separate reference aircraft.
+All recordings and kits are optional. Use their recorded revisions for replay.
+
+## Battery tray animation
 
 [![Build from a brief in Codex](poster.png)](physical-engineering-from-brief.mp4)
 
 **[Watch the two-minute demo](physical-engineering-from-brief.mp4)** ·
 [Captions: SRT](physical-engineering-from-brief.srt) ·
 [Captions: VTT](physical-engineering-from-brief.vtt) ·
-[Run it live](../../physical-engineering-demo-runbook.md)
+[Repeat the tray exercise](../../physical-engineering-battery-tray-runbook.md)
 
 Build a battery tray and removable electronics bridge from a brief. Check the
 fit, introduce a wider battery, preserve the failure, then revise the design
-and deliver checked CAD. This is one worked example of the plugin's workflow;
-the installed package does not depend on these media files.
+and deliver checked CAD.
 
-## Source and review
+### Source and review
 
 This narrated animation uses actual CAD construction stages, sections and
 separately rebuilt geometry. It introduces the live exercise; it is not a
@@ -35,7 +69,7 @@ perceptual playback, listening and native-player subtitle layout were not
 assessed. The [build guide](../../../tests/physical-engineering/support/showcase/README.md)
 describes the rendering and verification process.
 
-## License and generation tools
+### License and generation tools
 
 Original media, captions and presentation source use the repository's
 [Apache-2.0 license](../../../LICENSE). Rendering used Three.js 0.185.1

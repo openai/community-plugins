@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 442" width="1000" height="442" role="img" aria-labelledby="title desc">
+  <title id="title">Can we use the thicker display?</title>
+  <desc id="desc">Section through the handheld window. Both display centers stay fixed. Below the window, the original display leaves 1.0 mm and the replacement leaves 0.3 mm. Only the original meets the 0.5 mm minimum.</desc>
+  <defs>
+    <pattern id="glass" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#d5f1f4"/>
+      <path d="M-1 1L1 -1M0 10L10 0M9 11L11 9" stroke="#9bced4"/>
+    </pattern>
+    <g id="window">
+      <path d="M0 48H315V148H0" fill="url(#glass)" stroke="#457784" stroke-width="1.5"/>
+      <text x="20" y="104" font-size="18" fill="#153d47">Protective window</text>
+      <path d="M315 148h87" stroke="#687682"/>
+    </g>
+    <g id="limit">
+      <path d="M0 173H315" stroke="#b0650b" stroke-width="2.4" stroke-dasharray="8 5"/>
+    </g>
+    <g id="datum">
+      <path d="M0 248H319" stroke="#91a6ae" stroke-width="1.5" stroke-dasharray="17 5 3 5"/>
+    </g>
+  </defs>
+  <rect width="1000" height="442" rx="12" fill="#f6f9fa"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#162b38">
+    <path d="M500 22V397" stroke="#d2dde0"/>
+    <!-- Section at the right edge. Vertical scale is 50 px/mm, widths are cropped. -->
+    <g transform="translate(34 16)">
+      <text y="28" font-size="23" font-weight="bold">Original display</text>
+      <use href="#window"/>
+      <path d="M0 198H265V298H0" fill="#193f50"/>
+      <use href="#datum"/>
+      <use href="#limit"/>
+      <text x="20" y="231" fill="white" font-size="18">2.0 mm panel</text>
+      <path d="M265 198H402M330 148v50" stroke="#16705d" stroke-width="1.6"/>
+      <path d="M326 156l4 -8 4 8M326 190l4 8 4 -8" fill="#16705d"/>
+      <text x="342" y="180" font-size="21" font-weight="bold" fill="#12634f">1.0 mm</text>
+      <text y="375" font-size="21" font-weight="bold" fill="#12634f">Pass</text>
+      <text x="66" y="375" font-size="19">0.5 mm above the minimum</text>
+    </g>
+    <g transform="translate(534 16)">
+      <text y="28" font-size="23" font-weight="bold">Proposed replacement</text>
+      <use href="#window"/>
+      <path d="M0 163H265V333H0" fill="#193f50"/>
+      <path d="M0 163H265V173H0" fill="#ff8968"/>
+      <use href="#datum"/>
+      <use href="#limit"/>
+      <text x="20" y="231" fill="white" font-size="18">3.4 mm panel</text>
+      <path d="M265 163H402M330 126v22M330 163v22" stroke="#a22e16" stroke-width="1.6"/>
+      <path d="M326 140l4 8 4 -8M326 171l4 -8 4 8" fill="#a22e16"/>
+      <text x="342" y="191" font-size="21" font-weight="bold" fill="#a22e16">0.3 mm</text>
+      <text y="375" font-size="21" font-weight="bold" fill="#a22e16">Fail</text>
+      <text x="51" y="375" font-size="19">0.2 mm below the minimum</text>
+    </g>
+    <path d="M34 420h38" stroke="#b0650b" stroke-width="2.4" stroke-dasharray="8 5"/>
+    <text x="83" y="426" font-size="16">0.5 mm clearance limit</text>
+    <path d="M322 420h42" stroke="#718a94" stroke-width="1.5" stroke-dasharray="17 5 3 5"/>
+    <text x="375" y="426" font-size="16">Fixed display center plane</text>
+    <text x="966" y="426" text-anchor="end" font-size="16" fill="#485c66">Detail at the window edge</text>
+  </g>
+</svg>

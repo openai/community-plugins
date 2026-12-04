@@ -20,15 +20,41 @@ PLUGIN = Path(__file__).resolve().parents[3] / "plugins/physical-engineering"
 @unittest.skipUnless(os.environ.get("PE_KICAD_CLI") and os.environ.get("PE_KICAD_PYTHON")
                      and sys.platform == "darwin", "Requires the KiCad 9.0.2 macOS bundle")
 class NewBoard(unittest.TestCase):
+    def check_access(self, plugin, study):
+        guide = (plugin / "references/indicator-enclosure.md").read_text()
+        blocks = re.findall(r"^```sh\n(.*?)^```$", guide, re.M | re.S)
+        # Keep the shell function between steps and require both intended
+        # failures to be measured failures (2), never an incomplete check (1).
+        commands = []
+        for block, expected in zip(blocks, [0, 0, 2, 0, 2, 0, 0], strict=True):
+            commands.append(block if not expected else f'rc=0\n{block.rstrip()} || rc=$?\ntest "$rc" -eq 2\n')
+        env = {**os.environ, "PE_PLUGIN": str(plugin), "PE_RUNTIME": os.environ.get("PE_RUNTIME", sys.prefix)}
+        result = subprocess.run(["sh", "-eu", "-c", "\n".join(commands)], cwd=study, env=env,
+                                capture_output=True, text=True, timeout=240)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        access = study / "access"
+        for case, passed, gap in [("bare", False, .365), ("raised", True, .865), ("blocked", False, 0),
+                                  ("board-clear", True, 2.43721665), ("plug-clear", True, .55)]:
+            report = json.loads((access / case / "fit.json").read_text())
+            summary = report["summary"]
+            self.assertEqual(summary["status"], "pass" if passed else "fail", case)
+            self.assertEqual(summary["minimum_mm"], .5)
+            self.assertAlmostEqual(summary["measured_mm"], gap, places=5, msg=case)
+            self.assertEqual((access / case / "interference.step").exists(), case == "blocked")
+            if case in ("bare", "raised", "board-clear"):
+                self.assertIn("PinHeader", report["pairs"][0]["fixed"])
+        interference = bd.import_step(access / "blocked/interference.step")
+        self.assertAlmostEqual(interference.volume, 4.3 * 7.3 * 1, places=5)
+        record = json.loads((study / "inputs/records/cover-access.json").read_text())
+        self.assertIn("release/board.step", record["inputs"])
+        self.assertEqual(set(record["outputs"]), {"access/board-clear/fit.json", "access/plug-clear/fit.json"})
+
     def test_walkthrough_from_empty_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             plugin = root / "installed plugin"
             example = plugin / "references/new-board"
-            shutil.copytree(PLUGIN / "references/new-board", example)
-            (plugin / "scripts").mkdir()
-            for name in ("board.py", "circuit.py"):
-                shutil.copyfile(PLUGIN / "scripts" / name, plugin / "scripts" / name)
+            shutil.copytree(PLUGIN, plugin)
             installed = {p: p.read_bytes() for p in plugin.rglob("*") if p.is_file()}
             guide = (example / "README.md").read_text()
             # Supply the same tools as CI instead of assuming the example install location.
@@ -62,3 +88,6 @@ class NewBoard(unittest.TestCase):
             self.assertEqual(len(model.solids()), 4)
             self.assertAlmostEqual(model.bounding_box().size.X, 24, places=4)
             self.assertAlmostEqual(model.bounding_box().size.Y, 14, places=4)
+            with self.subTest("Connector access on the exported board"):
+                self.check_access(plugin, study)
+                self.assertEqual({p: p.read_bytes() for p in plugin.rglob("*") if p.is_file()}, installed)
