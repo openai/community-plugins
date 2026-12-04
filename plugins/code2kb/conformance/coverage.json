@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "spec_version": "c2kb-file/1",
+  "requirements": {
+    "C2KB-BASE-001": [
+      "examples/create_demo.py"
+    ],
+    "C2KB-BASE-002": [
+      "examples/create_demo.py"
+    ],
+    "C2KB-BASE-003": [
+      "examples/create_demo.py"
+    ],
+    "C2KB-BASE-004": [
+      "examples/create_demo.py"
+    ],
+    "C2KB-BASE-005": [
+      "examples/create_demo.py"
+    ],
+    "C2KB-CONSISTENCY-001": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_configured_coverage_terms_are_enforced"
+    ],
+    "C2KB-CONSISTENCY-002": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_requires_four_qa_passes",
+      "validation/tests/test_full_stack_knowledge.py::FullStackKnowledgeTests.test_page_worker_acceptance_does_not_become_completion"
+    ],
+    "C2KB-CONSISTENCY-003": [
+      "validation/tests/test_governance.py::GovernanceTests.test_changed_fact_reports_affected_file"
+    ],
+    "C2KB-CONSISTENCY-004": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_semantic_quality_rejects_missing_field_closure"
+    ],
+    "C2KB-CONSISTENCY-005": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_semantic_quality_rejects_missing_field_closure"
+    ],
+    "C2KB-CONSISTENCY-006": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_semantic_quality_rejects_failed_cross_document_review",
+      "validation/tests/test_rule_precedence.py::RulePrecedenceTests.test_reader_pairs_each_condition_with_route_and_note"
+    ],
+    "C2KB-CONSISTENCY-007": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_semantic_quality_is_optional_and_reports_counts_when_enabled"
+    ],
+    "C2KB-EVIDENCE-001": [
+      "validation/tests/test_governance.py::GovernanceTests.test_runtime_claim_requires_registered_evidence"
+    ],
+    "C2KB-EVIDENCE-002": [
+      "validation/tests/test_governance.py::GovernanceTests.test_static_matching_does_not_prove_deployment"
+    ],
+    "C2KB-EVIDENCE-003": [
+      "validation/tests/test_governance.py::GovernanceTests.test_valid_runtime_evidence_can_be_published_in_limited_scope"
+    ],
+    "C2KB-EVIDENCE-004": [
+      "validation/tests/test_governance.py::GovernanceTests.test_business_confirmation_cannot_be_used_as_runtime_observation"
+    ],
+    "C2KB-EVIDENCE-005": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_unconfirmed_intent_cannot_be_projected_to_robot_knowledge"
+    ],
+    "C2KB-EVIDENCE-006": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_business_evidence_must_cover_referenced_intent"
+    ],
+    "C2KB-EVIDENCE-007": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_published_intent_requires_behavior_fact"
+    ],
+    "C2KB-EVIDENCE-008": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_business_evidence_requires_source_digest"
+    ],
+    "C2KB-EVIDENCE-009": [
+      "validation/tests/test_governance.py::GovernanceTests.test_evidence_change_invalidates_module_approval"
+    ],
+    "C2KB-EVIDENCE-010": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_entry_coverage_rejects_omission_and_unknown_fact"
+    ],
+    "C2KB-EXT-001": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_registered_uniapp_page_cannot_be_omitted"
+    ],
+    "C2KB-EXT-002": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_configured_inventory_manifest_must_exist"
+    ],
+    "C2KB-EXT-003": [
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_requires_external_report_when_policy_requests_it",
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_rejects_uncommitted_or_changed_external_report"
+    ],
+    "C2KB-EXT-004": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_php_java_profile_with_custom_repository_ids"
+    ],
+    "C2KB-EXT-005": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_single_backend_with_event_entry_and_method_catalog"
+    ],
+    "C2KB-EXT-006": [
+      "validation/tests/test_conformance.py::ConformanceTests.test_report_matches_checked_in_expectation",
+      "conformance/compatibility-statement.template.json"
+    ],
+    "C2KB-META-001": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_config_rejects_unknown_and_duplicate_fields",
+      "conformance/invalid/duplicate-standard-version.json"
+    ],
+    "C2KB-META-002": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_rejects_non_current_standard_version",
+      "conformance/valid/minimal-config.json"
+    ],
+    "C2KB-META-003": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_repository_paths_support_environment_variables"
+    ],
+    "C2KB-META-004": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_repository_path_rejects_mixed_environment_expression",
+      "conformance/invalid/unsafe-environment-path.json"
+    ],
+    "C2KB-META-005": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_repository_commit_cannot_use_environment_variable"
+    ],
+    "C2KB-META-006": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_policy_reviewed_document_requires_separate_policy_metadata"
+    ],
+    "C2KB-META-007": [
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_can_publish_and_records_provenance"
+    ],
+    "C2KB-PROJECT-001": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_check_counts_and_draft_files"
+    ],
+    "C2KB-PROJECT-002": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_reject_link_to_unpublished_file"
+    ],
+    "C2KB-PROJECT-003": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_check_counts_and_draft_files"
+    ],
+    "C2KB-PROJECT-004": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_module_work_requires_complete_outline"
+    ],
+    "C2KB-PROJECT-005": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_isolated_views_and_no_overwrite"
+    ],
+    "C2KB-PROJECT-006": [
+      "validation/tests/test_governance.py::GovernanceTests.test_second_release_requires_current_snapshot_committed"
+    ],
+    "C2KB-RELEASE-001": [
+      "validation/tests/test_governance.py::GovernanceTests.test_document_commit_must_contain_exact_inputs"
+    ],
+    "C2KB-RELEASE-002": [
+      "validation/tests/test_governance.py::GovernanceTests.test_future_generator_cannot_omit_review_provenance"
+    ],
+    "C2KB-RELEASE-003": [
+      "validation/tests/test_governance.py::GovernanceTests.test_current_pointer_tampering_is_detected"
+    ],
+    "C2KB-RELEASE-004": [
+      "validation/tests/test_governance.py::GovernanceTests.test_failed_post_install_audit_restores_previous_snapshot"
+    ],
+    "C2KB-RELEASE-005": [
+      "validation/tests/test_governance.py::GovernanceTests.test_published_file_mutation_is_detected",
+      "validation/tests/test_workflow.py::WorkflowTests.test_approval_after_prepare_resumes_without_refresh"
+    ],
+    "C2KB-REVIEW-001": [
+      "validation/tests/test_governance.py::GovernanceTests.test_changed_body_invalidates_approval"
+    ],
+    "C2KB-REVIEW-002": [
+      "validation/tests/test_governance.py::GovernanceTests.test_review_metadata_alone_cannot_publish"
+    ],
+    "C2KB-REVIEW-003": [
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_requires_enabled_committed_policy"
+    ],
+    "C2KB-REVIEW-004": [
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_rejects_candidate_source_check_and_risk_mismatches",
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_rejects_uncommitted_or_changed_external_report"
+    ],
+    "C2KB-REVIEW-005": [
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_rejects_expired_or_incomplete_policy"
+    ],
+    "C2KB-REVIEW-006": [
+      "validation/tests/test_governance.py::GovernanceTests.test_policy_review_requires_external_report_when_policy_requests_it"
+    ],
+    "C2KB-REVIEW-007": [
+      "validation/tests/test_verifier.py::VerifierProjectTests.test_tampered_envelope_is_rejected",
+      "validation/tests/test_verifier.py::VerifierUnitTests.test_envelope_demands_independence_and_exact_coverage"
+    ],
+    "C2KB-REVIEW-008": [
+      "validation/tests/test_verifier.py::VerifierProjectTests.test_tampered_envelope_is_rejected",
+      "validation/tests/test_verifier.py::VerifierUnitTests.test_envelope_demands_independence_and_exact_coverage"
+    ],
+    "C2KB-REVIEW-009": [
+      "validation/tests/test_verifier.py::VerifierProjectTests.test_verifier_that_misses_injected_faults_cannot_be_used",
+      "validation/tests/test_verifier.py::VerifierUnitTests.test_calibration_report_thresholds_age_and_arithmetic"
+    ],
+    "C2KB-REVIEW-010": [
+      "validation/tests/test_verifier.py::VerifierProjectTests.test_risk_floor_and_semantic_quality_gate",
+      "validation/tests/test_verifier.py::VerifierUnitTests.test_risk_floor_only_raises"
+    ],
+    "C2KB-ROLE-001": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_isolated_views_and_no_overwrite"
+    ],
+    "C2KB-ROLE-002": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_isolated_views_and_no_overwrite"
+    ],
+    "C2KB-ROLE-003": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_isolated_views_and_no_overwrite"
+    ],
+    "C2KB-ROLE-004": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_isolated_views_and_no_overwrite"
+    ],
+    "C2KB-VIEW-001": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_publish_isolated_views_and_no_overwrite"
+    ],
+    "C2KB-VIEW-002": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_reject_obvious_technical_content_in_business"
+    ],
+    "C2KB-VIEW-003": [
+      "validation/tests/test_knowledge.py::KnowledgeTests.test_reject_plain_text_reference_to_unpublished_file"
+    ],
+    "C2KB-VIEW-004": [
+      "validation/tests/test_governance.py::GovernanceTests.test_business_only_package_retains_technical_sources_as_drafts"
+    ],
+    "C2KB-VIEW-005": [
+      "validation/tests/test_governance.py::GovernanceTests.test_business_index_rejects_process_vocabulary"
+    ],
+    "C2KB-VIEW-006": [
+      "validation/tests/test_governance.py::GovernanceTests.test_publish_preserves_all_eight_documents_and_routes"
+    ],
+    "C2KB-EXT-007": [
+      "validation/tests/test_ui_model.py::UIModelTests.test_verified_fact_references_do_not_upgrade_unknowns",
+      "validation/tests/test_ui_model.py::UIModelTests.test_every_nested_object_is_strict_and_safe_on_bad_types",
+      "validation/tests/test_ui_model.py::UIIntegrationTests.test_preflight_and_check_use_same_validator_without_mutation",
+      "validation/tests/test_ui_behavior_release.py::UIBehaviorReleaseTests.test_guard_change_blocks_release_and_preserves_old_snapshot"
+    ]
+  }
+}
