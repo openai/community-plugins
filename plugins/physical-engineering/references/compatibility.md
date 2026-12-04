@@ -2,12 +2,14 @@
 
 | Component | Support contract |
 | --- | --- |
-| Physical Engineering | 0.4.0-preview.1 |
-| Native electronics | Optional KiCad installation. See the [board workflow](board-design.md) for command and version requirements. |
+| Physical Engineering | 0.5.0-preview.1 |
+| KiCad | Optional KiCad installation. See the [board workflow](board-design.md) for command and version requirements. |
 | CAD dependency | Text-to-CAD `cad` and `cad-server` 0.10.3 |
 | Inspected upstream source | `4d42cb0bd9a61b46254bc8cf9bd9ae1f45c3295b` |
 | Python | 3.14 |
-| Host target | macOS arm64 |
+| CAD host target | macOS arm64 |
+| Altium preview | [Offline project and export tools](altium.md) use standard Python. Live schematic work requires Windows Designer 26.5+, the MCP extension and license. Complete the [Windows qualification](altium-qualification.md) before relying on native operations. |
+| Verification | KiCad receipts check native reports. Altium snapshots recheck hashes and normalized tables. Review native Altium findings separately. |
 | CAD kernel | build123d 0.13 / OCP 8.0, exact pins and versions recorded per runtime |
 | Repository runner | Node.js ≥22.19; CI runs 22.19, 24 and 26 sequentially |
 

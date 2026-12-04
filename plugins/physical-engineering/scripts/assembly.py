@@ -93,6 +93,10 @@ def source_copy(recipe, destination, method):
     scripts = destination / 'scripts'
     scripts.mkdir(parents=True)
     extra = ('verify_whoop.py',) if method == 'whoop-65' else ()
+    # Include the offline verifier only for Altium handoffs. Rebuilds never
+    # need the interactive Designer editing script.
+    if any(p.suffix.lower() == '.prjpcb' for p in (recipe / 'boards').rglob('*')):
+        extra += ('altium.py',)
     for name in (*SCRIPTS, *extra):
         shutil.copyfile(PACKAGE / 'scripts' / name, scripts / name)
     for folder in ('assembly_catalog', 'assembly_display'):

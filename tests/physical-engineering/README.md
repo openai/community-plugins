@@ -24,6 +24,25 @@ prove that an installed Codex session loaded the skills and CAD tools.
 
 ## Assembly, electronics and purchasing regressions
 
+The master also exercises the Altium preview offline. It checks document
+inventory, path confinement, route preparation, CSV, Protel v1 and KiCad XML pin comparisons, BOM and
+placement normalization, stale snapshots, the purchasing workbook and an
+archived rebuild. Test doubles for binary documents and reports exercise
+preservation only. The native KiCad indicator test checks the comparator
+against a real XML export. Run the separate [Windows qualification](../../plugins/physical-engineering/references/altium-qualification.md)
+for Designer MCP, script execution, editor persistence, native reports and
+Output Job behavior. Record the build and any skipped steps.
+
+To prepare a Windows test ZIP, finish the [indicator walkthrough](../../plugins/physical-engineering/references/new-board/README.md).
+From the repository root run the following command with the completed study path.
+It includes the working copies of tracked plugin files, local marketplace metadata,
+the verified indicator controls and [setup instructions](support/altium/START-HERE.md).
+Review local edits before transferring the archive. No customer files are needed.
+
+```sh
+python3.14 -B tests/physical-engineering/support/altium_kit.py /path/to/indicator-study ./altium-test.zip
+```
+
 Every run measures the three archived board and frame pairs. It must find
 six intersections, reject the first clearance revision and accept the final
 one at the original 0.5 mm limit. Separate tests exercise an unrelated rotating

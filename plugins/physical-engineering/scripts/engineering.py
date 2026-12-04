@@ -751,7 +751,8 @@ def setup(value):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         'For editable KiCad circuits see circuit.py --help. '
-        'For native board checks and manufacturing exports see board.py --help.'))
+        'For native KiCad checks and manufacturing exports see board.py --help. '
+        'For Altium projects and supplied outputs see altium.py --help.'))
     commands = parser.add_subparsers(dest='command', required=True)
     for name in ('setup', 'init', 'resume', 'change', 'build', 'verify', 'handoff', 'reproduce'):
         sub = commands.add_parser(name)

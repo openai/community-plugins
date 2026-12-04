@@ -42,6 +42,16 @@ including nested files. Name the exact archive if a shop needs a ZIP. Keep any
 private estimates outside those directories. Review which files are present
 before distributing a handoff, since it includes the entire `boards/` tree.
 
+## Bind a request to an Altium snapshot
+
+Follow the [Altium capture and procurement example](altium.md). Set `altium`
+to the snapshot manifest under `boards/` and `altium_sha256` to the digest
+retained when the revision was reviewed. Use its normalized tables, matching
+revision, manual exceptions and exact fabrication set. Keep supplier additions
+outside the snapshot. The build rechecks the original project snapshot, hashes
+and CSV conversion. Native ERC, PCB DRC and output review stay separate.
+The request fingerprint covers the entire snapshot including supplied reports.
+
 ## Bind a request to a saved KiCad export
 
 When the shop can use the exact [native board export](board-design.md), keep

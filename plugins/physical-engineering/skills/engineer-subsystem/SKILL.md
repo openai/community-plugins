@@ -1,9 +1,11 @@
 ---
 name: engineer-subsystem
-description: Design mechanical parts and complete assemblies from a brief. Author native KiCad circuits and layouts, test populated board fit, revise printable parts and trace a sourced BOM to fabrication files.
+description: Design mechanical parts and assemblies. Author KiCad circuits or work with Altium Designer projects, schematics and PCB exports. Check fit, revise parts and trace a sourced BOM.
 ---
 
 # Engineer a subsystem
+
+For a board alone, start in the requested editor. Use the [Altium workflow](../../references/altium.md) for Designer and the [circuit tools](../../references/circuit-authoring.md) for KiCad. Confirm the source of truth if both projects exist. The assembly runtime is needed only for mechanical work and assembly outputs.
 
 ## Design a complete assembly
 
@@ -16,7 +18,12 @@ python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build "$PWD/my-design" "$PW
 python3 "$PE_PLUGIN/scripts/engineering.py" assembly-verify "$PWD/first-take"
 ```
 
-For a product with electronics, follow [the integrated workflow](../../references/product-workflow.md). Start from the interfaces, selected components and constraints. Use the [native circuit tools](../../references/circuit-authoring.md) for editable wiring and routing, then [check and export the board](../../references/board-design.md). Inspect the real populated STEP in the installed pose using [assembly-fit](../../references/fit.md). Keep each failed candidate and measure the revision against the original limits. Trace the exact parts into the [purchasing workbook](../../references/procurement.md). Keep quotes local until the user authorizes disclosure.
+For electronics, follow [the integrated workflow](../../references/product-workflow.md). Respect the requested editor and existing project. If both formats are present, identify the authoritative revision before changing either.
+
+- For Altium Designer or `.PrjPcb`, `.SchDoc` and `.PcbDoc`, follow the [Altium workflow](../../references/altium.md). Start with a document inventory. Discover available Designer MCP tools, confirm the active project and variant, then compare actual pin membership before and after a requested edit. Use the guarded route preview only within its limits. If Designer is unavailable, work from supplied files and identify the next native step. Never silently convert projects.
+- For KiCad or a new design without an editor preference, use the [native circuit tools](../../references/circuit-authoring.md) and [KiCad checks and exports](../../references/board-design.md).
+
+Inspect the populated STEP in its installed pose using [assembly-fit](../../references/fit.md). Keep failed candidates. Trace the exact parts into the [purchasing workbook](../../references/procurement.md). Keep quotes local until the user authorizes disclosure.
 
 Open the generated viewer and return the editable CAD, BOM, native sources and measured results. Distinguish a fresh design, a rebuild and a saved router replay. Use the same workflow on an unrelated product without borrowing example dimensions.
 

@@ -1,9 +1,11 @@
 ---
 name: verify-engineering-design
-description: Measure CAD and populated board fit, inspect collisions, check native KiCad exports, reconcile placements and purchase quantities, and verify source rebuilds. Preserve failed and unknown results.
+description: Measure CAD and populated board fit, check native KiCad exports or Altium project snapshots and schematic pins, reconcile placements and purchases, and verify rebuilds.
 ---
 
 # Verify an engineering design
+
+For an Altium board alone, go directly to [Designer checks and snapshot verification](../../references/altium.md). Establish the authoritative project before comparing formats. The offline tools run without the mechanical runtime. Report live results separately from checks on supplied files.
 
 ## Multi-part assembly
 
@@ -20,7 +22,9 @@ The first command checks the inventory, remeasures exported geometry, reopens th
 
 For [installed fit](../../references/fit.md), retain the failed STEP pair, transform and overlap solids. A gap can still be too small after interference reaches zero. Recheck the original threshold. For moving parts, include the swept volume and specified play.
 
-For electronics, independently run the [native checks](../../references/board-design.md) on the proposed revision. Inspect missing STEP models, origins, units, layer stack, actual connectivity, exclusions and fabrication files. Reconcile each fitted reference with the [purchasing and placement records](../../references/procurement.md). The mechanical rebuild preserves supplied board files. Run KiCad again to establish electrical and layout results.
+For KiCad, run the [native checks](../../references/board-design.md) on the saved revision. For Altium Designer, follow [the Altium checks](../../references/altium.md). Compare compiled pins to the independent reference, review native electrical and PCB reports, and run `altium.py verify` with the original project when available. Report unavailable checks as open. A consistent snapshot alone establishes no electrical result.
+
+Inspect missing STEP models, origins, units, layer stack, exclusions and fabrication files. Reconcile fitted references with the [purchasing and placement records](../../references/procurement.md). The mechanical rebuild preserves board files. Repeat electrical and layout checks in the selected editor.
 
 ## Single part or two-part module
 

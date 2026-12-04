@@ -1,7 +1,7 @@
 {
   "name": "physical-engineering",
-  "version": "0.4.0-preview.1",
-  "description": "Design mechanical assemblies and KiCad boards, measure fit, verify manufacturing exports, and trace installed parts into a purchasing workbook and quote request.",
+  "version": "0.5.0-preview.1",
+  "description": "Design mechanical assemblies and KiCad boards, work with Altium Designer projects and exports, measure fit, and trace installed parts into a purchasing workbook.",
   "author": {
     "name": "Tony Loehr",
     "url": "https://github.com/tonyloehr"
@@ -16,6 +16,7 @@
     "text-to-cad",
     "mechanical-design",
     "kicad",
+    "altium",
     "pcb",
     "bill-of-materials",
     "requirements"
@@ -24,7 +25,7 @@
   "interface": {
     "displayName": "Physical Engineering",
     "shortDescription": "Design and check CAD, boards and parts",
-    "longDescription": "Work from your own brief to editable CAD, print meshes, an exploded assembly and a sourced bill of materials. Test clearances on exported solids and keep failed revisions. With a separate KiCad installation, work on native schematics and layouts, check them, and export fabrication and placement files. Trace components into purchase quantities and a local quote request. Rebuild the mechanical handoff from its source. Recorded checks cover modeled requirements. Physical tests and supplier decisions remain separate.",
+    "longDescription": "Create editable CAD, print meshes, exploded assemblies and sourced bills of materials. Check fit on exported solids. Use KiCad for native circuit edits, checks and fabrication exports. The Altium preview supports saved projects, pin comparisons and exported assembly data. Live schematic work uses the separately licensed Designer MCP extension. Native Altium layout checks and exports require Designer. Rebuild the mechanical handoff and prepare a local quote request for review.",
     "developerName": "Tony Loehr",
     "category": "Developer Tools",
     "websiteURL": "https://github.com/openai/community-plugins",
@@ -37,7 +38,7 @@
     "composerIcon": "./assets/icon.svg",
     "defaultPrompt": [
       "Use $engineer-subsystem to design an assembly and its KiCad board from my brief. Show each revision and measure fit.",
-      "Use $verify-engineering-design to check my CAD, print meshes and board. Show collisions and unresolved requirements.",
+      "Use $verify-engineering-design to review my Altium project, compare pins and check board fit, exports and open issues.",
       "Use $prepare-engineering-handoff to rebuild my design, trace the BOM and prepare a quote request for review."
     ]
   }

@@ -1,6 +1,6 @@
 interface:
   display_name: "Engineer a Subsystem"
-  short_description: "Design parts, assemblies and KiCad circuits"
+  short_description: "Design CAD and work with KiCad or Altium boards"
   default_prompt: "Use $engineer-subsystem to design from my brief, save editable sources and measure the interfaces as you revise."
 policy:
   allow_implicit_invocation: true

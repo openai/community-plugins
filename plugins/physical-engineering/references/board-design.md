@@ -1,5 +1,7 @@
 # Check and export a KiCad project
 
+For a Designer project use the [Altium workflow](altium.md). These commands expect KiCad source files.
+
 Use the [circuit tools](circuit-authoring.md) or KiCad's editors to create the
 schematic and layout. Before export, update the board from the schematic,
 review the selected footprints, refill copper zones and save both files.
@@ -13,6 +15,11 @@ The repository exercises **9.0.2** with its matching stock libraries. Check
 the reports on other releases. Use the CLI from the editor that saved your
 project. On a fresh installation, initialize the stock symbol and footprint
 tables in the editor. Missing library findings need investigation.
+
+When opening a KiCad 9 project in 10, use a copy. Preserve the footprint
+library revision and review the schematic-to-PCB update, including custom
+manufacturer fields and datasheets. Library drift and missing fields can
+produce real DRC and parity findings. Resolve them before comparing exports.
 
 Set `PE_PLUGIN` to the installed plugin directory. Use Python 3.14. The scripts
 look for `kicad-cli` on PATH and in the standard macOS application. Alternatively

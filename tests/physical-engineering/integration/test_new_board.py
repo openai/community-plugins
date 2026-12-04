@@ -62,3 +62,24 @@ class NewBoard(unittest.TestCase):
             self.assertEqual(len(model.solids()), 4)
             self.assertAlmostEqual(model.bounding_box().size.X, 24, places=4)
             self.assertAlmostEqual(model.bounding_box().size.Y, 14, places=4)
+
+            # Only after KiCad finishes independently, exercise the portable
+            # qualification kit against its real XML. Designer runs separately.
+            with self.subTest("Altium test kit"):
+                builder = Path(__file__).resolve().parents[1] / "support/altium_kit.py"
+                kit = root / "kit.zip"
+                result = subprocess.run([sys.executable, "-IS", builder, study, kit],
+                                        capture_output=True, text=True, timeout=30)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                with ZipFile(kit) as archive:
+                    self.assertIsNone(archive.testzip())
+                    self.assertIn(".agents/plugins/marketplace.json", archive.namelist())
+                    guide = archive.read("START-HERE.md").decode()
+                    for link in re.findall(r"\]\(([^:)]+)\)", guide):
+                        self.assertIn(link, archive.namelist())
+                    archive.extractall(root / "kit")
+                compare = [sys.executable, "-IS", root / "kit/plugins/physical-engineering/scripts/altium.py",
+                           "compare-nets", study / "wired/reports/after.xml", root / "kit/control/expected.csv"]
+                diff = subprocess.run(compare, capture_output=True, text=True, timeout=30)
+                self.assertEqual(diff.returncode, 0, diff.stderr + diff.stdout)
+                self.assertEqual(json.loads(diff.stdout)["expected"]["pins"], 6)

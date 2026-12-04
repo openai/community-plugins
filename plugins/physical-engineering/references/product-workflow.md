@@ -1,6 +1,6 @@
 # Design a product around a real board
 
-Start in a new project. Keep editable mechanical inputs under `design/` and the native electronics project under `design/boards/control/project/`. Keep candidate runs outside the recipe. Set up the [CAD runtime](assembly-designs.md) and, for native board work, [KiCad](board-design.md). A purchased module can enter the fit check directly with its supplier model and drawing revision.
+Keep editable mechanical inputs under `design/` and the selected electronics revision under `design/boards/`. Keep candidate runs outside the recipe. Set up the [CAD runtime](assembly-designs.md). Respect the requested editor and the native project already present. A purchased module can enter the fit check directly with its supplier model and drawing revision.
 
 ## 1. Start with the physical interfaces
 
@@ -16,7 +16,13 @@ Start with the electrical brief, power budget, mechanical outline and connector 
 
 When the brief starts from an empty folder, author the project there. Save the script or editor steps that created it. Establish the board origin, sketch the closed outline and place mounting and keepout features from the same datums as the housing. Lay out the power path, place constrained parts and group bypass components with the pins they serve. Check the footprint pin numbers and rotations before routing. Use project-local symbols and models for custom parts.
 
-Codex can generate the native files from the design requirements, use the KiCad editor or write project-specific code against compatible KiCad bindings. Reopen every generated file with the native tools. Compare the exported netlist to an independent pin table and the placed footprints to the schematic. If a native operation needs the user, name the exact step and resume from the saved result.
+Reopen generated files in the native editor. Compare the exported netlist to an independent pin table and the placed footprints to the schematic. If a native operation needs the user, name the exact step and resume from the saved result.
+
+### Altium Designer
+
+Follow the [Altium workflow](altium.md) for a new or existing Designer project. Use live schematic tools when available. Synchronize the PCB, review and route it in Designer, verify the saved revision and capture the exports for the installed variant. Continue at step 3.
+
+### KiCad
 
 Create an editable KiCad project. Follow the [circuit authoring guide](circuit-authoring.md) to place and wire symbols, inspect actual pin membership and route a signal on a working copy. Save the schematic, the placed board with its real open connections, the first routing candidate and the revision selected for fabrication. Use the native editor or a compatible routing tool for the rest of the board. Save router inputs and results separately. When demonstrating a fresh solve, run it and show the checks on its own output.
 
@@ -34,6 +40,6 @@ Pick a critical component and follow it from a schematic pin through a real trac
 
 ## 5. Prove the handoff
 
-Rebuild the delivery in a fresh directory and inspect its comparison report. The mechanical rebuild regenerates the assembly, checks declared interfaces and rebuilds the workbook. It preserves the native board project and manufacturing files. To repeat board verification, rerun the included electronics tools with KiCad. Document the selected router result and any manual operations.
+Rebuild the delivery in a fresh directory and inspect its comparison report. The mechanical rebuild regenerates the assembly, checks declared interfaces and rebuilds the workbook. It preserves the native board project and manufacturing files. Repeat electrical and layout verification in the original editor. Document the selected router result and any manual operations.
 
 Close with the next test that could invalidate the design. Examples include checking a printed mating coupon, weighing the fitted assembly, testing power rails on a current-limited supply, and reading a sensor identifier before connecting loads. Separate planned work from measured results.

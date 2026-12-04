@@ -65,6 +65,11 @@ try {
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "assets/icon.svg",
     "scripts/engineering.py", "scripts/requirements.txt",
     "scripts/board.py", "scripts/circuit.py", "scripts/assembly_fit.py",
+    "scripts/altium.py", "scripts/altium_route.py", "scripts/altium_designer/Route.PrjScr",
+    "scripts/altium_designer/Route.pas", "scripts/assembly_catalog/altium_csv.py",
+    "scripts/assembly_catalog/altium_nets.py", "scripts/assembly_catalog/altium_release.py",
+    "references/altium.md", "references/altium-qualification.md", "references/altium-routing.md",
+    "references/altium-csv.md",
     "references/product-workflow.md", "references/board-design.md", "references/circuit-authoring.md",
     "references/fit.md", "references/procurement.md",
     "fixtures/drone-module/requirements.json", "fixtures/sensor-plate/requirements.json",
@@ -131,6 +136,9 @@ try {
     const copied = path.join(cold, "plugin");
     fs.cpSync(plugin, copied, { recursive: true });
     run(python, [path.join(copied, "scripts/engineering.py"), "--help"], { cwd: cold });
+    for (const script of ["altium.py", "altium_route.py"]) {
+      run(python, ["-IS", path.join(copied, "scripts", script), "--help"], { cwd: cold });
+    }
     run(python, ["-I", "-S", "-c",
       "import runpy, sys; sys.path.insert(0, sys.argv[1]); runpy.run_path(sys.argv[1] + '/engineering.py'); import cad_backend",
       path.join(copied, "scripts")], { cwd: cold });

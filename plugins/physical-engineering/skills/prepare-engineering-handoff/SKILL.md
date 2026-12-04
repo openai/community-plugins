@@ -1,15 +1,17 @@
 ---
 name: prepare-engineering-handoff
-description: Package a multi-part assembly or CAD study with source, measurements and BOM, then rebuild the handoff in a fresh directory and compare results.
+description: Package an assembly or CAD study with source, measurements, KiCad or Altium board files and BOM. Rebuild the handoff in a fresh directory and compare results.
 ---
 
 # Prepare an engineering handoff
+
+For an Altium board alone, go directly to [capture and verification](../../references/altium.md). Preserve the project and selected variant, keep the reviewed manifest digest separately and list pending native checks. Skip assembly commands unless an assembly is requested.
 
 ## Multi-part assembly
 
 Set `PE_PLUGIN` to the absolute installed root, two directories above this skill directory. Follow the [assembly guide](../../references/assembly-designs.md) for one-time runtime setup. From the workspace, use the user's authored recipe and fresh delivery directories.
 
-For an electronics build, follow the [product handoff](../../references/product-workflow.md). Keep the native project, verified [fabrication exports](../../references/board-design.md), installed pose and remaining tests together. Add the [procurement breakdown](../../references/procurement.md) before building. Recheck quantities for the requested lot and link the exact revision to any supplier evidence. Stop at the draft request unless the user authorizes sending the selected files. Obtain separate authorization for an order.
+For electronics, follow the [product handoff](../../references/product-workflow.md). Keep the project, exports, installed pose and remaining tests together. Use [KiCad verification](../../references/board-design.md) for KiCad. For Altium, [capture one saved revision and variant](../../references/altium.md), preserve its original exports and native reports, and bind the snapshot using `altium` in the [procurement breakdown](../../references/procurement.md). Document unresolved library dependencies and native checks. Recheck quantities and link the exact revision to supplier evidence. Stop at the draft request unless the user authorizes sending the selected files. Obtain separate authorization for an order.
 
 ```sh
 python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build "$PWD/my-design" "$PWD/first-take"

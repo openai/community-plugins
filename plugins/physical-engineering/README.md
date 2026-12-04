@@ -8,9 +8,20 @@ The plugin runs without the demo, its recording tools or this repository's test 
 
 ## Design a product with electronics
 
-For a first run, [make a two-layer indicator board from an empty directory](references/new-board/README.md). Open the schematic before and after wiring. Watch three open connections fall to zero as you add copper. Inspect the populated STEP, BOM, placement file and fabrication ZIP. The example uses stock KiCad 9.0.2 libraries on macOS.
+Use the editor that owns the design. Both paths feed the same mechanical fit checks and purchasing workbook.
 
-Follow the [end-to-end workflow](references/product-workflow.md) to author the structure, [wire and route a native circuit](references/circuit-authoring.md), [check the board and export fabrication files](references/board-design.md), [measure collisions and moving clearances](references/fit.md), and [trace parts into a purchasing workbook and draft quote request](references/procurement.md). Native electronics work needs a separate KiCad installation. A mechanical-only build needs no KiCad or vendor account.
+| Editor | Workflow |
+| --- | --- |
+| [KiCad](references/board-design.md) | The default for new boards. Author native circuits, run ERC and DRC, check schematic parity and generate manufacturing exports with KiCad 9 or 10. |
+| [Altium Designer preview](references/altium.md) | Inspect a saved project, compare compiled pins, normalize BOM and placement exports and preserve a revision for rebuild. Live schematics use the optional Designer MCP extension on Windows. A limited single-track script and [native qualification exercise](references/altium-qualification.md) are included. Windows execution is pending qualification. |
+
+For an existing Designer project, try this prompt.
+
+> Use $verify-engineering-design on my Altium project. Identify the saved board and variant, compare the compiled pins with my expected table and reconcile the BOM with placements. List any missing evidence and stop before editing.
+
+For a first KiCad run, [make a two-layer indicator board from an empty directory](references/new-board/README.md). Open the schematic before and after wiring. Watch three open connections fall to zero as you add copper. Inspect the populated STEP, BOM, placement file and fabrication ZIP. The example uses stock KiCad 9.0.2 libraries on macOS.
+
+Follow the [end-to-end workflow](references/product-workflow.md) to author the structure, check the electronics in the chosen editor, [measure collisions and moving clearances](references/fit.md), and [trace parts into a purchasing workbook and draft quote request](references/procurement.md). A mechanical-only build needs no electronics editor or vendor account.
 
 ```text
 Use $engineer-subsystem to design this product from my brief in an empty
@@ -65,7 +76,7 @@ from the BOM, and rebuild the assembly from the handoff in a fresh directory.
 
 The [assembly guide](references/assembly-designs.md) covers runtime setup, authoring and verification. `assembly-init` copies a complete example when you want a starting model. `whoop-demo` reproduces the supplied aircraft with purchased board envelopes.
 
-Use `scripts/circuit.py` for supported edits to a native KiCad project and `scripts/board.py` for verification and export. Keep routing decisions and source revisions in the project. The optional PCBA Engineering plugin can provide an additional assembly review.
+Use `scripts/circuit.py` and `scripts/board.py` for KiCad. Use `scripts/altium.py` for Altium projects and supplied exports. Keep routing decisions and source revisions in the project. The optional PCBA Engineering plugin can provide an additional assembly review.
 
 ## Start your own part
 
