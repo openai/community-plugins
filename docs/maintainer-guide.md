@@ -36,30 +36,50 @@ Actions to full commit SHAs and enforce that setting at the repository level.
 PR-generated artifacts are untrusted build candidates and must not feed a
 privileged release or deployment job.
 
-The CLA Assistant is a separate privileged metadata-only workflow. It must
-never check out or execute contributor code. It uses the built-in GitHub token
-to check primary commit authors and record their own signature comments in
-`signatures/cla.json` on the `cla-signatures` branch. It does not verify
-`Co-authored-by` attribution: maintainers must verify those contributors and
-third-party submissions separately. Do not add human signature exemptions.
+### Verify a contribution
 
-To bootstrap CLA enforcement:
+[Verify CLA signatures](../.github/workflows/cla-verify.yml) runs on pull
+requests with read-only access. It checks the current PR head, the agreement
+on the base revision and up to 100 commits. Every primary author needs a
+linked GitHub account. The PR opener must be one of those authors. Split
+larger changes. Only the identified Dependabot and GitHub Actions bot
+accounts are exempt. Review coauthors and third-party submissions separately.
 
-1. Publish the approved [project CLA](../CLA.md) and reviewed CLA workflow on
-   `main`. GitHub reads `pull_request_target` workflows from the base branch,
-   so the PR that first introduces this workflow cannot run that new check.
-   Hold external contribution merges during this bootstrap.
-2. Initialize `cla-signatures` with `signatures/cla.json` containing
-   `{"signedContributors":[]}`. This creates no signatures. Never populate
-   agreements on someone else's behalf.
-3. Confirm the `cla` check runs on a new or reopened PR and fails for an
-   unsigned contributor. Require `cla`, from GitHub Actions, in branch
-   protection alongside the test and dependency checks before accepting
-   external contributions. A maintainer's review cannot replace a signature.
+The verifier matches numeric account IDs in `signatures/cla.json` on the
+`cla-signatures` branch to original signing comments. If the evidence is
+missing or the comment changed, ask the contributor to [sign again](../CONTRIBUTING.md).
+Never sign for another person. Escalate agreement changes and questions
+about existing signatures to Legal.
 
-When reviewing workflow changes, verify that the required `cla` result comes
-from `.github/workflows/cla.yml`; another job with the same name is not a CLA
-verification.
+The [signature handler](../.github/workflows/cla.yml) runs separately from
+the trusted default branch. A new signing comment records only its author's
+signature. Concurrent writes retry against the latest register. A `recheck`
+comment only requests verification. Neither path checks out PR code. A push
+to main locks discussions whose merge commit matches the push.
+
+For a pending fork, review and approve the workflow run first. If a retry
+cannot identify a unique failed verifier or the required run stays pending,
+rerun that job on the current head. Reopening the PR also triggers a fresh
+check. A successful comment handler alone does not establish coverage.
+
+### Enable and maintain enforcement
+
+1. Keep external merges on hold during bootstrap. Confirm the approved
+   [agreement](../CLA.md), the existing signature register and the reviewed
+   verifier are available. Preserve the register during upgrades. Only a
+   first installation uses an empty `{"signedContributors":[]}`.
+2. In the organization ruleset for this repository's `refs/heads/main`,
+   require the specific `.github/workflows/cla-verify.yml` from the public
+   repository at a reviewed commit SHA. Keep existing branch protections.
+   A check name alone can match a different workflow. Inspect the effective
+   rules and the source revision of the required run.
+3. Test a signed PR, an unsigned fork, signing followed by a successful
+   recheck on the same head, and a new push. Confirm changing a PR's own
+   workflow cannot replace the pinned check. Verify the default-branch
+   signing handler after the reviewed bootstrap change lands.
+4. Confirm active enforcement before accepting contributions. Refresh
+   existing PRs to trigger the rule. When changing the verifier, review
+   and update the pinned SHA as well. Keep a reachable copy of that commit.
 
 Keep GitHub secret scanning, push protection, private vulnerability reporting,
 and Dependabot alerts enabled. Require `Dependency review` on PRs; it covers
