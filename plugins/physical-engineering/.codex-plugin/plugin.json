@@ -1,7 +1,7 @@
 {
   "name": "physical-engineering",
-  "version": "0.4.0-preview.1",
-  "description": "Design mechanical assemblies and KiCad boards, measure fit, verify manufacturing exports, and trace installed parts into a purchasing workbook and quote request.",
+  "version": "0.4.1-preview.6",
+  "description": "Design mechanical parts and KiCad boards together in Codex. Check fit and motion, inspect collisions and rebuild assemblies with an editable bill of materials.",
   "author": {
     "name": "Tony Loehr",
     "url": "https://github.com/tonyloehr"
@@ -18,13 +18,17 @@
     "kicad",
     "pcb",
     "bill-of-materials",
-    "requirements"
+    "requirements",
+    "step",
+    "ecad",
+    "design-verification",
+    "procurement"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Physical Engineering",
-    "shortDescription": "Design and check CAD, boards and parts",
-    "longDescription": "Work from your own brief to editable CAD, print meshes, an exploded assembly and a sourced bill of materials. Test clearances on exported solids and keep failed revisions. With a separate KiCad installation, work on native schematics and layouts, check them, and export fabrication and placement files. Trace components into purchase quantities and a local quote request. Rebuild the mechanical handoff from its source. Recorded checks cover modeled requirements. Physical tests and supplier decisions remain separate.",
+    "shortDescription": "Design parts and KiCad boards",
+    "longDescription": "Start with a brief or an existing design. Build editable CAD, wire and route KiCad circuits, then check the populated board in the assembly. Measure clearance through motion, inspect collisions and compare revisions. Deliver the sources, printable parts, fabrication files, an exploded view and a bill of materials. Bring STEP exports from other editors.",
     "developerName": "Tony Loehr",
     "category": "Developer Tools",
     "websiteURL": "https://github.com/openai/community-plugins",
@@ -36,9 +40,9 @@
     "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg",
     "defaultPrompt": [
-      "Use $engineer-subsystem to design an assembly and its KiCad board from my brief. Show each revision and measure fit.",
-      "Use $verify-engineering-design to check my CAD, print meshes and board. Show collisions and unresolved requirements.",
-      "Use $prepare-engineering-handoff to rebuild my design, trace the BOM and prepare a quote request for review."
+      "Use $engineer-subsystem to design around my existing parts. Keep editable sources, measure the interfaces and show revisions.",
+      "Use $verify-engineering-design to check the fit of my CAD and PCB exports. Flag stale reports and missing models.",
+      "Use $prepare-engineering-handoff to rebuild the assembly, reconcile the BOM and link each result to its source revision."
     ]
   }
 }

@@ -94,14 +94,17 @@ Automation recipe just to make a setup or test result appear complete.
 
 ## Physical Engineering verification
 
-Run `npm run test:physical-engineering` with the pinned Python runtime. The
-single master covers the standalone package, both study profiles, real CAD
-readback, source rebuilds, security failures and companion presentation tests.
-The [release review](physical-engineering-release.md) describes the custom-part
-contract, optional drone demo and qualification boundaries. Review the committed
-[media and provenance](media/physical-engineering/README.md) separately from the
-new profile's automated evidence. A facilitator recording is not a prerequisite
-for using the plugin on another project.
+Use the [release review](physical-engineering-release.md) and
+[test setup](../tests/physical-engineering/README.md) to run
+`npm run test:physical-engineering`. Verify the installed skills, a measurement
+across exported models, a changed analysis input and a delivery rebuilt from
+its own source. Report native KiCad coverage and skipped cases explicitly.
+
+Check each integration claim against the [tool guide](../plugins/physical-engineering/references/tool-exchange.md).
+Reading a STEP export establishes file compatibility. Live editor operations,
+solver results and PLM writes need separate evidence. Review any distributed
+[recordings and their source revisions](media/physical-engineering/README.md)
+separately from current test results.
 
 ## Publish checklist
 
@@ -117,12 +120,12 @@ for using the plugin on another project.
 4. From a clean checkout of `main`, install the GitHub-backed marketplace:
 
    ```sh
-   codex plugin marketplace add tonyloehr/community-plugins --ref main
+   codex plugin marketplace add openai/community-plugins --ref main
    codex plugin add grafana-observability@community-plugins
    ```
 
-5. Start a new Codex task and run the plugin's setup skill before sharing the
-   release.
+5. Start a new Codex task and follow the installed plugin’s first-run guide
+   before sharing the release.
 
 Publishing here and inclusion in OpenAI's official Plugins Directory are
 separate reviews. This checklist does not replace required release approvals.

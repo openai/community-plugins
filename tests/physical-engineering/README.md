@@ -9,6 +9,18 @@ export PE_PYTHON="$PE_RUNTIME/bin/python"
 npm run test:physical-engineering
 ```
 
+To rebuild the [Lantern 65 interactive review](../../docs/media/physical-engineering/lantern-65/README.md) and the adjacent `frame-comparison.svg`, use the same environment. The builder reads the pinned public design kit and presenter prompts. It requires no KiCad installation, web service or supplier account.
+
+```sh
+(
+  cd tests/physical-engineering
+  "$PE_PYTHON" -B -m support.lantern_review.build
+  "$PE_PYTHON" -B -m unittest integration.test_lantern_review
+)
+```
+
+Use `--output /tmp/Lantern-65-review.zip` to stage both files elsewhere. The master suite checks the published download against a fresh build, allowing for differences in how the CAD kernel samples curved edges. For a manual check, unzip, open `index.html`, separate the aircraft, follow the gyro return trace and compare the last frame at 0.50 and 0.70 mm. Select U2 and verify C1850418 against the included BOM.
+
 The master validates the installed package layout, metadata, local references and
 absence of generated/private files, runs every Node `*.test.mjs` file under
 `unit/`, `integration/` and `security/`, launches a cold copy's CLI, then runs all
@@ -22,9 +34,42 @@ reproduction with independent CAD state. That automated reproduction uses the
 prepared test runtime. It does not establish a fresh dependency installation or
 prove that an installed Codex session loaded the skills and CAD tools.
 
+## Pip, the CAD and PCB walkthrough
+
+The native macOS pass runs the [published commands](../../plugins/physical-engineering/references/pip/README.md)
+from a fresh copy. It builds the controller and face, checks the firmware pin map
+against KiCad, measures insertion and rotor clearance, reconciles the two parts
+lists and checks the displayed assembly and all three print meshes against STEP.
+The [firmware build](../../plugins/physical-engineering/references/pip/controller/firmware/README.md)
+is separate. CI does not flash hardware or establish flight performance.
+See [how to reproduce the illustrations](support/pip/README.md).
+
+## Exchanging models, parts and analysis
+
+The native KiCad pass runs the [connector access walkthrough](../../plugins/physical-engineering/references/indicator-enclosure.md)
+on its freshly exported board. It checks both failed fits, reopens the blocked
+volume and measures the revised cover against the board and plug path.
+The plug envelope is an explicit assumption. A separate assembly regression
+distinguishes material buried inside another solid from a genuine air gap
+inside a pocket.
+
+The [handheld display walkthrough](../../plugins/physical-engineering/references/imported-assembly.md)
+runs directly from its published commands. It reads an imported STEP and
+parts row, checks the gap, follows evidence into the workbook and rebuilds
+after the original inputs are removed. The replacement display misses the
+original clearance limit. Separate checks cover modified inputs and reports,
+path escapes and explicit consent to include a recipe’s `inputs/` directory.
+
+The [analysis example](../../plugins/physical-engineering/references/tool-exchange.md)
+records a calculation and detects a changed input. These checks establish
+which files changed. They cannot validate solver assumptions or confirm the
+current revision in an external PLM system. The optional
+[external STEP cases](../../plugins/physical-engineering/references/step-examples.md)
+describe the exact public exports to inspect when assessing file compatibility.
+
 ## Assembly, electronics and purchasing regressions
 
-Every run measures the three archived board and frame pairs. It must find
+One regression measures three archived board and frame pairs from the Lantern example. It must find
 six intersections, reject the first clearance revision and accept the final
 one at the original 0.5 mm limit. Separate tests exercise an unrelated rotating
 part, nested placements, new print poses, altered evidence, supplier quantities
@@ -63,7 +108,7 @@ No test submits files, checks live stock, obtains a new price or tests hardware.
 The Python deadline is 55 minutes per run, or 95 with the full design rebuild.
 The plugin job budgets for all three sequential runs and dependency audits.
 
-The complete assembly suite builds the Whoop 65 from a copied package and reproduces it after removing that copy. A second lifecycle starts with an editable sensor enclosure, changes its identity, includes a board attachment and rebuilds from the delivery. A third executes the blank-workspace gauge walkthrough directly from the installed instructions. Rebuilds remeasure the baseline and compare named, placed solids in the assembly and component STEP files. Negative cases cover an unreadable baseline with a refreshed checksum, an equal-volume moved bore, shifted PCB geometry, incorrect counts and stock quantities, incorrect print poses, exchanged coupons, altered workbook cells and missing local links. Opening the workbook or browsing the folder in Finder must leave verification usable.
+The assembly suite runs the blank-workspace gauge instructions, revises a sensor enclosure with a board attachment and rebuilds the Whoop 65 after removing the copied plugin. Rebuilds remeasure the baseline and compare named, placed solids in the assembly and component STEP files. Negative cases cover an unreadable baseline with a refreshed checksum, an equal-volume moved bore, shifted PCB geometry, incorrect counts and stock quantities, incorrect print poses, exchanged coupons, altered workbook cells and missing local links. Opening the workbook or browsing the folder in Finder must leave verification usable.
 
 Python tests under `unit/`, `integration/` and `security/` need package
 `__init__.py` files so unittest discovery includes them. Keep every automated
@@ -87,7 +132,10 @@ fail even when bounds and volume pass. Curved, rotated and blind-pocket controls
 preserve support for unrelated custom geometry. Surface sampling remains bounded;
 it is not an exact certificate of equivalence for arbitrary shapes.
 
-Drone coverage must include nominal geometry, battery B against old geometry, corrected
+## Two-part battery tray regression
+
+Select `--profile drone-module` to repeat this example. New studies default to
+`mechanical-part`. Keep coverage for nominal geometry, battery B against old geometry, corrected
 geometry, shifted mounting hole, accumulated assembly placements, stale export,
 wrong units and attempted path escape. Include delivered-handoff reproduction and
 the 110 × 60 mm transfer variant. The current test output is the authority for
@@ -112,6 +160,8 @@ line, leader or label is legible and correctly placed.
 The marketplace dispatcher invokes the same root command. The plugin workflow
 uses one master job and sequential Node versions; the shared marketplace suite
 prepares a compatible Python runtime too.
+
+## Optional presentation materials
 
 The Node checks under `unit/showcase.test.mjs` exercise the presentation's source
 and measurement contract, unsafe paths, changed files, stale claims, failed-fit
@@ -140,7 +190,7 @@ synthetic bytes; they do not execute CAD. The optional construction helper's
 actual AST execution and native Boolean comparison require their own retained
 receipt, and intermediate solids are not acceptance-qualified fixture parts.
 
-Separate acceptance gates:
+## Separate acceptance gates
 
 - Sparse public installation and a real installed-Codex run.
 - Fresh-session recovery of the saved requirements.

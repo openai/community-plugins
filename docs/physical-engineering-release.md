@@ -1,40 +1,54 @@
-# Physical Engineering release review
+# Reviewing a Physical Engineering release
 
-`0.2.0-preview.1` separates the reusable engineering workflow from its drone demo.
-The installable package is `plugins/physical-engineering/`; media, presentation
-dependencies and repository tests stay outside that directory.
+The installable [plugin](../plugins/physical-engineering/README.md) lives in
+`plugins/physical-engineering/`. A sparse installation should be enough to
+design a part, check exports from two tools, trace a purchased component and
+rebuild an assembly. Tests, recordings and presentation dependencies live
+outside the package.
 
-## What is reusable
+## What to exercise
 
-The same study lifecycle handles initialization, accepted requirement revisions,
-source snapshots, independent export readback, retained failures, handoff and
-source-based rebuild. `mechanical-part` accepts custom single-solid source and
-validated measurement requirements. The sensor plate supplies a runnable starter;
-CAD tests also use a separately authored spacer. The assembly-specific
-`drone-module` profile preserves the existing demonstration.
+| Review question | Run | Evidence to inspect |
+| --- | --- | --- |
+| Can a clean board still fail in its assembly? | [Change the Lantern 65 clearance](media/physical-engineering/lantern-65/Prompt-runbook.md#change-the-clearance-live). | Recheck the populated STEP at the installed height. Compare the gap and the material left around the screw pilot after the edit. |
+| Can another editor supply the geometry? | [Inspect independent STEP exports](../plugins/physical-engineering/references/step-examples.md) and [measure installed clearance](physical-engineering-enclosure-runbook.md). | Named solids, units, placement, nearest points and the original acceptance limit. Scope results to the supplied exports and model coverage. |
+| Does a supplier change affect assembly fit? | [Replace a handheld display](../plugins/physical-engineering/references/imported-assembly.md). | Part revision, specified thickness, failed gap and repeated check in the accepted assembly rebuild. |
+| Would an old analysis still appear current? | [Record a script, inputs and output](../plugins/physical-engineering/references/tool-exchange.md), then change an input. | The check must detect changed bytes. Review solver assumptions, execution and result validity separately. |
+| Can someone trace the electronics? | [Build the KiCad indicator](../plugins/physical-engineering/references/new-board/README.md) and review the [purchasing workflow](../plugins/physical-engineering/references/procurement.md). | Native project, electrical and layout reports, model coverage, designators, fitted quantities and supplier evidence for the selected revision. |
+| Can someone reproduce the mechanical work? | [Build an assembly](../plugins/physical-engineering/references/assembly-designs.md) or [revise a single part](../plugins/physical-engineering/references/custom-part.md). | Editable source, actual exported geometry, retained failures, declared tolerances and a clean rebuild from the delivery. Report untested requirements. |
 
-The generic checker supports dimensions/position, occupied envelope, solid mass,
-volume ranges, full-height Z-axis bores and box keepouts. It compares actual
-STEP/STL exports. New assembly classes and unsupported engineering properties
-need appropriate independent measurement methods; this is not a universal
-structural, manufacturing or assembly verifier.
+Use the [tool guide](../plugins/physical-engineering/references/tool-exchange.md)
+to check the scope of each claim. For example, a successful fit using an
+Onshape export says nothing about writing to the source document. Record the
+exporting tool and revision. Cite a native run separately if claiming one.
 
-## Review paths
+## Upgrade checks
 
-- [Plugin entry point](../plugins/physical-engineering/README.md)
-- [Custom requirements and model contract](../plugins/physical-engineering/references/custom-part.md)
-- [Single master test command and coverage](../tests/physical-engineering/README.md)
-- [Video, captions, poster and source provenance](media/physical-engineering/README.md)
-- [Optional drone session runbook](physical-engineering-demo-runbook.md)
+- Run [Pip](physical-engineering-demo-runbook.md) from an empty folder.
+  Confirm that the actual front left blade clips the board at 36° in the
+  first layout. Check all four revised sweeps, the closest part and the
+  open hardware assumptions. In the viewer, check that the eyes face you
+  and the board separates from its hood in the exploded view.
+- For assemblies with nested solids, recheck earlier gap decisions using the
+  current verifier. A buried component must fail a positive clearance limit.
+- New `init` studies default to `mechanical-part`. Select
+  `--profile drone-module` explicitly for the historical two-part exercise.
+  Rebuild archived work with the tools shipped in its handoff.
+- Review every file under an assembly recipe's `inputs/`. To include this
+  directory, set top-level `"include_inputs": true` in `assembly.json`.
+  Otherwise move it outside the recipe. Check the delivered
+  `source/design/inputs/` and inventory before sharing. This option applies
+  to assembly delivery. Standalone exchange records work independently.
+- Distinguish a missing model, a failed measurement and a skipped native test.
+  A clean geometry report covers only the parts and conditions it measured.
 
-The video is bound to the earlier drone implementation and presentation commits
-listed in its manifest. It remains a worked example, not test evidence for the
-new generic profile. No old recording has been relabeled as a newer run.
+## Run the checks
 
-## Automated release checks
+Use the [test guide](../tests/physical-engineering/README.md) to prepare the
+pinned runtime and configure KiCad. From the repository root, run the following
+with `PE_RUNTIME` set. Enable `PE_TEST_FILM=1` for the full design rebuild.
 
 ```sh
-export PE_RUNTIME="/absolute/path/to/pinned-runtime"
 export PE_PYTHON="$PE_RUNTIME/bin/python"
 npm run validate:marketplace
 npm run test:physical-engineering
@@ -42,41 +56,26 @@ npm run test:marketplace:runner
 npm run validate
 ```
 
-The marketplace dispatcher calls the same physical-engineering master. Its one
-plugin CI job runs supported Node versions sequentially, then audits pinned CAD,
-narration and presentation dependencies. Missing runtime or failed audit access
-is an error; no external integration is claimed from a skip.
+The [plugin workflow](../.github/workflows/physical-engineering.yml) runs the
+same master suite sequentially on Node 22.19, 24 and 26. The first run adds
+KiCad 9.0.2 and the full rebuild. The job checks tracked package files and
+audits pinned dependencies. Record the commit, runtime, host and skips.
+Install that revision into a clean Codex profile and confirm all three skills
+load in a new chat. Inspect the viewer, workbook and any drawings separately.
 
-The core tests cover a copied-package custom-part lifecycle, revised requirements
-against unchanged geometry, failed measurements, a corrected build, handoff and
-delivered-source rebuild in separate CAD state. Security checks exercise stale
-artifacts, path escapes, preserved requirement revisions, incomplete PASS reports
-and interrupted handoff publication. Geometry checks include changed features
-with equal summary measurements, missing mesh features and obstructed bores.
-Companion checks cover literal captions, preview file boundaries and replay
-artifact publication. They run through the same master command; browser and
-video qualification remain separate executed checks.
+## Review the delivery and publication
 
-A handoff is fully staged and hash-checked before promotion. Failed preparation
-keeps the prior handoff; a failed rename attempts restoration. A process or host
-crash during the rename interval can leave a complete prior handoff under its
-`handoff-previous-*` name. Local hashes detect inconsistency; they are not
-signatures or protection from arbitrary executable model source.
+Check the [permissions](../plugins/physical-engineering/README.md#permissions),
+[third-party notices](../plugins/physical-engineering/THIRD_PARTY_NOTICES.md) and any supplied scripts. Review executable source before
+running it. Hashes let reviewers check consistency. They cannot authenticate
+an author or determine whether a design is safe. PLM records, internal prices,
+licensed models and analysis inputs may have different sharing restrictions.
 
-## Publication boundary
+A single-part study stages the handoff before promotion. An interrupted rename
+can leave the prior handoff under `handoff-previous-*`. Preserve it for recovery.
 
-This PR prepares a community marketplace preview. Required CI, CLA and maintainer
-approval still gate merge under the repository's [publication policy](review-and-publish.md).
-The exact PR checks are the current validation record. Installed-Codex discovery,
-viewer behavior on each supported host and physical qualification need their own
-evidence; a direct CLI test does not establish those outcomes.
-
-The package adds no MCP server, hosted service or account. It executes reviewed
-local Python through separately installed Text-to-CAD and downloads pinned public
-dependencies during setup. No demo media or neural narration runtime is required
-for normal plugin use. The [data-flow and permission description](../plugins/physical-engineering/README.md#data-flow-and-scope)
-and dependency notices cover this behavior.
-
-Publishing this community marketplace entry is separate from official Plugins
-Directory submission. The latter would also require its applicable publisher,
-listing/policy URLs and portal review; this PR neither submits nor attests to it.
+Use current CI and the [publication checklist](review-and-publish.md) for
+merge decisions. [Example recordings](media/physical-engineering/README.md)
+and [archived rebuild reports](physical-engineering-assembly-rebuilds.md)
+describe their own revisions. Physical tests, manufacturing approval and
+official Plugins Directory submission each require independent review.

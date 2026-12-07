@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn the propeller · Pip</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#173034;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1150px;margin:clamp(18px,5vh,68px) auto;padding:0 clamp(16px,4vw,52px)}
+header,footer,.controls,.key,.scale{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #ced7d3;padding-bottom:14px}
+header b{font-size:23px;letter-spacing:-.04em}
+a{color:#155e56;text-underline-offset:4px}
+h1{font-size:clamp(30px,4.7vw,60px);line-height:1.04;letter-spacing:-.035em;margin:.65em 0 .55em}
+section{display:grid;grid-template-columns:1.8fr 1fr;gap:clamp(20px,3vw,44px);align-items:center}
+figure{margin:0}
+svg{display:block;border-radius:18px;background:#e7eeec;width:100%}
+.key{justify-content:center;flex-wrap:wrap;font-size:14px;padding:12px 0 0}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--color)}
+aside{min-width:0}
+.controls{gap:4px;padding:4px;border-radius:16px;background:#e4ebe7}
+button{font:inherit;font-weight:620;font-size:15px;cursor:pointer;border:0;border-radius:12px;color:#193632;padding:12px;background:transparent}
+.controls button{flex:1}
+button[aria-pressed=true],#play{color:white;background:#155e56}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a35b10;outline-offset:3px}
+#play{width:100%;margin-top:10px}
+output{display:block;margin:24px 0 0}
+#metric{display:block;color:var(--tone);font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#status{font-weight:650;color:var(--tone)}
+#detail{margin:8px 0 20px;min-height:3em}
+input{width:100%;accent-color:#155e56;cursor:pointer;margin:12px 0}
+footer{margin:30px 0 0;border-top:1px solid #ced7d3;padding:18px 0;align-items:start;color:#526360;font-size:14px}
+footer span{max-width:68ch}
+.hit,#sweep{display:none}
+@media(max-width:740px){section{grid-template-columns:1fr}main{max-width:590px}output{margin-top:14px}footer{display:block}footer a{display:block;margin-top:10px}#detail{min-height:auto;margin-bottom:12px}}
+</style>
+<main>
+<header><b>Pip</b><a href="viewer.html">Explore the drone in 3D →</a></header>
+<h1>Will the propeller hit the board?</h1>
+<section>
+<figure>
+<svg viewBox="-35 1 49 34" role="img" aria-label="Top view of the front left propeller and the two LED eyes. Markers show the nearest points or the collision.">
+<!-- solids -->
+<g id="gap" stroke="#172f33" stroke-width=".16" fill="white"><line/><circle r=".31"/><circle r=".31"/></g>
+<circle id="ring" r="2.1" stroke="#b62217" stroke-width=".18" fill="none"/>
+</svg>
+<figcaption class="key"><span style="--color:#41b4a6">Blade</span><span style="--color:#233549">Board</span><span style="--color:#ffb02e">LEDs</span><span id="legend" style="--color:#eb4430">Collision</span></figcaption>
+</figure>
+<aside>
+<div class="controls" role="group" aria-label="Board position">
+<button id="first" aria-pressed="true">First position</button><button id="back" aria-pressed="false"></button>
+</div>
+<output for="angle"><b id="metric"></b><span id="status"></span></output>
+<p id="detail"></p>
+<div class="scale"><label for="angle">Blade angle</label><b id="degrees"></b></div>
+<input id="angle" type="range" min="0" max="18" value="0" step="1">
+<button id="play">Turn the blade</button>
+</aside>
+</section>
+<footer><span>Front left rotor, seen from above. The first position uses a 3D measurement at each whole degree shown. Moving the board back shows the clearance for a full turn. Only the board and this propeller are shown.</span>
+<a href="clearance.json">All four rotor checks</a></footer>
+<noscript>Enable JavaScript to turn the blade, or open the clearance report.</noscript>
+</main>
+<script>
+'use strict';
+const data = /* measurements */null;
+const el = id => document.getElementById(id);
+const slider = el('angle');
+const [x,y] = data.shaft;
+let back = false, timer;
+el('back').textContent = data.shift + ' mm back';
+slider.min = data.start;
+slider.max = data.start + data.samples.length - 1;
+slider.value = slider.min;
+function show() {
+  const angle = Number(slider.value), index = angle - data.start;
+  const m = back ? data.sweep : data.samples[index];
+  const hit = m.volume > 0, ok = !hit && m.gap >= data.limit;
+  el('first').setAttribute('aria-pressed', String(!back));
+  el('back').setAttribute('aria-pressed', String(back));
+  el('degrees').textContent = angle + '°';
+  el('blade').setAttribute('transform', 'rotate(' + [-angle,x,y].join(' ') + ')');
+  el('board').setAttribute('transform', 'translate(0 ' + (back ? -data.shift : 0) + ')');
+  el('sweep').style.display = back ? 'inline' : 'none';
+  document.querySelectorAll('.hit').forEach((g,i) => g.style.display = !back && i === index ? 'inline' : 'none');
+  const [[a,b],[c,d]] = m.points;
+  const [line,p,q] = el('gap').children;
+  for (const [key,val] of Object.entries({x1:a,y1:-b,x2:c,y2:-d})) line.setAttribute(key,val);
+  for (const [dot,u,v] of [[p,a,b],[q,c,d],[el('ring'),a,b]]) {
+    dot.setAttribute('cx',u); dot.setAttribute('cy',-v);
+  }
+  el('gap').style.display = hit ? 'none' : 'inline';
+  el('ring').style.display = hit ? 'inline' : 'none';
+  el('legend').textContent = back ? 'Full turn with play' : 'Collision';
+  el('legend').style.setProperty('--color',back ? '#80bfb3' : '#eb4430');
+  document.documentElement.style.setProperty('--tone',hit ? '#b4261b' : ok ? '#145f53' : '#915407');
+  el('metric').textContent = hit ? m.volume.toFixed(3) + ' mm³' : m.gap.toFixed(2) + ' mm';
+  el('status').textContent = hit ? (back ? 'Inside the reserved space' : 'The blade clips the board')
+    : (ok ? 'Clear' : 'Below the ' + data.limit.toFixed(2) + ' mm limit') + (back ? ' over a full turn' : ' at this angle');
+  el('detail').textContent = back ? 'The shaded disk includes ' + m.play.toFixed(2) + ' mm of play. The readout now shows the closest approach over a full turn.'
+    : hit ? 'Red marks the material shared by the blade and board. Try moving the board back.'
+    : ok ? 'The target is ' + data.limit.toFixed(2) + ' mm. Turn the blade and watch the tip approach the corner.'
+    : 'The blade still clears, but the gap is already too small. Keep turning.';
+  el('play').textContent = timer ? 'Pause' : angle === Number(slider.max) ? 'Turn again' : 'Turn the blade';
+}
+function stop(){clearInterval(timer);timer=null;}
+slider.oninput = () => {stop();show();};
+el('first').onclick = () => {stop();back=false;show();};
+el('back').onclick = () => {stop();back=true;show();};
+el('play').onclick = () => {
+  if(timer){stop();show();return;}
+  if(slider.value === slider.max) slider.value = slider.min;
+  timer = setInterval(() => {
+    slider.stepUp();
+    if(slider.value === slider.max) stop();
+    show();
+  },150);
+  show();
+};
+show();
+</script>
+</html>

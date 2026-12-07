@@ -14,6 +14,30 @@ CLI = PACKAGE / 'scripts/engineering.py'
 
 
 class EditableAssemblyTest(unittest.TestCase):
+    def test_optional_viewer_camera(self):
+        # Use the same standalone imports as the archived viewer builder.
+        import runpy
+        from unittest.mock import patch
+
+        folder = PACKAGE / 'scripts/assembly_display'
+        with patch.object(sys, 'path', [str(folder), *sys.path]):
+            validate = runpy.run_path(str(folder / 'build.py'))['validate_display']
+        display = dict(title='Gauge', subtitle='Top', focus='jaw', focus_label='Jaw', explode={})
+        validate(display, {'jaw'})
+        camera = dict(yaw_deg=-90, elevation_deg=25, zoom=1.2)
+        validate({**display, 'camera': camera}, {'jaw'})
+        detail = dict(label='Handle', camera=camera)
+        validate({**display, 'details': {'handle': detail}}, {'jaw', 'handle'})
+        for invalid in ({'absent': detail}, {'jaw': detail}, {'handle': {}},
+                        {'handle': dict(label='Handle', camera={})}, []):
+            with self.subTest(details=invalid), self.assertRaises(ValueError):
+                validate({**display, 'details': invalid}, {'jaw', 'handle'})
+        for invalid in (None, {}, {'yaw_deg': float('nan')}, {'elevation_deg': 90},
+                        {'elevation_deg': 0}, {'zoom': True}, {'zoom': 0}, {'zoom': 5}):
+            value = {**camera, **invalid} if invalid else invalid
+            with self.subTest(camera=value), self.assertRaises(ValueError):
+                validate({**display, 'camera': value}, {'jaw'})
+
     def test_new_gauge_from_empty_workspace_and_copied_plugin(self):
         """Build a different topology and verify a functional gap without either starter."""
         with tempfile.TemporaryDirectory() as tmp:
