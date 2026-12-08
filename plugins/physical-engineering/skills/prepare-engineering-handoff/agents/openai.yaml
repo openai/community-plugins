@@ -1,6 +1,6 @@
 interface:
   display_name: "Prepare an Engineering Handoff"
-  short_description: "Rebuild CAD and check board files and purchasing lists"
-  default_prompt: "Use $prepare-engineering-handoff to rebuild my design, check the BOM and include applicable board and supplier files."
+  short_description: "Rebuild assemblies and trace parts and reports"
+  default_prompt: "Use $prepare-engineering-handoff to rebuild the assembly, reconcile the BOM and link each result to its source revision."
 policy:
   allow_implicit_invocation: true

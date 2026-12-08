@@ -1,5 +1,57 @@
 # Present Lantern 65 in Codex Desktop
 
+## Change the clearance live
+
+[Watch the six-minute film](https://github.com/openai/community-plugins/pull/65#lantern-65) or start with the [interactive review](Lantern-65-review.zip). Unzip it and open `Lantern-65-review/index.html` in a browser. The diagrams and files work offline. Orbit and separation use WebGL 2. The complete film archive and the supplier links need a connection.
+
+1. **Aircraft.** Choose **Exploded**, then **Controller**. Ask whether four aligned holes are enough to release this board.
+2. **Board.** Follow the clock out of U1, the gyro data back from U2 and a motor command out to the speed controller. Open the included schematic or the editable KiCad project.
+3. **Fit.** Step through all three frames at 0.50 mm. Stop on **Four pockets**. There are zero collisions. Would you print it? Show the 0.429 mm nose gap. Select **Nose relief**, then raise the limit to 0.70 mm. The slider applies a new limit to the saved measurements.
+4. **Quote.** Find U2 in the placement file and supplier BOM. Show what the five-board cart covers. Open the aircraft workbook for the separate motor, camera and radio purchases.
+5. **Try it.** Make a fourth frame in front of the audience. Open the extracted review folder as the project in Codex Desktop. [Install Physical Engineering](../../../../plugins/physical-engineering/README.md#install) and [prepare its CAD runtime](../../../../plugins/physical-engineering/references/assembly-designs.md#prepare-the-runtime-once) before the demo. No KiCad install or supplier account is needed for the fit change. Send these prompts one at a time.
+
+```text
+Use $verify-engineering-design. The frame now needs 0.70 mm clearance to the populated controller. Measure Aircraft/components/frame.step against Flight-controller/assembly/Whoop-F405-A-mechanical.step with the board translated (0, 0, 6) mm and no rotation. Run assembly-fit on the solids. Show the closest points, the gap and the decision. Save the evidence in a new folder.
+```
+
+```text
+Use $engineer-subsystem. Keep the board, screw axes, motor seats and guards fixed. Inspect Aircraft/source/design/geometry/aero_frame.py and edit a copy. Change only the radius of the cut beside the two front canopy screws to clear 0.70 mm with margin. Export a new STEP, reopen it and rerun the identical fit check. Show both gaps and how much wall remains between each pilot hole and the cut. Keep the original files.
+```
+
+<details>
+<summary>Measured example and rehearsal commands</summary>
+
+Increasing the relief radius from 3.00 to 3.10 mm took the measured gap from 0.694849 to 0.794849 mm. Both versions had zero collisions. The nominal wall beside each pilot shrank from 0.664 to 0.564 mm. The new frame meets the gap requirement. Check print tolerance and screw retention before accepting the thinner wall.
+
+The nearest pair stays at the nose. In the height band where the cut and screw pilot overlap, the nominal wall in millimetres is `hypot(2.40, 22 − 18.3848) − relief_radius − 0.675`. This is a local geometric check. Part tolerances, flex, printed strength and flight still need testing.
+
+For an exact rehearsal, set `PE_PLUGIN` to the installed plugin directory and `PE_RUNTIME` to the prepared CAD environment. Review the frame script first. From the unzipped review folder, use a fresh output directory.
+
+```sh
+(
+set -eu
+out=$(mktemp -d "$PWD/trial.XXXXXX")
+py="$PE_RUNTIME/bin/python"
+board=Flight-controller/assembly/Whoop-F405-A-mechanical.step
+fit() {
+  "$py" "$PE_PLUGIN/scripts/engineering.py" assembly-fit "$1" "$board" "$2" \
+    --translate-mm 0 0 6 --min-mm 0.70 --runtime "$PE_RUNTIME"
+}
+# The measured shortfall returns 2. Inspect the report before cutting.
+rc=0
+fit Aircraft/components/frame.step "$out/before" || rc=$?
+test "$rc" -eq 2 && test -s "$out/before/fit.json" || exit 1
+sed 's/4\.90,3\.00,3\.20/4.90,3.10,3.20/' Aircraft/source/design/geometry/aero_frame.py > "$out/aero_frame.py"
+"$py" "$out/aero_frame.py" "$out/frame.step"
+fit "$out/frame.step" "$out/after"
+printf 'Open the before and after fit.step files in %s\n' "$out"
+)
+```
+
+</details>
+
+## Recreate the film
+
 Use **A** to create a flight controller and airframe from briefs. Pause whenever a new native artifact appears and inspect it in KiCad or the CAD viewer. Use **B** when you want the copper and frame contours to match the recorded aircraft exactly. Prepare the tools and downloads before the speaking slot. [Films, presenter script and design downloads](README.md)
 
 ## A. Author both designs from briefs

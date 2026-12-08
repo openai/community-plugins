@@ -19,7 +19,11 @@
     "altium",
     "pcb",
     "bill-of-materials",
-    "requirements"
+    "requirements",
+    "step",
+    "ecad",
+    "design-verification",
+    "procurement"
   ],
   "skills": "./skills/",
   "interface": {

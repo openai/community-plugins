@@ -18,6 +18,9 @@ version, use the [general circuit workflow](../circuit-authoring.md).
 
 Set `PE_PLUGIN` to the installed Physical Engineering directory. Set
 `PE_PYTHON` to an absolute Python 3.14 executable for the plugin commands.
+If you prepared the [CAD runtime](../assembly-designs.md#prepare-the-runtime-once),
+use `export PE_PYTHON="$PE_RUNTIME/bin/python"`. The separate
+`PE_KICAD_PYTHON` interpreter loads KiCad's own board editing tools.
 For a standard macOS installation, set the native tools as follows.
 
 ```sh
@@ -77,6 +80,12 @@ LED. Inspect the plots and drills in `release/fabrication.zip`. Cross-check
 the three BOM and placement rows. The packages are generic. Manufacturer,
 order code and datasheet are unassigned. Select real parts, check ratings,
 polarity and shop constraints, and test brightness on a prototype.
+
+## Design the cover
+
+Continue with [the power connector and cover](../indicator-enclosure.md).
+Use the actual J1 placement and populated STEP from this run. Compare two
+covers, inspect the blocked insertion path and measure the revised opening.
 
 ## Change the design
 

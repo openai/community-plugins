@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -21,10 +22,37 @@ class ProfileIntegrity(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / 'study'
-        engineering.initialize(self.root, profile='mechanical-part')
+        engineering.initialize(self.root)
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_new_studies_default_to_an_editable_mechanical_part(self):
+        study = self.root.parent / 'cli'
+        result = subprocess.run([sys.executable, '-B', SCRIPTS / 'engineering.py', 'init', study],
+                                capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(result.stdout)['profile'], 'mechanical-part')
+        for root in (self.root, study):
+            state = engineering.load_study(root)
+            self.assertEqual(state['fixture'], 'mechanical-part')
+            self.assertEqual(engineering.active(state)['requirements']['part_name'], 'sensor_plate')
+            self.assertTrue((root / 'src/model.py').is_file())
+
+    def test_handoff_without_a_profile_keeps_the_legacy_module(self):
+        bundle = self.root.parent / 'legacy'
+        destination = self.root.parent / 'restored'
+        state = engineering.initialize(bundle, profile='drone-module')
+        engineering.write_json(bundle / 'requirements.json', engineering.active(state)['requirements'])
+        engineering.write_json(bundle / 'manifest.json', {
+            'package_hashes': engineering.package_hashes(), 'requirement_revision': 'R001',
+            'sha256': engineering.hashes(bundle),
+        })
+        # Stop at the CAD invocation, after the real receipt check and study initialization.
+        with mock.patch.object(engineering, 'execute_run', side_effect=RuntimeError('ready to build')):
+            with self.assertRaisesRegex(RuntimeError, 'ready to build'):
+                engineering.reproduce(bundle, destination, Path('/unused'))
+        self.assertEqual(engineering.load_study(destination)['fixture'], 'drone-module')
+        self.assertEqual(engineering.hashes(destination / 'src'), engineering.hashes(bundle / 'src'))
 
     def test_arbitrary_valid_requirements_are_preserved_without_mutating_source(self):
         before = engineering.hashes(self.root / 'src')
@@ -59,7 +87,7 @@ class ProfileIntegrity(unittest.TestCase):
                 engineering.change(self.root, reason='Invalid change', **kwargs)
             self.assertEqual((self.root / 'study.json').read_bytes(), before)
         drone = Path(self.temp.name) / 'drone'
-        engineering.initialize(drone)
+        engineering.initialize(drone, profile='drone-module')
         with self.assertRaises(engineering.Refused):
             engineering.change(drone, requirements=original, reason='Wrong profile')
 

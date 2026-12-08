@@ -1,12 +1,30 @@
-# Lantern 65 · A flight controller that fits its aircraft
+# Lantern 65 · Can we keep the flight controller?
 
-[Watch the narrated film or the silent stage edition](https://github.com/openai/community-plugins/pull/61#lantern-65--engineering-a-quad-from-scratch-in-codex). Start with an empty KiCad board, wire a five-signal gyro interface in the native schematic editor, and follow one motor signal to its solder land. Then put that populated board into the quad. The first frame cuts through four board corners and two resistors. Follow that same board into the supplier’s parts match, placement preview and saved five-board cart. [Presenter script](Read-along.pdf) · [Editable script](Read-along.md) · [Live prompts and exact rehearsal commands](Prompt-runbook.md)
+[Watch six minutes in Codex](https://github.com/openai/community-plugins/pull/65#lantern-65) · [Download the interactive review](Lantern-65-review.zip) · [Run it live](Prompt-runbook.md#change-the-clearance-live)
 
-![Lantern 65 digital prototype with its guarded propellers and serviceable controller stack](Lantern-65.png)
+The mounting holes line up. KiCad reports a clean board. Put the populated controller into the aircraft and four corners of the board and two resistors cut into the frame. A print of the first revision would catch on the electronics.
+
+![Three measured frame sections. The first collides, the second misses the 0.50 mm requirement and the third passes.](frame-comparison.svg)
+
+The stripes show one corner cutting into a propeller guard. Four pockets remove every collision. The closest point is now at the nose. The last two panels show the same canopy post at the same scale. The dashed line marks the material Codex removed to keep the original board.
+
+## Take the tour
+
+Unzip [Lantern-65-review.zip](Lantern-65-review.zip) and open `index.html`. The tour runs locally in a browser. Use WebGL 2 to orbit and separate the aircraft. The included design files open independently.
+
+- **Aircraft.** Lift off the camera pod. Isolate the controller or the bare frame. Open the complete STEP assembly and the three printable meshes.
+- **Board.** Follow the SPI clock, gyro data and fourth motor command on copper from the fabrication plots. Open `Flight-controller/design/Whoop-F405-A.kicad_pro` in KiCad to edit the board.
+- **Fit.** Compare three cuts through the installed board. Move the required gap to **0.70 mm**. Even the last frame now falls short.
+- **Quote.** Pick any of the 26 placements. Follow its order code into the board BOM and compare the five-board cart with the full aircraft workbook.
+- **Try it.** [Give Codex a new clearance requirement](Prompt-runbook.md#change-the-clearance-live). Make a fourth frame, measure the exported solid and check how much wall is left beside the screw.
+
+For a talk, use the [silent cut](https://github.com/user-attachments/assets/171a0850-5f33-4490-bc43-85146345cffd), [presenter script](Read-along.pdf) or [editable notes](Read-along.md). The [full source kit](Lantern-65-design-kit.zip) preserves the recorded design and rebuild evidence. The live exercise uses the current plugin.
+
+[![Lantern 65 digital prototype with its guarded propellers and serviceable controller stack](Lantern-65.png)](https://github.com/openai/community-plugins/pull/65#lantern-65)
 
 ## Use the installed plugin on your own design
 
-The [product workflow](../../../../plugins/physical-engineering/references/product-workflow.md) starts in an empty project. The downloads below preserve the exact revisions shown on screen.
+The [product workflow](../../../../plugins/physical-engineering/references/product-workflow.md) covers both new designs and changes to existing projects. For another CAD or board editor, see [what to exchange](../../../../plugins/physical-engineering/references/tool-exchange.md). The downloads below preserve the revisions shown on screen.
 
 | In the film | How to do it on another project |
 | --- | --- |

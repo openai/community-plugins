@@ -10,7 +10,7 @@ and failed run; a separate checker measures the delivered exports.
 The earlier CLI replay contains the observed work, including setup and waits.
 This presentation explains the construction and fit change with a deliberate
 camera, readable section views and one measurement at a time. Use it before the live
-exercise in the [demo runbook](../../../../docs/physical-engineering-demo-runbook.md).
+exercise in the [demo runbook](../../../../docs/physical-engineering-battery-tray-runbook.md).
 The closing introduces that next live exercise: build from the brief, then change
 the battery requirement, inspect the failed fit and generate the revised handoff. Keep the spoken story
 and on-screen copy focused on that progression. Provenance, runtime details and

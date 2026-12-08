@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pip · Physical Engineering in Codex</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#183432;font:16px/1.52 system-ui,sans-serif}
+main{max-width:1160px;padding:0 clamp(19px,4vw,55px);margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{padding:24px 0;border-bottom:1px solid #cbd5cf;font-weight:620}
+header span,footer{font-size:14px;color:#49635b}
+article{display:grid;grid-template-columns:1fr 1.45fr;align-items:center;gap:4%;padding:36px 0}
+h1{font-size:clamp(45px,6vw,80px);letter-spacing:-.065em;line-height:1;margin:0}
+p{margin:18px 0 23px;max-width:40ch}
+img{width:100%;display:block;border-radius:18px}
+a{color:#145f56;text-underline-offset:4px}
+nav{justify-content:flex-start;gap:14px}
+nav a:first-child{background:#145f56;color:white;padding:12px 18px;border-radius:28px;text-decoration:none;font-weight:610}
+a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #995f00;outline-offset:4px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5%;border-top:1px solid #cbd5cf;padding:25px 0 8px}
+h2{font-size:20px;letter-spacing:-.02em;margin:0}
+section p{font-size:15px;margin:8px 0 14px;color:#456158}
+section a{display:table;margin:6px 0}
+footer{border-top:1px solid #cbd5cf;margin:22px 0;padding:17px 0}
+@media(max-width:750px){article,section{grid-template-columns:1fr;gap:22px}article{padding:20px 0}img{grid-row:1}header{padding:14px 0}}
+</style>
+<main>
+<header>Codex &nbsp; / &nbsp; Physical Engineering <span>65 mm quadcopter &nbsp; · &nbsp; Revision A</span></header>
+<article>
+<div><h1>Inside Pip.</h1>
+<p>Pip starts rolling right. How does the little board under that smile know which motors to speed up?</p>
+<nav><a href="fc/trace.html">Follow the signal →</a><a href="model/viewer.html">Explore in 3D</a></nav></div>
+<img src="pip.png" alt="Pip with its controller under the frame and a pair of glowing eyes. CAD render of the reference design.">
+</article>
+<section>
+<div><h2>1. Read the gyro</h2>
+<p>Follow the highlighted copper into the F405. Switch to Motors and find the command for motor two.</p>
+<a href="fc/schematic.pdf">Controller schematic</a>
+<a href="fc/project/pip-fc.kicad_pro">Open the KiCad project</a>
+<a href="fc/release/fabrication.zip">Controller Gerbers and drills</a></div>
+<div><h2>2. Fit the controller</h2>
+<p>All four holes line up. The guards still block the board. Open the exploded view to see how it goes in from below.</p>
+<a href="model/viewer.html">Assembly and exploded view</a>
+<a href="model/top-entry.step">Blocked insertion in CAD</a>
+<a href="model/assembly.step">Complete assembly STEP</a></div>
+<div><h2>3. Turn the blade</h2>
+<p>Follow the two wires up to the eyes. Now turn motor two’s propeller. How far does the face need to move?</p>
+<a href="model/turn.html">Turn the blade →</a>
+<a href="board/project/eyes.kicad_pro">Eye board in KiCad</a>
+<a href="model/bom.xlsx">Full parts workbook</a></div>
+</section>
+<footer><span>Reference render with illustrative lighting. Physical fit, powered control and flight await testing.</span>
+<a href="controller/firmware/README.md">Firmware and setup</a></footer>
+</main></html>

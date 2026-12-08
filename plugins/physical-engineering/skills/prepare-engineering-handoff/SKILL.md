@@ -1,53 +1,48 @@
 ---
 name: prepare-engineering-handoff
-description: Package an assembly or CAD study with source, measurements, KiCad or Altium board files and BOM. Rebuild the handoff in a fresh directory and compare results.
+description: Prepare a reproducible CAD and PCB handoff. Rebuild assemblies or studies, check exports, reconcile the BOM and include supplied reports and parts records for review. Use for KiCad and Altium Designer projects.
 ---
 
 # Prepare an engineering handoff
 
-For an Altium board alone, go directly to [capture and verification](../../references/altium.md). Preserve the project and selected variant, keep the reviewed manifest digest separately and list pending native checks. Skip assembly commands unless an assembly is requested.
+Identify the recipient, requested decision, revision and variant. Set `PE_PLUGIN` to the installed root, two directories above this skill directory. Keep original sources and failed revisions intact. Package only the files needed and permitted for this recipient.
 
-## Multi-part assembly
+## Preserve the engineering context
 
-Set `PE_PLUGIN` to the absolute installed root, two directories above this skill directory. Follow the [assembly guide](../../references/assembly-designs.md) for one-time runtime setup. From the workspace, use the user's authored recipe and fresh delivery directories.
+Use the [product workflow](../../references/product-workflow.md) and [exchange guide](../../references/tool-exchange.md). For a board-only delivery, fit review or analysis, deliver the specific project and evidence directly. A mechanical assembly is optional.
 
-For electronics, follow the [product handoff](../../references/product-workflow.md). Keep the project, exports, installed pose and remaining tests together. Use [KiCad verification](../../references/board-design.md) for KiCad. For Altium, [capture one saved revision and variant](../../references/altium.md), preserve its original exports and native reports, and bind the snapshot using `altium` in the [procurement breakdown](../../references/procurement.md). Document unresolved library dependencies and native checks. Recheck quantities and link the exact revision to supplier evidence. Stop at the draft request unless the user authorizes sending the selected files. Obtain separate authorization for an order.
+- Name each native source, revision, owning tool, units, installation transform and export settings. Record dependencies and exact manual steps needed to repeat unavailable operations. Keep authorized links to cloud versions when native sources cannot travel.
+- Keep selected PLM rows, supplier drawings, solver inputs, reviewed analysis code and reports together. Record the input/output relationships for reviewed results with `scripts/exchange.py`. Check existing records and investigate mismatches. Never refresh hashes to disguise stale evidence. State which calculations were rerun.
+- For Altium, [capture the saved project and variant](../../references/altium.md), preserve original reports and exports, pin the snapshot digest in the purchasing recipe and identify pending native checks. For a board, retain the native project, model coverage, variant, [checks and fabrication exports](../../references/board-design.md). [Trace parts](../../references/procurement.md) from installed items through fitted references to order quantities and exact supplier files. Identify exclusions, dated terms and substitutions that need review.
+
+## Rebuild an assembly
+
+Follow the [assembly guide](../../references/assembly-designs.md) for runtime setup. Put selected attachments in `inputs/`, board and procurement files in `boards/`, and source mappings and remaining tests in `handoff.md`. Review the entire inputs directory before setting `"include_inputs": true` in `assembly.json`. Everything in that directory travels apart from ignored sidecars. Link delivered attachments under `source/design/inputs/`. Inspect supplied code before execution.
 
 ```sh
-python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build "$PWD/my-design" "$PWD/first-take"
-python3 "$PE_PLUGIN/scripts/engineering.py" assembly-verify "$PWD/first-take"
-sh "$PWD/first-take/rebuild.sh" "$PWD/rehearsal"
+python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build my-design delivery-a
+python3 "$PE_PLUGIN/scripts/engineering.py" assembly-verify delivery-a
+sh delivery-a/rebuild.sh rebuilt-a
 ```
 
-Present the regenerated viewer, board files when supplied, formatted workbook and measured results. Link each native board revision to its source and any ECAD checks actually run. If the user asks for the supplied aircraft, the [Whoop 65 guide](../../references/whoop-65.md) gives the reference command.
+Open the viewer, workbook and measurements. Inspect the comparison and inventory. The rebuild repeats the assembly generator and its declared checks. Native CAD feature histories, board validation, simulations and supplier state require their own evidence.
 
-## Single part or two-part module
+## Rebuild a single-part study or specialized study
 
-Set `PE_STUDY` to the selected study directory.
-Read [compatibility](../../references/compatibility.md) for the profile's scope.
+With `PE_RUNTIME` set, run `resume` and confirm the requirements and selected run. Resolve failed or unknown required measurements before claiming a passing handoff.
 
-1. Run `python3 "$PE_PLUGIN/scripts/engineering.py" resume "$PE_STUDY"` and confirm active requirements and the selected run. Retain failed
-   evidence; failed/unknown required checks block handoff.
-2. Run `python3 "$PE_PLUGIN/scripts/engineering.py" handoff "$PE_STUDY"`. It rebuilds source and rechecks actual STEP/STL exports
-   before packaging requirements, measurements, BOM and rebuild instructions.
-   The drone profile also generates and checks its dimensioned PDF and assembly
-   notes. The generic profile does not promise an engineering drawing.
-3. Inspect the delivered geometry and any PDF. Trace each changed requirement to
-   its measurement and exact file. Report solid-density mass separately from
-   purchased components and unresolved physical requirements.
-4. Execute `sh "$PE_STUDY/handoff/reproduce.sh" "$PWD/rebuilt-study"` with `PE_RUNTIME` set.
-   Use a separate runtime too when qualifying a
-   cold installation. Inspect received executable source before running it;
-   hashes detect changed files but do not establish trust in the author.
-5. Compare the new measurements within recorded tolerances and retain the
-   receipt. Report what ran and any differences. Preserve original studies;
-   never stop another study's CAD server.
+```sh
+python3 "$PE_PLUGIN/scripts/engineering.py" resume my-part
+python3 "$PE_PLUGIN/scripts/engineering.py" handoff my-part
+sh my-part/handoff/reproduce.sh rebuilt-study
+```
 
-State missing validation honestly. An automated rebuild does not establish a
-physical assembly or a successful installed-Codex session. Demo recording and
-facilitator exercises are optional companion activities, not prerequisites for
-using this plugin on another project.
+Inspect STEP/STL, any drawing, requirements and measurement comparisons. Preserve the receipt and note the [profile's coverage](../../references/compatibility.md). Use a separately prepared runtime when testing a cold installation. Leave other studies and their CAD servers alone.
 
-Before sharing evidence, inspect for private inputs, personal paths, credentials
-and token-bearing viewer URLs. Publish or send only within the user's authorized
-scope. A local engineering handoff and a plugin release are separate actions.
+## Deliver
+
+When prototype data exists, identify the as-built unit, substitutions, test conditions, method and uncertainty. Compare readings to predictions and record unexplained differences. For a first build, name the measurement that could change the decision and where to take it.
+
+Link the selected revision, rebuild instructions, results and unresolved requirements. Distinguish measurements made now, supplied reports, planned tests and approvals. A failed design can be useful as a documented review result. Never call it ready for release.
+
+Inspect the whole bundle for private source, licensed data, supplier terms, credentials, personal paths and viewer tokens. Separate the internal rebuild package from a supplier subset. Keep requests local until authorized to share the specific files. Obtain separate authorization for purchases and external release changes.
