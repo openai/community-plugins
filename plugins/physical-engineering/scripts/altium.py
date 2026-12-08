@@ -13,6 +13,8 @@ from assembly_catalog.procurement import file_hash
 
 def parser():
     cli = argparse.ArgumentParser(description=__doc__, epilog=(
+        "In the full plugin, use altium_design.py for schematics and PCB imports, "
+        "altium_layout.py for staged edits and altium_release.py to verify and package outputs. "
         "See references/altium.md for native Designer MCP, Output Job settings and review. "
         "No command here runs an electrical check, opens Designer or sends files."))
     sub = cli.add_subparsers(dest="action", required=True)

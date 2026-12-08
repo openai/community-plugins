@@ -1,7 +1,7 @@
 {
   "name": "physical-engineering",
-  "version": "0.5.0-preview.1",
-  "description": "Design mechanical assemblies and KiCad boards, work with Altium Designer projects and exports, measure fit, and trace installed parts into a purchasing workbook.",
+  "version": "0.5.0-preview.2",
+  "description": "Design mechanical assemblies and KiCad boards, prepare editable Altium Designer imports and PCB layouts, measure fit, and trace installed parts into a purchasing workbook.",
   "author": {
     "name": "Tony Loehr",
     "url": "https://github.com/tonyloehr"
@@ -29,7 +29,7 @@
   "interface": {
     "displayName": "Physical Engineering",
     "shortDescription": "Design and check CAD, boards and parts",
-    "longDescription": "Create editable CAD, print meshes, exploded assemblies and sourced bills of materials. Check fit on exported solids. Use KiCad for native circuit edits, checks and fabrication exports. The Altium preview supports saved projects, pin comparisons and exported assembly data. Live schematic work uses the separately licensed Designer MCP extension. Native Altium layout checks and exports require Designer. Rebuild the mechanical handoff and prepare a local quote request for review.",
+    "longDescription": "Create editable CAD, print meshes, exploded assemblies and sourced bills of materials. Check fit on exported solids. Use KiCad for native circuit edits, checks and fabrication exports. The Altium preview builds schematic and PCB imports, stages component moves and copper routes, compares pins and packages checked manufacturing outputs. Live schematic work uses the separately licensed Designer MCP extension. Native Altium layout checks and exports require Designer. Rebuild the mechanical handoff and prepare a local quote request for review.",
     "developerName": "Tony Loehr",
     "category": "Developer Tools",
     "websiteURL": "https://github.com/openai/community-plugins",

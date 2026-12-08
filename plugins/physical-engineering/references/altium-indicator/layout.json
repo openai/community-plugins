@@ -1,0 +1,8 @@
+{
+  "routes": [
+    {"net": "VCC", "pins": [["J1", "1"], ["R1", "1"]], "layer": "Top Layer", "width_mm": 0.35, "bends_mm": []},
+    {"net": "LED_A", "pins": [["R1", "2"], ["D1", "2"]], "layer": "Top Layer", "width_mm": 0.35, "bends_mm": []},
+    {"net": "RETURN", "pins": [["D1", "1"], ["J1", "2"]], "layer": "Top Layer", "width_mm": 0.35,
+     "bends_mm": [[19.4, 6], [18.4, 5], [5.46, 5]]}
+  ]
+}

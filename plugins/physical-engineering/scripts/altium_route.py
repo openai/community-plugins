@@ -20,7 +20,7 @@ def unique_keys(pairs):
     return dict(pairs)
 
 
-def request(plan, board_name):
+def validate_route(plan):
     """Keep project data out of executable source. Integer micrometres avoid locale conversions."""
     if not isinstance(plan, dict) or set(plan) != {'net', 'pins', 'layer', 'width_mm'}:
         raise ValueError('Supply only net, pins, layer and width_mm')
@@ -42,7 +42,11 @@ def request(plan, board_name):
     if not (isinstance(width, Decimal) and width.is_finite() and Decimal('0.05') <= width <= 1
             and width == Decimal(int(width * 1000)) / 1000):
         raise ValueError('Use a numeric width_mm from 0.050 to 1.000 in whole micrometres')
-    lines = ['PE-ROUTE-1', board_name, net, *pins[0], *pins[1], plan['layer'], str(int(width * 1000))]
+    return [net, *pins[0], *pins[1], plan['layer'], str(int(width * 1000))]
+
+
+def request(plan, board_name):
+    lines = ['PE-ROUTE-1', board_name, *validate_route(plan)]
     return ('\r\n'.join(lines) + '\r\n').encode('ascii')
 
 
@@ -51,7 +55,11 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def prepare(board, plan_path, directory):
+def stage(board, plan_path, directory, action, encode):
+    """Publish an opaque board copy, a fixed script and a non-executable request together."""
+    if action not in ('Route', 'Layout'):
+        raise ValueError('Unknown PCB action')
+    suffix = action.lower()
     board, plan_path, directory = (p.expanduser() for p in (board, plan_path, directory))
     if (board.suffix.lower() != '.pcbdoc' or board.is_symlink() or not board.is_file()
             or not board.stat().st_size):
@@ -64,37 +72,42 @@ def prepare(board, plan_path, directory):
     raw = plan_path.read_bytes()
     plan = json.loads(raw.decode('utf-8-sig'), parse_float=Decimal, parse_int=Decimal,
                       object_pairs_hook=unique_keys)
-    stem = 'PE-Route-' + uuid.uuid4().hex
+    stem = f'PE-{action}-' + uuid.uuid4().hex
     name = stem + '.PcbDoc'
-    data = request(plan, name)
+    data = encode(plan, name)
+    filename = f'{stem}.{suffix}.txt'
     directory = directory.resolve()
     directory.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=directory.parent) as tmp:
-        stage = Path(tmp) / 'route'
+        stage = Path(tmp) / suffix
         stage.mkdir()
         original = digest(board)
         shutil.copyfile(board, stage / name)
         if digest(stage / name) != original or digest(board) != original:
             raise ValueError('Board changed while copying. Save and close it, then retry.')
-        for file in ('Route.PrjScr', 'Route.pas'):
+        for file in (action + '.PrjScr', action + '.pas'):
             shutil.copyfile(SCRIPTS / file, stage / file)
         (stage / 'plan.json').write_bytes(raw)
-        (stage / (stem + '.route.txt')).write_bytes(data)
+        (stage / filename).write_bytes(data)
         result = {
             'status': 'prepared', 'native_checks': 'not run', 'board': name,
             'source': board.name, 'source_sha256': original,
-            'request': stem + '.route.txt', 'script_project': 'Route.PrjScr',
-            'next': 'Open the copy in Designer. Run baseline DRC and InspectRoute before considering ApplyRoute.',
+            'request': filename, 'script_project': action + '.PrjScr',
+            'next': f'Open the copy in Designer. Run baseline DRC and Inspect{action} before considering Apply{action}.',
         }
         (stage / 'prepared.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
         stage.rename(directory)
     return {**result, 'directory': str(directory)}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def prepare(board, plan_path, directory):
+    return stage(board, plan_path, directory, 'Route', request)
+
+
+def cli(description, plan_help, prepare):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('board', type=Path, help='Saved .PcbDoc (copied as opaque bytes)')
-    parser.add_argument('plan', type=Path, help='JSON with net, pins, layer and width_mm')
+    parser.add_argument('plan', type=Path, help=plan_help)
     parser.add_argument('directory', type=Path, help='New directory outside the board folder')
     args = parser.parse_args()
     try:
@@ -103,6 +116,10 @@ def main():
         print(json.dumps({'status': 'fail', 'error': str(exc)}))
         return 2
     return 0
+
+
+def main():
+    return cli(__doc__, 'JSON with net, pins, layer and width_mm', prepare)
 
 
 if __name__ == '__main__':

@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
@@ -15,6 +16,7 @@ PLUGIN = "plugins/physical-engineering"
 MARKET = ".agents/plugins/marketplace.json"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / PLUGIN / "scripts"))
+import altium_design
 from assembly_catalog.altium_nets import inventory
 from assembly_catalog.native_release import verify_export
 
@@ -33,7 +35,8 @@ def plugin_files():
     files = {MARKET: encoded({"name": "physical-engineering-preview",
                               "interface": {"displayName": "Physical Engineering Preview"},
                               "plugins": [entry]}),
-             "START-HERE.md": guide}
+             "START-HERE.md": guide,
+             "check_kit.py": (HERE / "altium/check_kit.py").read_bytes()}
     names = subprocess.check_output(
         ["git", "ls-files", "-z", "--", PLUGIN], cwd=ROOT)
     for name in names.decode().split("\0"):
@@ -69,6 +72,23 @@ def control_files(study):
         files["control/kicad/" + name] = (project / name).read_bytes()
     for name in ("bom.csv", "placements.csv", "board.step"):
         files["control/" + name] = (release / name).read_bytes()
+    return files | import_files(nets)
+
+
+def import_files(expected):
+    """Fail the build if the import sources diverge from the native KiCad walkthrough."""
+    example = ROOT / PLUGIN / "references/altium-indicator"
+    files = {}
+    with TemporaryDirectory() as tmp:
+        for mode in ("placed", "routed"):
+            out = Path(tmp) / mode
+            layout = example / "layout.json" if mode == "routed" else None
+            altium_design.build(example / "parts.json", example / "wire.json", out, layout)
+            actual, _ = inventory(out / "expected.csv")
+            if {"/" + name: pins for name, pins in actual.items()} != expected:
+                raise ValueError(f"{mode} import differs from the KiCad control")
+            for path in out.iterdir():
+                files[f"import/{mode}/{path.name}"] = path.read_bytes()
     return files
 
 

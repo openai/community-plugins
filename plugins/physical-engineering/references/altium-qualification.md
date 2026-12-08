@@ -7,9 +7,9 @@ step. This is a test procedure. Record actual results for each machine.
 
 ## What to have ready
 
-- A Windows workstation with a licensed Altium Designer 26.5 or newer and
-  scripting enabled. Record the exact build. Add the KiCad Importer only
-  for the optional migration trial.
+- A Windows workstation with a licensed Altium Designer 26.5 or newer.
+  Enable scripting and the EAGLE importer. Record the exact build. Add the
+  KiCad Importer only for the optional migration trial.
 - Codex on that PC with this plugin version. For live schematic tools, enable
   the separately licensed [Designer MCP connection](altium.md). Confirm that
   experimental schematic editing is permitted before testing writes.
@@ -26,12 +26,14 @@ Use the test kit's `control/expected.csv`, BOM, placements and populated STEP.
 Alternatively run the KiCad walkthrough and keep `wired/reports/after.xml`
 as the independent pin table, along with its electrical and layout reports.
 
-Create a native Designer project. Use a vertical two-pin 2.54 mm header J1,
-a 680 Ω 1206 resistor R1 and a red 1206 LED D1 (pin 2 anode). Wire J1.1
+Import the matched schematic and board from the kit's `import/routed` folder
+or [generate the pair](altium-design.md). Preserve the conversion log.
+Check the resulting project against the control. Expect a vertical two-pin 2.54 mm header J1,
+a 680 Ω 1206 resistor R1 and a red 1206 LED D1 (pin 2 anode). Verify J1.1
 to R1.1 (VCC), R1.2 to D1.2 (LED_A) and D1.1 to J1.2 (RETURN). Synchronize
 the schematic to a two-layer 24 × 14 mm PCB. Check footprints and polarity.
 Match placement against the control, accounting for library origins. Keep
-both LED_A pads on top with a clear straight path. Route all three nets,
+both LED_A pads on top with a clear straight path. Confirm all three nets are routed,
 save, reopen and retain clean reports before testing changes.
 
 **Optional import test.** Altium's [format table](https://www.altium.com/documentation/altium-designer/design-tools-interfacing)
@@ -67,7 +69,17 @@ comparison with the missing and extra memberships. Keep the original comparison.
 > Show the compiled change, recheck all pins and rerun ERC. Stop if the active
 > project, pin identities or tools differ. Do not modify libraries or publish.
 
-In Designer compare schematic and PCB, including changes proposed during
+Use the [schematic edit check](altium-design.md#verify-a-native-schematic-edit)
+on the separate saved revisions. Record whether editing was manual or automated.
+
+Import the second pair from `import/placed` into a new project. Confirm the
+three opens. Follow [native placement and routing](altium-layout.md) on a copy.
+Test a move and Undo before routing. Use the example layout to add all six
+segments. Check the three specific connections close, no new errors appear
+and the geometry matches after reopening. Compare against the routed import.
+Keep the layout inspection reports and the native DRC before and after.
+
+For a smaller regression on the original routed import, compare schematic and PCB, including changes proposed during
 synchronization. Resolve differences. On a fresh copy remove just the LED_A
 copper segment. Confirm the new unrouted connection. Use the [route guide](altium-routing.md)
 with the saved net's actual spelling and the approved width. Test cancel,
@@ -84,7 +96,9 @@ reports. Investigate disabled rules, violations, waivers or unexplained changes.
 > verify against the live project and tell me which native checks still need
 > review. Keep the quote local. Do not contact a supplier.
 
-Use [the export commands](altium.md). Expect three fitted references and
+Use [the capture commands](altium.md) and [verify and export](altium-release.md).
+Compare the compiled schematic and PCB pad inventory independently against
+the control and retain the Output Job reports and package digest. Expect three fitted references and
 account for each placement or hand-fit exception. Check origin, polarity and
 side against the board. Compare the actual STEP outline, holes and fitted models
 to the control. On the CAD host use the [fit](fit.md) and [procurement](procurement.md)

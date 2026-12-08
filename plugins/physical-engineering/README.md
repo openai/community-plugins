@@ -22,11 +22,11 @@ Use the [Lantern 65 guide](https://github.com/openai/community-plugins/blob/main
 | --- | --- |
 | [Design a part](references/custom-part.md) or [build an assembly](references/new-assembly.md) | Editable Python CAD, STEP solids, printable meshes and measurements against your requirements. |
 | [Design or revise a KiCad board](references/circuit-authoring.md) | Schematic wiring, specified copper routes, native checks and [fabrication exports](references/board-design.md) with a populated model. |
-| [Work with Altium Designer (preview)](references/altium.md) | Compare compiled connections, stage copper on a copy and reconcile the exported parts and placements. [Test in Windows Designer](references/altium-qualification.md). |
+| [Work with Altium Designer (preview)](references/altium.md) | [Build a schematic and PCB](references/altium-design.md), [place and route](references/altium-layout.md) on a copy and [check fabrication outputs](references/altium-release.md). [Test in Windows Designer](references/altium-qualification.md). |
 | [Check the fit](references/fit.md) | Align solids from different tools. Measure gaps, inspect the exact overlap and allow for moving parts. |
 | [Prepare a handoff](references/assembly-designs.md) | Rebuild a design with its sources, exploded viewer, bill of materials (BOM) and checks. |
 
-The plugin works directly with Python CAD and KiCad. For FreeCAD, Onshape and similar editors, bring [STEP exports](references/step-examples.md) and keep native edits in the original project. You can attach existing reports, parts tables and revision records as local files. The [tool guide](references/tool-exchange.md) explains those handoffs. Dedicated simulation, PLM, supplier and custom analysis integrations are outside this release.
+The plugin works directly with Python CAD and KiCad. The Altium preview needs Windows Designer for native import, edits, rule checks and Output Jobs. For FreeCAD, Onshape and similar editors, bring [STEP exports](references/step-examples.md) and keep native edits in the original project. You can attach existing reports, parts tables and revision records as local files. The [tool guide](references/tool-exchange.md) explains those handoffs. Dedicated simulation, PLM, supplier and custom analysis integrations are outside this release.
 
 ## Install
 

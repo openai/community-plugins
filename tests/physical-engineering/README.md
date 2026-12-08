@@ -72,16 +72,18 @@ describe the exact public exports to inspect when assessing file compatibility.
 The master also exercises the Altium preview offline. It checks document
 inventory, path confinement, route preparation, CSV, Protel v1 and KiCad XML pin comparisons, BOM and
 placement normalization, stale snapshots, the purchasing workbook and an
-archived rebuild. Test doubles for binary documents and reports exercise
-preservation only. The native KiCad indicator test checks the comparator
-against a real XML export. Run the separate [Windows qualification](../../plugins/physical-engineering/references/altium-qualification.md)
+archived rebuild. Fixtures cover report parsing, copper paths, X2 and drill checks and
+rejected edits. The native KiCad test imports both EAGLE boards and compares their
+geometry and connectivity with the independently built control. It checks
+for three opens before routing and zero after, no DRC violations and a
+pin match against the KiCad XML export. Run the separate [Windows qualification](../../plugins/physical-engineering/references/altium-qualification.md)
 for Designer MCP, script execution, editor persistence, native reports and
 Output Job behavior. Record the build and any skipped steps.
 
 To prepare a Windows test ZIP, finish the [indicator walkthrough](../../plugins/physical-engineering/references/new-board/README.md).
 From the repository root run the following command with the completed study path.
 It includes the working copies of tracked plugin files, local marketplace metadata,
-the verified indicator controls and [setup instructions](support/altium/START-HERE.md).
+the verified indicator controls, placed and routed EAGLE imports and [setup instructions](support/altium/START-HERE.md).
 Review local edits before transferring the archive. No customer files are needed.
 
 ```sh

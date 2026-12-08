@@ -1,20 +1,23 @@
 # Work with Altium Designer
 
-Choose the saved project and build variant first. Keep the original intact.
+For a new board, start with the [editable schematic and PCB example](altium-design.md).
+For a revision, choose the saved project and build variant first. Keep the original intact.
 For an existing Altium design, stay in Designer. For migration from KiCad,
 keep both projects and run the [comparison exercise](altium-qualification.md).
 The existing [KiCad commands](board-design.md) require no Altium installation.
 
 | Task | Where it runs | Evidence to keep |
 | --- | --- | --- |
+| Create a schematic and placed or routed PCB | Python 3.14, then Designer EAGLE Import Wizard | Source plans, paired XML files, conversion logs and synchronized native project |
 | Inventory project documents, compare pins, capture exports | Python 3.14, standard library | File hashes, pin differences, original and normalized tables |
 | Read a live schematic and run electrical checks | Codex with the optional Designer MCP extension on Windows | Active project, variant, compiled nets, enabled checks and findings |
 | Edit a schematic | Designer editor or opt-in experimental MCP tools when available | Saved revision and compiled pin comparison |
-| Place parts, route and run PCB checks | Designer on Windows. A [single-track script](altium-routing.md) is available for qualification. | Layout, synchronization review, repour and batch DRC reports |
+| Place parts, route and run PCB checks | Designer on Windows. Use the [layout script](altium-layout.md) for moves, bends and vias or the [single-track exercise](altium-routing.md). | Layout, synchronization review, repour and batch DRC reports |
+| [Verify and package outputs](altium-release.md) | Designer Output Job, then Python 3.14 | Independent PCB and schematic pins, ERC and DRC reports, checked Gerber X2 and drills, BOM and placements |
 | Check populated STEP fit and build a purchasing workbook | Existing [CAD runtime](assembly-designs.md) on the CAD host | Installed transform, measurements, per-reference parts and lot quantities |
 
 **Preview scope.** The offline workflow can run without a license. Live MCP,
-the script and native outputs need a licensed Windows test. The plugin never
+import, scripts and native outputs need a licensed Windows test. The plugin never
 interprets opaque SchDoc or PcbDoc bytes as an electrical result. It has no
 general Altium autorouter. It does not install a server, change client
 settings, upload projects or place orders.
@@ -102,6 +105,7 @@ component identities independently.
 
 Use Designer to synchronize the schematic and PCB. Inspect the proposed
 engineering change order, resolve discrepancies and verify footprint links.
+For a placement change or explicit copper paths, follow the [layout procedure](altium-layout.md).
 Check placement and routing against the stack and constraints. Repour, save,
 run batch DRC with unrouted checks enabled and review exclusions and waived
 violations. Save the reports. Block release on failed or unknown required checks.
@@ -122,7 +126,11 @@ py -3.14 $ad capture .\project\Indicator.PrjPcb .\design\boards\rev-b `
 py -3.14 $ad verify .\design\boards\rev-b\manifest.json --project .\project\Indicator.PrjPcb
 ```
 
-Only the project, metadata and two CSVs are mandatory. Reports, STEP and the
+For a checked release, preserve the original HTML filenames in the command
+above and supply an unpacked fabrication folder. Follow [verify and export](altium-release.md)
+to compare independent pin lists, check the native reports and package plots and drills.
+
+For capture alone, only the project, metadata and two CSVs are mandatory. Reports, STEP and the
 fabrication directory or ZIP are optional evidence. The tool preserves these
 as supplied bytes. It does not parse report verdicts, check ZIP contents,
 prove who generated the files or establish that they share a revision.

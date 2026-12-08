@@ -4,7 +4,7 @@ This preview uses a small 3.3 V indicator as a reference. Keep the extracted
 kit intact. Record results on your Windows installation using the
 [qualification checklist](../../../../plugins/physical-engineering/references/altium-qualification.md).
 You need Codex CLI, Python 3.14 and a licensed Designer installation with
-scripting. The live Codex schematic tools also require the separate Designer
+scripting and EAGLE import. The live Codex schematic tools also require the separate Designer
 MCP extension and license. You can do the manual checks without MCP.
 
 ## Install from the extracted folder
@@ -19,7 +19,8 @@ $kit = (Get-Location).Path
 $env:PE_PLUGIN = Join-Path $kit 'plugins\physical-engineering'
 $ad = Join-Path $env:PE_PLUGIN 'scripts\altium.py'
 $control = Join-Path $kit 'control'
-py -3.14 $ad --help
+py -3.14 -IS .\check_kit.py
+if ($LASTEXITCODE -ne 0) { throw 'Stop and check kit integrity and Python' }
 codex plugin marketplace add $kit
 codex plugin add physical-engineering@physical-engineering-preview
 codex plugin list --marketplace physical-engineering-preview
@@ -33,26 +34,24 @@ window open for the commands below. Create a fresh sibling folder for edits.
 $work = Join-Path (Split-Path $kit -Parent) 'indicator-test'
 New-Item -ItemType Directory -Path $work -ErrorAction Stop
 Set-Location $work
-Copy-Item "$control\route.json" .
+Copy-Item "$kit\import\routed\layout.json" .
 ```
 
-## Make a disposable Designer project
+## Import the routed indicator first
 
-The recommended path is to recreate the indicator in Designer. Use the
-[qualification checklist](../../../../plugins/physical-engineering/references/altium-qualification.md)
-and the files under `control` as the reference. Save the new project as
-`project\Indicator.PrjPcb` with `Indicator.PcbDoc` beside it. Use your own
-approved libraries. Check the 24 × 14 mm outline, two copper layers, header
-holes and LED polarity against `board.step`, `bom.csv` and `placements.csv`.
-The KiCad positions use the lower-left drill origin. Library origins and
-rotations can differ. Keep the reference names and pin numbers.
+The local check above rebuilds both pairs and checks the six pins against
+the KiCad control. For the first native test, use **File → Import Wizard →
+EAGLE Projects and Designs**. Select both `Design.sch` and `Design.brd`
+from `import\routed`. Follow the [import guide](../../../../plugins/physical-engineering/references/altium-design.md).
+Use an empty destination, retain the log and review the component links
+and synchronization. The commands below assume you named the saved project
+`project\Indicator.PrjPcb`. Substitute your actual paths if they differ.
 
-**Optional import trial.** The routed project under `control\kicad` uses
-KiCad 9.0.2. Altium's [published support table](https://www.altium.com/documentation/altium-designer/design-tools-interfacing)
-lists KiCad through 8.x. The [26.11.1 release notes](https://www.altium.com/documentation/altium-designer/public-release-notes)
-record a layer-mapping fix for newer files. If trying the importer, use a
-copy on 26.11.1 or newer. Inspect layers, nets, models and warnings. Record
-import results separately. Continue with native recreation if import fails.
+The control files are independent KiCad 9.0.2 results. Check the two-layer
+24 × 14 mm outline, header holes, polarity and placement against
+`control\board.step`, `bom.csv` and `placements.csv`. Check all six copper
+segments and zero opens. The import contains generic test footprints. Add
+approved 3D models in Designer before comparing a populated STEP.
 
 ## Check the Windows result
 
@@ -71,19 +70,31 @@ py -3.14 $ad compare-nets "$control\expected.csv" .\Indicator.NET `
 ```
 
 Require a match on three nets and six pins. Investigate every difference.
-Use the [routing procedure](../../../../plugins/physical-engineering/references/altium-routing.md)
-on a saved copy with only the LED_A connection open. Edit your copy of
-`route.json` to match the actual net spelling and review the 0.35 mm width.
-Close the saved board before staging the script.
+
+## Route a second copy
+
+Import the pair from `import\placed` into a different project. Check for
+exactly three unrouted connections. Review `layout.json` against the
+imported pad locations and net names. Save and close the board. Adjust
+the example path to point to this **unrouted** PcbDoc.
 
 ```powershell
-py -3.14 "$env:PE_PLUGIN\scripts\altium_route.py" .\project\Indicator.PcbDoc .\route.json .\route-review
+py -3.14 -IS "$env:PE_PLUGIN\scripts\altium_layout.py" .\placed\Indicator.PcbDoc .\layout.json .\layout-review
 ```
 
-Continue in Designer with inspection, cancellation, apply, undo and reopen
-checks. Verify the open count falls from one to zero and review full ERC and
-DRC reports. Capture fresh **Designer** outputs using the export guide.
-Report each untested step explicitly. Keep the results local.
+Follow the [layout exercise](../../../../plugins/physical-engineering/references/altium-layout.md).
+On the staged copy, use `InspectLayout`, then `ApplyLayout`. Test cancellation,
+Undo and persistence on reopening. Compare with the first board. Require
+the same three nets, six segments, zero opens and clean native checks.
+
+## Verify and package the accepted revision
+
+Complete the [Windows checklist](../../../../plugins/physical-engineering/references/altium-qualification.md)
+including the schematic edit on a separate copy. Collect the actual PCB
+pins with `ExportPcbPins`. Generate the native Output Job reports, BOM,
+placements, Gerber X2 and drills. Follow [verify and export](../../../../plugins/physical-engineering/references/altium-release.md)
+to check the accepted project and create the local package. Record the
+Designer build, disabled rules and any untested steps. Keep results local.
 
 The reference design uses [KiCad stock library data](https://www.kicad.org/libraries/license/).
 Install any needed tools, libraries and models separately. The supplied
