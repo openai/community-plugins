@@ -30,12 +30,22 @@ we can reuse if only the requirement changes.
 | --- | --- |
 | [Design a part](references/custom-part.md) or [build an assembly](references/new-assembly.md) | Editable Python CAD, STEP solids, printable meshes and measurements against your requirements. |
 | [Design or revise a KiCad board](references/circuit-authoring.md) | Schematic wiring, specified copper routes, native checks and [fabrication exports](references/board-design.md) with a populated model. |
+| [Work with Altium Designer (preview)](references/altium.md) | [Build a schematic and PCB](references/altium-design.md), [place and route](references/altium-layout.md) on a copy and [check fabrication outputs](references/altium-release.md). [Test in Windows Designer](references/altium-qualification.md). |
 | [Check the fit](references/fit.md) | Align solids from different tools. Measure gaps, inspect the exact overlap and allow for moving parts. |
 | [Run or review a simulation](references/simulation.md) | Editable project code, native measurements and a decision tied to the tested revision. |
 | [Trace a change](references/tool-exchange.md#trace-a-change-through-the-project) | Find downstream checks that need review, even before an export changes. |
 | [Prepare a handoff](references/assembly-designs.md) | Rebuild a design with its sources, exploded viewer, bill of materials (BOM) and checks. |
 
-The plugin works directly with Python CAD and KiCad. For FreeCAD, Onshape, Altium Designer and similar editors, bring [STEP exports](references/step-examples.md) and keep native edits in the original project. You can attach existing reports, parts tables and revision records as local files. The [tool guide](references/tool-exchange.md) explains those handoffs. Keep PLM and supplier work in the owning systems.
+The plugin works directly with Python CAD and KiCad. For FreeCAD, Onshape and similar editors, bring [STEP exports](references/step-examples.md). Keep native designs, PLM records and supplier data in their original systems. Use [exchange records](references/tool-exchange.md) to link the files you used to the results you measured.
+
+**Trying the Altium preview?** Prepare a matched schematic and board for import. Use licensed Designer on Windows to import, edit, run native checks and export the fitted variant. Live schematic tools also require Designer MCP. [Native qualification](references/altium-qualification.md) is pending.
+
+```text
+Use $verify-engineering-design to compare my Altium schematic and PCB
+pin exports. Check the populated STEP against the enclosure and trace the
+fitted parts into the BOM. If I move the connector, which measurements
+and simulation results need to be checked again?
+```
 
 ## Install
 

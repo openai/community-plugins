@@ -1,6 +1,6 @@
 ---
 name: verify-engineering-design
-description: Check CAD, KiCad exports, board fit, BOM evidence and simulation results. Trace revision impact, run native analyses where available and independently verify requirements and rebuilds.
+description: Check CAD fit, KiCad and Altium Designer exports, BOM evidence and simulation results. Trace the impact of revisions and independently verify requirements and rebuilds.
 ---
 
 # Verify an engineering design
@@ -13,6 +13,7 @@ For the [Lantern 65 Studio example](../../references/lantern-65-studio/README.md
 
 - **Two solids.** Prepare the [CAD runtime](../../references/assembly-designs.md#prepare-the-runtime-once). Run `python3 "$PE_PLUGIN/scripts/engineering.py" inspect-step FILE` on each export. Check units, axes, datums, missing bodies and unsupported geometry, then use [assembly-fit](../../references/fit.md). Compare the measured minimum to the requirement even when intersection volume is zero. Inspect the nearest pair and retain failed poses and interference solids. Include required travel, play and tolerance extremes. Identify anything missing from the exported geometry.
 - **Electronics.** For KiCad, run [native checks](../../references/board-design.md) on the saved project. Inspect parity, exclusions, routing, fills, placement origin, package coverage and stack. For a different editor, preserve its source revision and reports. State which checks need to run there. Inspect one connection against an independent pin assignment when tracing a part.
+- **Altium Designer.** Follow [Designer checks](../../references/altium.md). Compare compiled pins with an independent baseline and inspect the native ERC, synchronization and DRC reports. Use the [release checks](../../references/altium-release.md) to compare independent schematic and PCB pins, check report summaries and recheck the snapshot against the saved project. Separate live results from file comparisons.
 - **Simulation.** Follow the [analysis workflow](../../references/simulation.md). Check the solver's loaded properties against the design. Run a known case and a deliberate fault. Recompute the decision from raw evidence and identify which results came from native execution, playback or supplied reports.
 - **External reports.** When records exist, run `python3 "$PE_PLUGIN/scripts/exchange.py" check PROJECT`. Review the named inputs, assumptions and configuration. A match covers the recorded bytes only. Recheck the current upstream revision separately. Inspect scripts before running them. Repeat the analysis with the specified runtime when possible. Report supplied results, independent reruns and missing evidence separately.
 - **Purchasing.** [Reconcile](../../references/procurement.md) the variant, fitted references, exclusions, placements, manufacturer codes, lot sizes and supplier terms. Check the mapping back to internal item revisions. Confirm price dates and which files a quote covers.

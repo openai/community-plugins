@@ -1,6 +1,6 @@
 ---
 name: prepare-engineering-handoff
-description: Request, receive or return work between CAD, PCB, simulation and test teams. Preserve revisions and open decisions across sessions. Rebuild deliveries, check exports and reconcile the BOM.
+description: Transfer work between CAD, PCB, simulation and test teams. Preserve revisions and open decisions, check KiCad or Altium Designer exports, rebuild deliveries and reconcile the BOM.
 ---
 
 # Prepare an engineering handoff
@@ -19,7 +19,9 @@ Use the [product workflow](../../references/product-workflow.md) and [exchange g
 
 - Name each native source, revision, owning tool, units, installation transform and export settings. Record dependencies and exact manual steps needed to repeat unavailable operations. Keep authorized links to cloud versions when native sources cannot travel.
 - Keep selected PLM rows, supplier drawings, solver inputs, reviewed analysis code and reports together. Record the input/output relationships for reviewed results with `scripts/exchange.py`. Check existing records and investigate mismatches. Never refresh hashes to disguise stale evidence. State which calculations were rerun.
-- For a board, retain the native project, model coverage, variant, [checks and fabrication exports](../../references/board-design.md). [Trace parts](../../references/procurement.md) from installed items through fitted references to order quantities and exact supplier files. Identify exclusions, dated terms and substitutions that need review.
+- For Altium, [capture the saved project and variant](../../references/altium.md), preserve the [reports and exports](../../references/altium-release.md) and identify pending native checks. Pin the reviewed snapshot digest in the purchasing recipe. [Record which exports](../../references/tool-exchange.md#trace-a-change-through-the-project) each measurement, workbook or simulation used.
+- For a KiCad board, retain the native project, model coverage, variant, [checks and fabrication exports](../../references/board-design.md).
+- [Trace parts](../../references/procurement.md) from installed items through fitted references to order quantities and exact supplier files. Identify exclusions, dated terms and substitutions that need review.
 
 ## Rebuild an assembly
 

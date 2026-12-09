@@ -1,12 +1,13 @@
 # Compatibility and qualification
 
-Physical Engineering `0.5.0-preview.1` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
+Physical Engineering `0.5.0-preview.2` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
 
 | Task | Requirements | What the checks establish |
 | --- | --- | --- |
 | Record and compare local revisions | Python standard library, no CAD runtime or vendor account | Named files match the recorded hashes. External results and remote versions need separate review. |
 | Measure STEP fit, build parts and rebuild assemblies | Tested on macOS arm64 with Python 3.14 and a runtime prepared by uv | Measurements on the supplied solid geometry in the declared pose. Check missing bodies, units and tolerances. |
 | Author or verify native KiCad work | Separate KiCad installation. See [board checks](board-design.md) and [circuit commands](circuit-authoring.md). | The native CI run uses KiCad 9.0.2 and matching stock libraries. Review results on other versions. Explicit signal paths and the saved board are checked within the documented command limits. |
+| [Altium Designer preview](altium.md) | Python 3.14 for local files. For the [Windows exercise](altium-qualification.md), use licensed Designer 26.5+ with scripting. Live schematic tools require the separate Designer MCP feature. | Prepare [EAGLE XML imports](altium-design.md), stage [layout scripts](altium-layout.md) and [check saved outputs](altium-release.md) offline. Designer with EAGLE import and scripting is needed to qualify conversion, native edits, rules and output generation. |
 | Exchange files with other CAD, ECAD, PLM or analysis tools | Selected exports and access to the owning tool for native edits | The package can check local solids, mapped tables and file records. No live sync, native round trip or solver qualification is implied. |
 | Trace downstream effects | Python standard library and [exchange records](tool-exchange.md#trace-a-change-through-the-project) | Lists recorded work that needs review, including unchanged intermediates. Check unrecorded dependencies separately. |
 | [MuJoCo diagnostic](simulation/mujoco.md) | Separate Python 3.12 environment with MuJoCo 3.8.0 and NumPy 2.2.1. Exercised on macOS arm64. | Checks center and off-center force response on a free body. Each project model needs its own checks. |

@@ -66,6 +66,17 @@ try {
   for (const required of [
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "assets/icon.svg",
     "scripts/engineering.py", "scripts/requirements.txt",
+    "scripts/altium.py", "scripts/altium_route.py", "scripts/altium_designer/Route.PrjScr",
+    "scripts/altium_designer/Route.pas", "scripts/assembly_catalog/altium_csv.py",
+    "scripts/assembly_catalog/altium_nets.py", "scripts/assembly_catalog/altium_release.py",
+    "references/altium.md", "references/altium-qualification.md", "references/altium-routing.md",
+    "references/altium-csv.md", "references/altium-design.md", "references/altium-layout.md",
+    "references/altium-release.md", "references/altium-indicator/parts.json",
+    "references/altium-indicator/wire.json", "references/altium-indicator/layout.json",
+    "scripts/altium_design.py", "scripts/altium_layout.py", "scripts/altium_release.py",
+    "scripts/altium_copper.py", "scripts/altium_designer/Layout.pas",
+    "scripts/altium_designer/Layout.PrjScr", "scripts/altium_designer/Netlist.pas",
+    "scripts/altium_designer/Netlist.PrjScr",
     "scripts/board.py", "scripts/circuit.py", "scripts/assembly_fit.py", "scripts/exchange.py",
     "references/tool-exchange.md", "references/imported-assembly.md", "references/step-examples.md",
     "references/lantern-65-studio/README.md", "references/lantern-65-studio/motion.csv",
@@ -99,7 +110,7 @@ try {
   const files = walk(plugin);
   for (const file of files) {
     assert(!/\.(?:mp4|mov|webm|pyc|pyo)$/i.test(file), `Generated media/bytecode in package: ${file}`);
-    if (!/\.(?:md|json|yaml|py|txt|mjs|svg|sh)$/.test(file)) continue;
+    if (!/\.(?:md|json|yaml|py|txt|mjs|svg|sh|pas|PrjScr)$/.test(file)) continue;
     const content = fs.readFileSync(file, "utf8");
     assert(!/\/Users\/|\/home\/[^/\s]+\//.test(content), `Personal path in package: ${file}`);
     assert(!/openai(?:-corpws|\.enterprise)?\.slack\.com|mail\.google\.com\/mail\//.test(content),
@@ -153,6 +164,9 @@ try {
     const copied = path.join(cold, "plugin");
     fs.cpSync(plugin, copied, { recursive: true });
     run(python, [path.join(copied, "scripts/engineering.py"), "--help"], { cwd: cold });
+    for (const script of ["altium.py", "altium_route.py", "altium_design.py", "altium_layout.py", "altium_release.py"]) {
+      run(python, ["-IS", path.join(copied, "scripts", script), "--help"], { cwd: cold });
+    }
     run(python, ["-S", path.join(copied, "scripts/exchange.py"), "--help"], { cwd: cold });
     for (const tool of ["impact", "probe_mujoco", "probe_isaac"]) {
       run(python, ["-I", "-S", path.join(copied, "tools", tool + ".py"), "--help"], { cwd: cold });

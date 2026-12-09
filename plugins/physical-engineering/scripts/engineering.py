@@ -757,7 +757,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, epilog=(
         'For revision checks across tools see exchange.py --help. '
         'For editable KiCad circuits see circuit.py --help. '
-        'For native board checks and manufacturing exports see board.py --help.'))
+        'For native KiCad checks and manufacturing exports see board.py --help. '
+        'For Altium projects and supplied outputs see altium.py --help.'))
     commands = parser.add_subparsers(dest='command', required=True)
     studies = {
         'setup': 'Install the pinned CAD runtime',

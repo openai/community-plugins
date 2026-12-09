@@ -243,6 +243,12 @@ Install Physical Engineering:
 Add openai/community-plugins at ref main with sparse paths .agents/plugins and plugins/physical-engineering if needed. Install physical-engineering@community-plugins. Show me how to check two STEP files in a fresh chat and which dependencies I still need.
 ```
 
+For the [Altium Designer preview](plugins/physical-engineering/references/altium.md),
+start with the [indicator board](plugins/physical-engineering/references/altium-qualification.md).
+Compare its pins with the KiCad design, then use the populated STEP and parts list
+to check the enclosure and rebuild the purchasing workbook. Native import and
+rule checks require licensed Designer on Windows.
+
 Review before adoption:
 
 ```text

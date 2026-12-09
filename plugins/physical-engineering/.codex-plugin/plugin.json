@@ -1,7 +1,7 @@
 {
   "name": "physical-engineering",
-  "version": "0.5.0-preview.1",
-  "description": "Design CAD parts and KiCad boards, check fit and motion, and trace design changes through simulations and engineering handoffs.",
+  "version": "0.5.0-preview.2",
+  "description": "Connect mechanical CAD, KiCad and Altium Designer exports. Check fit, trace parts into the BOM and identify which simulations a design change affects.",
   "author": {
     "name": "Tony Loehr",
     "url": "https://github.com/tonyloehr"
@@ -16,6 +16,7 @@
     "text-to-cad",
     "mechanical-design",
     "kicad",
+    "altium",
     "pcb",
     "bill-of-materials",
     "requirements",
@@ -31,7 +32,7 @@
   "interface": {
     "displayName": "Physical Engineering",
     "shortDescription": "Connect CAD, PCB and simulation",
-    "longDescription": "Build editable CAD and KiCad designs, measure fit and trace changes through exports and analyses. Prepare a simulation in your project, check the results independently and hand the next engineer a reproducible design decision. Optional MuJoCo and experimental Isaac Sim diagnostics use separate installations.",
+    "longDescription": "Design parts and KiCad boards, check clearance and trace changes through the bill of materials and simulation results. The Altium preview prepares editable imports and layout scripts, compares pins and checks saved outputs. Native edits and exports require Windows Designer. Live schematic tools require Designer MCP. MuJoCo and experimental Isaac Sim diagnostics use separate installations.",
     "developerName": "Tony Loehr",
     "category": "Developer Tools",
     "websiteURL": "https://github.com/openai/community-plugins",

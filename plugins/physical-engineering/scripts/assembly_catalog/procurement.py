@@ -263,7 +263,9 @@ def build(recipe, parts, installed_scope):
              "Use only approved manufacturing inputs. Keep private evidence and internal sourcing notes local.", ""]
     for item in items:
         fields(item, ("parent_id", "revision", "lot", "stack", "bom"),
-               ("placements", "manual", "sourcing", "fabrication", "native", "quote"), "subassembly")
+               ("placements", "manual", "sourcing", "fabrication", "native", "altium", "altium_sha256", "quote"), "subassembly")
+        if ("altium" in item) != ("altium_sha256" in item):
+            raise ValueError("Supply altium and its reviewed altium_sha256 together")
         parent = text(item["parent_id"], "parent_id")
         if not installed.get(parent):
             raise ValueError(f"Expected a unique installed parent ID with a quantity: {parent}")
@@ -283,7 +285,14 @@ def build(recipe, parts, installed_scope):
                 raise ValueError(f"Empty fabrication directory: {name}")
             for file in paths:
                 original(recipe, file.relative_to(recipe).as_posix(), hashes)
-        provenance, receipt = bind_native(recipe, item, hashes, originals)
+        if "altium" in item:
+            if __package__:
+                from .altium_release import bind
+            else:
+                from altium_release import bind
+            provenance, receipt = bind(recipe, item, hashes)
+        else:
+            provenance, receipt = bind_native(recipe, item, hashes, originals)
         refs, purchases = component_rows(recipe, item, parent, hashes)
         record, draft = quote(recipe, item, count(int(qty), "installed quantity"), hashes, purchases,
                               provenance, receipt)
