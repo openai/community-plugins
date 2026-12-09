@@ -130,6 +130,28 @@ print(json.dumps([control, geometry(pcb.LoadBoard(sys.argv[3]))]))
         else:
             self.assertEqual(opens, [])
 
+    def test_return_route_after_moving_header(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            plugin = root / "plugin"
+            shutil.copytree(PLUGIN, plugin)
+            example = plugin / "references/new-board"
+            script = example / "indicator.py"
+            source = script.read_text()
+            self.assertEqual(source.count("(103, 84, 0)"), 1)
+            script.write_text(source.replace("(103, 84, 0)", "(104.27, 84, 0)"))
+            guide = (example / "README.md").read_text().split("## Create the project")[1]
+            commands = re.findall(r"```sh\n(.*?)```", guide, re.S)
+            result = subprocess.run(["sh", "-eu", "-c", "\n".join(commands[:2])], cwd=root,
+                                    env={**os.environ, "PE_PLUGIN": str(plugin), "PE_PYTHON": sys.executable},
+                                    capture_output=True, text=True, timeout=180)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            study = root / "indicator-study"
+            plan = json.loads((study / "RETURN.json").read_text())
+            self.assertEqual(plan["path_mm"][-2], [106.73, 89])
+            report = json.loads((study / "routed-RETURN/reports/manifest.json").read_text())
+            self.assertEqual(report["drc_after"]["unconnected_items"], 0)
+
     def test_walkthrough_from_empty_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

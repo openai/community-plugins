@@ -10,7 +10,8 @@ outside the package.
 
 | Review question | Run | Evidence to inspect |
 | --- | --- | --- |
-| Can a clean board still fail in its assembly? | [Change the Lantern 65 clearance](media/physical-engineering/lantern-65/Prompt-runbook.md#change-the-clearance-live). | Recheck the populated STEP at the installed height. Compare the gap and the material left around the screw pilot after the edit. |
+| Can a clean board still fail in its assembly? | [Measure the Lantern 65 Studio outlines](media/physical-engineering/lantern-65-studio/fit/README.md). | Find eight clashes. Only the rounded outline changes status when the frame limit rises from 0.50 to 0.60 mm. |
+| Can another session check a simulation decision? | [Rescore the Studio flights](../plugins/physical-engineering/references/lantern-65-studio/README.md#3-compare-two-simulations). | Recompute sustained recovery from the supplied measurements. Report native solver execution separately. |
 | Can another editor supply the geometry? | [Inspect independent STEP exports](../plugins/physical-engineering/references/step-examples.md) and [measure installed clearance](physical-engineering-enclosure-runbook.md). | Named solids, units, placement, nearest points and the original acceptance limit. Scope results to the supplied exports and model coverage. |
 | Does a supplier change affect assembly fit? | [Replace a handheld display](../plugins/physical-engineering/references/imported-assembly.md). | Part revision, specified thickness, failed gap and repeated check in the accepted assembly rebuild. |
 | Would an old analysis still appear current? | [Record a script, inputs and output](../plugins/physical-engineering/references/tool-exchange.md), then change an input. | The check must detect changed bytes. Review solver assumptions, execution and result validity separately. |
@@ -21,6 +22,14 @@ Use the [tool guide](../plugins/physical-engineering/references/tool-exchange.md
 to check the scope of each claim. For example, a successful fit using an
 Onshape export says nothing about writing to the source document. Record the
 exporting tool and revision. Cite a native run separately if claiming one.
+
+## Simulation and handoff checks
+
+Use the [qualification brief](../tests/physical-engineering/support/simulation/qualification.md) with a sparse installation. Record the commit, host, versions, skips and any manual corrections. Check an existing study and run ordinary CAD and board work with both solver settings unset.
+
+- Check MuJoCo and Isaac Sim separately against the analytic force cases. Require native PhysX state and inspect both timestamped RTX images on Brev before claiming Isaac Sim qualification. Keep the change in draft while that evidence is missing.
+- Follow a moved connector from a verified board through the affected CAD and motion results. Require blocked and clear runs, an independent replay and a limit-only change that reuses the trace.
+- Withhold a solver and remove a required asset in separate trials. Check that each open requirement remains visible. Review a supplied static analysis without introducing a dynamics runtime.
 
 ## Upgrade checks
 

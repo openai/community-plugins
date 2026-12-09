@@ -1,6 +1,6 @@
 interface:
   display_name: "Prepare an Engineering Handoff"
-  short_description: "Rebuild assemblies and trace parts and reports"
-  default_prompt: "Use $prepare-engineering-handoff to rebuild the assembly, reconcile the BOM and link each result to its source revision."
+  short_description: "Transfer work across tools, teams and sessions"
+  default_prompt: "Use $prepare-engineering-handoff to give mechanical the board revision, fit limits and evidence needed to approve the cover."
 policy:
   allow_implicit_invocation: true

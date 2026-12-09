@@ -1,20 +1,28 @@
 # Physical Engineering for Codex
 
-Design mechanical parts and circuit boards together in Codex. Start with a sketch, an existing assembly or a board revision. Keep the editable sources, measure how the parts fit and hand the next engineer a model they can inspect and rebuild.
+Design mechanical parts and circuit boards together in Codex. Check how a design behaves in simulation and trace results back to the parts that matter. Start with a sketch, an existing assembly or a board revision. Keep the editable sources, measure how the parts fit and hand the next engineer a model they can inspect and rebuild.
 
-**[Install](#install)** · **[Watch Lantern 65](https://github.com/openai/community-plugins/pull/65#lantern-65)** · **[Build Pip](#try-pip-in-desktop)** · **[Bring your own files](references/tool-exchange.md)**
+**[Install](#install)** · **[Try Lantern 65 Studio](references/lantern-65-studio/README.md)** · **[Build Pip](#try-pip-in-desktop)** · **[Bring your own files](references/tool-exchange.md)**
 
-## Lantern 65
+## Lantern 65 Studio
 
-[![Lantern 65 with its guarded propellers and camera pod](https://raw.githubusercontent.com/openai/community-plugins/main/docs/media/physical-engineering/lantern-65/Lantern-65.png)](https://github.com/openai/community-plugins/pull/65#lantern-65)
+[![Lantern 65 Studio with the four guards, populated controller and orange camera canopy](assets/lantern-65-studio.jpg)](references/lantern-65-studio/README.md)
 
-In [six minutes](https://github.com/user-attachments/assets/a34f76a0-504b-4072-9010-4bf037ca39a6), follow a quadcopter from four motor mounts to a quote for five flight controllers. Codex wires the gyro to the STM32F405 in KiCad and places the populated board into the frame. Four board corners and two resistors cut into the frame.
+**All four mounting holes line up. Will the board fit?** In the December 7 design, the square board cuts into eight places on the frame. Rounding the corners leaves just **0.558 mm**. The released board clears the frame by **1.600 mm**. The closest print is now the camera deck.
 
-The first edit removes the overlap. Would you print it? The nose still has only **0.429 mm** of clearance against a **0.500 mm** requirement. A second cut opens the gap to **0.695 mm** while keeping the board unchanged.
+| [1. CAD fit](references/lantern-65-studio/README.md#1-choose-an-outline) | [2. PCB](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Recovery](references/lantern-65-studio/README.md#3-compare-two-simulations) |
+| --- | --- | --- |
+| [![A red wedge marks the board cutting into a rib](assets/lantern-clash.jpg)](assets/lantern-clash.jpg) | [![U2 on the populated Rev A board](assets/lantern-u2.jpg)](assets/lantern-u2.jpg) | [![Distance and speed from the two simulations](assets/lantern-recovery.svg)](assets/lantern-recovery.svg) |
+| Which board clears 0.60 mm? | Where is the gyro? | Do both settle in 0.90 s? |
 
-From the [film and downloads](https://github.com/openai/community-plugins/pull/65#lantern-65), download `Lantern-65-review.zip`, unzip it and open `index.html`. Pull the aircraft apart, trace the gyro signals and find the part in the November 2026 supplier files. Then try a live change. Raise the required gap to **0.70 mm** and ask Codex to revise the frame. The demo stopped before checkout. Physical fit and flight still need testing.
+The installed [Studio walkthrough](references/lantern-65-studio/README.md) includes the placement table and recorded MuJoCo and Isaac Sim measurements. Start without a GPU. Download the STEP exercise from the walkthrough to measure the fit yourself.
 
-Use the [Lantern 65 guide](https://github.com/openai/community-plugins/blob/main/docs/media/physical-engineering/lantern-65/README.md) for the editable CAD, KiCad files and prompts to repeat the work.
+```text
+Use $verify-engineering-design to walk me through Lantern 65 Studio.
+Which outline survives a 0.60 mm frame clearance? Plot the included
+motion data and tell me when both models recover. Show which results
+we can reuse if only the requirement changes.
+```
 
 ## What you can do today
 
@@ -24,16 +32,27 @@ Use the [Lantern 65 guide](https://github.com/openai/community-plugins/blob/main
 | [Design or revise a KiCad board](references/circuit-authoring.md) | Schematic wiring, specified copper routes, native checks and [fabrication exports](references/board-design.md) with a populated model. |
 | [Work with Altium Designer (preview)](references/altium.md) | [Build a schematic and PCB](references/altium-design.md), [place and route](references/altium-layout.md) on a copy and [check fabrication outputs](references/altium-release.md). [Test in Windows Designer](references/altium-qualification.md). |
 | [Check the fit](references/fit.md) | Align solids from different tools. Measure gaps, inspect the exact overlap and allow for moving parts. |
+| [Run or review a simulation](references/simulation.md) | Editable project code, native measurements and a decision tied to the tested revision. |
+| [Trace a change](references/tool-exchange.md#trace-a-change-through-the-project) | Find downstream checks that need review, even before an export changes. |
 | [Prepare a handoff](references/assembly-designs.md) | Rebuild a design with its sources, exploded viewer, bill of materials (BOM) and checks. |
 
-The plugin works directly with Python CAD and KiCad. The Altium preview needs Windows Designer for native import, edits, rule checks and Output Jobs. For FreeCAD, Onshape and similar editors, bring [STEP exports](references/step-examples.md) and keep native edits in the original project. You can attach existing reports, parts tables and revision records as local files. The [tool guide](references/tool-exchange.md) explains those handoffs. Dedicated simulation, PLM, supplier and custom analysis integrations are outside this release.
+The plugin works directly with Python CAD and KiCad. For FreeCAD, Onshape and similar editors, bring [STEP exports](references/step-examples.md). Keep native designs, PLM records and supplier data in their original systems. Use [exchange records](references/tool-exchange.md) to link the files you used to the results you measured.
+
+**Trying the Altium preview?** Prepare a matched schematic and board for import. Use licensed Designer on Windows to import, edit, run native checks and export the fitted variant. Live schematic tools also require Designer MCP. [Native qualification](references/altium-qualification.md) is pending.
+
+```text
+Use $verify-engineering-design to compare my Altium schematic and PCB
+pin exports. Check the populated STEP against the enclosure and trace the
+fitted parts into the BOM. If I move the connector, which measurements
+and simulation results need to be checked again?
+```
 
 ## Install
 
 1. In Codex Desktop, choose **Add plugin marketplace** if you need the community catalog. Enter `openai/community-plugins` and Git ref `main` for the published version. To fetch only this plugin, enter `.agents/plugins` and `plugins/physical-engineering` on separate lines under **Sparse paths**.
 2. Install **Physical Engineering** from that catalog. Start a new chat in a writable project folder.
 
-For a specific revision, a local checkout or shell commands, see [CLI installation and updates](references/compatibility.md#install-from-the-command-line).
+**Trying a preview?** [Install the commit under review in a temporary profile](references/compatibility.md#try-a-commit-without-replacing-your-catalog). Check for `references/lantern-65-studio/motion.csv` in the installed folder before starting. For a local checkout or shell commands, see [CLI installation and updates](references/compatibility.md#install-from-the-command-line).
 
 <a id="meet-pip"></a>
 
@@ -67,6 +86,16 @@ the lid? Measure both positions, keep the original and show me the gap.
 ```
 
 Expect **6.20 mm** originally and **5.70 mm** after the move. Only the original meets the requirement.
+
+### Can a technician still insert the plug?
+
+Start with the [indicator board and cover](references/indicator-enclosure.md). Give Codex the saved board, populated export, placements, cover and plug envelope. Then try this [handoff](references/handoffs.md).
+
+> J1 moved. Which results need review? Keep the old cover and show me where insertion stops. Revise the opening, check the motion again and return the measured clearance and evidence to electrical. We need at least 0.50 mm. Leave enough for another engineer to repeat the check.
+
+Use CAD to measure clearance and a motion study to test the insertion path. If only the acceptance limit changes, rescore the saved measurement. If the placement changes, refresh the export and revisit the affected geometry and motion.
+
+The [MuJoCo diagnostic](references/simulation/mujoco.md) was exercised with 3.8.0. The [Isaac Sim 6.2 diagnostic](references/simulation/isaac-sim.md) passed the native PhysX and RTX camera checks on a Brev RTX A6000. Validate your model and runtime separately. Both runtimes are optional. You can use an existing solver project, review a supplied report or prepare a run for another machine.
 
 ## Try it on your project
 
@@ -118,6 +147,8 @@ For new single-part studies, `init` now defaults to `mechanical-part`. Select `-
 ## Permissions
 
 The plugin reads and writes local project, runtime and delivery files. CAD setup downloads pinned dependencies. Builds execute Python, native tools and reviewed project code. Inspect received source, shell scripts, libraries and executables before running them. The CAD backend uses local state and disables upstream telemetry. Codex still uses the model provider and policies configured by its host.
+
+The impact tool reads local records and their named files. The diagnostics run in separately installed environments and write to a new directory you select. Review runtime licenses, caches, network access and any external assets before launch. These helpers do not provision hosts or transfer projects. Obtain permission before using remote compute or sharing files.
 
 If an assembly recipe contains `inputs/`, review that directory and set `"include_inputs": true` in `assembly.json` to package it. Review the delivery before sharing it. Editable sources, analysis inputs, native board files, supplier terms, logs and viewer links can contain sensitive information. Treat viewer URL tokens as credentials. A quote request is prepared locally. Get approval before disclosure and separate approval before purchase or release.
 

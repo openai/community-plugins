@@ -3,6 +3,12 @@
 Unless marked otherwise, the original Physical Engineering scripts, fixtures,
 skills, icon and documentation use the Apache-2.0 license in LICENSE.
 
+## Optional simulation runtimes
+
+The diagnostics use separately installed MuJoCo or NVIDIA Isaac Sim and
+their dependencies. These runtimes and their assets are not distributed
+with the plugin. Review the applicable vendor terms before use or transfer.
+
 ## KiCad
 
 Native electronics commands use a separately installed [KiCad](https://www.kicad.org/)

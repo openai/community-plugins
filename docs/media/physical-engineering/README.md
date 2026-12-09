@@ -2,14 +2,20 @@
 
 Use Codex to design a board in KiCad, fit it into a mechanical assembly and check revisions against the same dimensions. The [plugin guide](../../../plugins/physical-engineering/README.md) covers setup. The [exchange guide](../../../plugins/physical-engineering/references/tool-exchange.md) explains what to bring from another editor.
 
-## Lantern 65
+## Lantern 65 Studio
 
-[![Lantern 65 quadcopter](lantern-65/Lantern-65.png)](https://github.com/openai/community-plugins/pull/65#lantern-65)
+[![The December 7 Lantern 65 Studio assembly](../../../plugins/physical-engineering/assets/lantern-65-studio.jpg)](lantern-65-studio/README.md)
 
-[Watch the six-minute film](https://github.com/openai/community-plugins/pull/65#lantern-65). Follow the gyro from a KiCad schematic to the populated controller. Inspect the first frame where it cuts into two resistors, measure both revisions and find that same gyro in the parts workbook. The November 2026 quote covers five assembled controllers. The demo stopped before checkout.
+[Start the Studio project](lantern-65-studio/README.md) or jump to a design decision. You can change both acceptance limits without a GPU.
 
-- **Explore the design.** Download the [offline tour](lantern-65/Lantern-65-review.zip), unzip it and open `index.html`.
-- **Edit the design.** Start with the [source kit](lantern-65/Lantern-65-design-kit.zip). The [Lantern 65 guide](lantern-65/README.md) has the board exercises, presenter notes and rebuild commands.
+| Phase | Try it | Bring to the next review |
+| --- | --- | --- |
+| CAD | [Measure three outlines](lantern-65-studio/fit/README.md) | An interference solid and the frame gaps at the same mounting locations |
+| PCB | [Trace U2 and M4](lantern-65-studio/README.md#hand-the-result-to-electrical) | A parts count for five boards and a signal mapped to a physical corner |
+| Simulation | [Compare the native views and recovery curves](lantern-65-studio/README.md#change-the-recovery-requirement) | A decision at 0.90 s and the first sample that passes |
+| Revision | [Return the decision to design](lantern-65-studio/README.md#return-the-decision-to-design) | Which results still apply and what needs another run |
+
+Looking for the November film, offline tour or original editable design kit? They are in the [earlier workshop](lantern-65/README.md). Its 26-placement controller and frame are a separate design.
 
 ## Build Pip in Codex
 

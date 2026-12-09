@@ -1,6 +1,6 @@
 interface:
   display_name: "Verify an Engineering Design"
-  short_description: "Check CAD fit and KiCad or Altium board evidence"
-  default_prompt: "Use $verify-engineering-design to check my exports against the requirements and show failures and untested assumptions."
+  short_description: "Check simulations, fit and revision impact"
+  default_prompt: "Use $verify-engineering-design to trace this board change, rerun affected simulations and check the results independently."
 policy:
   allow_implicit_invocation: true

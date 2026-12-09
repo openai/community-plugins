@@ -1,7 +1,7 @@
 {
   "name": "physical-engineering",
   "version": "0.5.0-preview.2",
-  "description": "Design mechanical assemblies and KiCad boards, prepare editable Altium Designer imports and PCB layouts, measure fit, and trace installed parts into a purchasing workbook.",
+  "description": "Connect mechanical CAD, KiCad and Altium Designer exports. Check fit, trace parts into the BOM and identify which simulations a design change affects.",
   "author": {
     "name": "Tony Loehr",
     "url": "https://github.com/tonyloehr"
@@ -23,13 +23,16 @@
     "step",
     "ecad",
     "design-verification",
-    "procurement"
+    "procurement",
+    "simulation",
+    "mujoco",
+    "isaac-sim"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Physical Engineering",
-    "shortDescription": "Design and check CAD, boards and parts",
-    "longDescription": "Create editable CAD, print meshes, exploded assemblies and sourced bills of materials. Check fit on exported solids. Use KiCad for native circuit edits, checks and fabrication exports. The Altium preview builds schematic and PCB imports, stages component moves and copper routes, compares pins and packages checked manufacturing outputs. Live schematic work uses the separately licensed Designer MCP extension. Native Altium layout checks and exports require Designer. Rebuild the mechanical handoff and prepare a local quote request for review.",
+    "shortDescription": "Connect CAD, PCB and simulation",
+    "longDescription": "Design parts and KiCad boards, check clearance and trace changes through the bill of materials and simulation results. The Altium preview prepares editable imports and layout scripts, compares pins and checks saved outputs. Native edits and exports require Windows Designer. Live schematic tools require Designer MCP. MuJoCo and experimental Isaac Sim diagnostics use separate installations.",
     "developerName": "Tony Loehr",
     "category": "Developer Tools",
     "websiteURL": "https://github.com/openai/community-plugins",
@@ -41,9 +44,9 @@
     "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg",
     "defaultPrompt": [
-      "Use $engineer-subsystem to design an assembly and its KiCad board from my brief. Show each revision and measure fit.",
-      "Use $verify-engineering-design to review my Altium project, compare pins and check board fit, exports and open issues.",
-      "Use $prepare-engineering-handoff to rebuild my design, trace the BOM and prepare a quote request for review."
+      "Use $engineer-subsystem to revise the enclosure around my PCB and simulate whether the connector is accessible.",
+      "Use $verify-engineering-design to compare Lantern 65 Studio’s MuJoCo and Isaac Sim data. Did both recover within 0.90 s?",
+      "Use $prepare-engineering-handoff to give mechanical the board revision, fit limits and evidence needed to approve the cover."
     ]
   }
 }

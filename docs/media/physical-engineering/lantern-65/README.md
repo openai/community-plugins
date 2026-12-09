@@ -1,4 +1,8 @@
-# Lantern 65 · Can we keep the flight controller?
+# Lantern 65 · November workshop
+
+For the December 7 aircraft, see [Lantern 65 Studio](../lantern-65-studio/README.md). This archived workshop uses the earlier 26-placement controller, frame and assembly datum. Use the downloads on this page only with the measurements below.
+
+## Can we keep the flight controller?
 
 [Watch six minutes in Codex](https://github.com/openai/community-plugins/pull/65#lantern-65) · [Download the interactive review](Lantern-65-review.zip) · [Run it live](Prompt-runbook.md#change-the-clearance-live)
 

@@ -79,6 +79,8 @@ try {
     "scripts/altium_designer/Netlist.PrjScr",
     "scripts/board.py", "scripts/circuit.py", "scripts/assembly_fit.py", "scripts/exchange.py",
     "references/tool-exchange.md", "references/imported-assembly.md", "references/step-examples.md",
+    "references/lantern-65-studio/README.md", "references/lantern-65-studio/motion.csv",
+    "references/lantern-65-studio/placements.csv", "assets/lantern-65-studio.jpg",
     "references/pip/README.md", "references/pip/eyes.py", "references/pip/airframe.py", "references/pip/build.py",
     "references/pip/motion.py", "references/pip/turn.template.html",
     "references/pip/mounts.py", "references/pip/leads.py", "references/pip/parts.py",
@@ -87,7 +89,9 @@ try {
     "assets/pip-fc.png", "assets/pip-entry.svg", "assets/pip.png", "assets/pip-board.png", "assets/pip-clearance.svg",
     "references/indicator-enclosure.md", "assets/connector-access.svg",
     "references/product-workflow.md", "references/board-design.md", "references/circuit-authoring.md",
-    "references/fit.md", "references/procurement.md",
+    "references/fit.md", "references/procurement.md", "references/handoffs.md",
+    "references/simulation.md", "references/simulation/mujoco.md", "references/simulation/isaac-sim.md",
+    "tools/impact.py", "tools/probe_mujoco.py", "tools/probe_isaac.py",
     "fixtures/drone-module/requirements.json", "fixtures/sensor-plate/requirements.json",
     "scripts/verify_mechanical.py", "scripts/compare_geometry.py", "references/custom-part.md", "references/drone-brief.md",
     "references/brief-template.md", "references/compatibility.md", "references/session-guide.md",
@@ -164,6 +168,9 @@ try {
       run(python, ["-IS", path.join(copied, "scripts", script), "--help"], { cwd: cold });
     }
     run(python, ["-S", path.join(copied, "scripts/exchange.py"), "--help"], { cwd: cold });
+    for (const tool of ["impact", "probe_mujoco", "probe_isaac"]) {
+      run(python, ["-I", "-S", path.join(copied, "tools", tool + ".py"), "--help"], { cwd: cold });
+    }
     run(python, ["-I", "-S", "-c",
       "import runpy, sys; sys.path.insert(0, sys.argv[1]); runpy.run_path(sys.argv[1] + '/engineering.py'); import cad_backend",
       path.join(copied, "scripts")], { cwd: cold });

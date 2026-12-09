@@ -1,6 +1,6 @@
 ---
 name: engineer-subsystem
-description: Design or revise hardware across mechanical CAD and PCB layout. Start with a brief, existing native project or STEP models. Use for editable parts, assemblies, KiCad and Altium Designer circuits and measured fit.
+description: Design or revise hardware across CAD, KiCad, Altium Designer and simulation. Build editable parts and assemblies, test interfaces and use analysis findings to revise the design.
 ---
 
 # Engineer a subsystem
@@ -11,9 +11,11 @@ Set `PE_PLUGIN` to the installed root, two directories above this skill director
 
 ## Choose the shortest useful path
 
+- **Incoming work.** Read the [handoff](../../references/handoffs.md). Confirm the shared revision, what stays fixed and which native feature you own. Reconcile proposed changes before combining exports. Return the revised interface and evidence to the requester.
+- **Simulation.** Follow the [analysis workflow](../../references/simulation.md). Reuse the project's model or author the smallest editable experiment that answers the question. Match solver inputs to the installed parts and signals. Use the findings to revise the owning source and repeat the original check.
 - **Existing hardware files.** Follow the [exchange guide](../../references/tool-exchange.md). Respect the requested editor. Use available authorized native tools, or ask for the specific saved revision and exports needed. For FreeCAD, Onshape, Altium Designer and other editors, the packaged fit path takes solid STEP. Preserve native history, configuration and installation datums. Never imply a change to an external document from a local export.
 - **Fit only.** Inspect unfamiliar exports with `engineering.py inspect-step FILE`. Resolve incomplete models with the owning designer. Use [assembly-fit](../../references/fit.md) on the two installed solids with an explicit clearance requirement. Save the measured gap, closest points and any interference. No assembly recipe is required.
-- **Altium Designer.** For a new Altium board, [build the editable schematic and PCB import](../../references/altium-design.md) and review the conversion. For a Designer project, `.PrjPcb`, `.SchDoc` or `.PcbDoc`, follow the [Altium workflow](../../references/altium.md). Confirm the active project and variant. Discover the available live schematic tools, compare actual pin membership before and after edits, and stage [placement and routing](../../references/altium-layout.md) on a copy. Inspect again after saving and reopening, then run native checks. Keep the requested editor.
+- **Altium Designer.** For a new board, [generate paired schematic and PCB files](../../references/altium-design.md) and review the import in Designer. For an [existing project](../../references/altium.md) or a `.SchDoc` or `.PcbDoc`, confirm the active `.PrjPcb` and variant. Compare compiled pins before and after schematic edits. Use live tools only when available and authorized. Stage [placement and routing](../../references/altium-layout.md) on a copy. Save, reopen and inspect the result before running native checks.
 - **A KiCad board.** Use [KiCad circuit tools](../../references/circuit-authoring.md) for supported wiring and explicit routes. Keep the placed and routed revisions. [Check and export](../../references/board-design.md) using matching native tools. For other editors preserve native reports and supplied files. A purchased module can enter directly through its drawing and model.
 - **A new assembly.** Write a [general recipe](../../references/assembly-designs.md) with the project's own geometry, placements, limits and catalog. Use the [imported display](../../references/imported-assembly.md) for external solids or [slot gauge](../../references/new-assembly.md) for an empty project. Only copy an example when requested. `assembly-init` copies a complete recipe.
 - **A single solid.** Follow the [custom part contract](../../references/custom-part.md). Use the study commands below.

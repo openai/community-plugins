@@ -156,7 +156,9 @@ def place():
         bends = []
         if name == "RETURN":
             # Take the cathode below both packages and back to header pin 2.
-            bends = [[start[0], 88], [start[0] - 1, 89], [end[0] + 89 - end[1], 89]]
+            # Remove binary rounding noise before the routing grid check.
+            bend_x = round(end[0] + 89 - end[1], 4)
+            bends = [[start[0], 88], [start[0] - 1, 89], [bend_x, 89]]
         save_plan(name + ".json", dict(net="/" + name, pins=[a, b], layer="F.Cu",
                                        width_mm=.35, path_mm=[start, *bends, end]))
 

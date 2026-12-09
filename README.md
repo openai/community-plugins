@@ -115,7 +115,7 @@ are picked up.
 | [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
-| [Physical Engineering](plugins/physical-engineering/README.md) | Design CAD parts and KiCad boards together or try the Altium Designer preview. Measure moving clearances, inspect collisions and rebuild assemblies. | [Watch Lantern 65](https://github.com/openai/community-plugins/pull/65#lantern-65) · [Tour and design files](docs/media/physical-engineering/lantern-65/README.md) · [Examples](docs/media/physical-engineering/README.md) |
+| [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and KiCad boards together. Check fit, run simulations and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Compare two solvers](plugins/physical-engineering/references/lantern-65-studio/README.md#3-compare-two-simulations) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
 
 Grafana Observability requires Codex and Node.js 22.19 or newer. Its manifest
@@ -161,27 +161,28 @@ independent qualification; installation grants none of these.
 Use $setup-autodesk-fusion to check the synthetic fixture and explain the available connection modes. Do not connect to Autodesk or change a real model.
 ```
 
-Physical Engineering connects mechanical CAD and KiCad. Put a populated
-board into an assembly, measure interference and revise either design. You
-can also bring STEP exports from FreeCAD, Onshape, Altium Designer and
-other editors.
+Physical Engineering connects mechanical CAD, KiCad and simulation. Put a
+populated board into an assembly, measure interference and revise either design.
+When a connector moves, [trace the affected checks](plugins/physical-engineering/references/handoffs.md)
+and return the measurements to the board designer. You can also bring STEP
+exports from FreeCAD, Onshape, Altium Designer and other editors.
 
-[Watch Lantern 65 in six minutes](https://github.com/openai/community-plugins/pull/65#lantern-65).
-Follow a flight controller from the schematic into a quadcopter frame.
-Two resistors and four board corners hit the frame. See the fix, then
-trace the parts into the assembly workbook and a dated five-board quote.
-The [Lantern 65 guide](docs/media/physical-engineering/lantern-65/README.md) includes the offline
-tour and editable design files.
+**[Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md)** pairs a board fit experiment with two simulated flights.
 
-For a live change, unzip the [interactive review](docs/media/physical-engineering/lantern-65/Lantern-65-review.zip)
-and open the extracted folder in Codex. Prepare the [CAD runtime](plugins/physical-engineering/references/assembly-designs.md#prepare-the-runtime-once)
-on Apple silicon macOS with Python 3.14. Try this prompt.
+| [CAD fit](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [KiCad](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [Recovery](docs/media/physical-engineering/lantern-65-studio/README.md#change-the-recovery-requirement) |
+| --- | --- | --- |
+| [<img src="plugins/physical-engineering/assets/lantern-exploded.jpg" width="280" alt="Exploded view of the frame and electronics">](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [<img src="plugins/physical-engineering/assets/lantern-board.jpg" width="280" alt="Populated Rev A board">](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [<img src="plugins/physical-engineering/assets/lantern-65-studio.jpg" width="280" alt="Assembled Studio aircraft">](docs/media/physical-engineering/lantern-65-studio/README.md#change-the-recovery-requirement) |
+
+All four mounting holes line up, but the square board hits eight places on
+the frame. [Measure three outlines](docs/media/physical-engineering/lantern-65-studio/fit/README.md),
+then trace a command from the released controller to the installed motor.
+[Compare the flight data](plugins/physical-engineering/references/lantern-65-studio/README.md)
+in a fresh chat with the plugin installed.
 
 ```text
-Use $verify-engineering-design. Can we keep the flight controller if we
-raise the required gap to 0.70 mm? Measure Aircraft/components/frame.step
-against Flight-controller/assembly/Whoop-F405-A-mechanical.step. Translate
-the board (0, 0, 6) mm without rotating it. Show me the closest points.
+Use $verify-engineering-design with Lantern 65 Studio. Plot the MuJoCo
+and Isaac Sim measurements. How long after the pulse ended did each
+model take to settle within all three limits? Would 0.90 seconds be enough?
 ```
 
 For a smaller bundled exercise, [build Pip](plugins/physical-engineering/references/pip/README.md)
@@ -241,6 +242,12 @@ Install Physical Engineering:
 ```text
 Add openai/community-plugins at ref main with sparse paths .agents/plugins and plugins/physical-engineering if needed. Install physical-engineering@community-plugins. Show me how to check two STEP files in a fresh chat and which dependencies I still need.
 ```
+
+For the [Altium Designer preview](plugins/physical-engineering/references/altium.md),
+start with the [indicator board](plugins/physical-engineering/references/altium-qualification.md).
+Compare its pins with the KiCad design, then use the populated STEP and parts list
+to check the enclosure and rebuild the purchasing workbook. Native import and
+rule checks require licensed Designer on Windows.
 
 Review before adoption:
 

@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,8 @@ from . import test_procurement
 
 PLUGIN = test_procurement.PLUGIN
 TOOL = PLUGIN / "scripts/altium.py"
+sys.path.insert(0, str(PLUGIN / "scripts"))
+from exchange import check_records, record_files
 
 
 class Snapshot(unittest.TestCase):
@@ -115,7 +118,7 @@ class Snapshot(unittest.TestCase):
         pick.write_text("Variant: Desk\nUnits Used: mm\n" + rows)
         self.capture()
 
-    def test_assembly_replays_altium_and_preserves_supplied_status(self):
+    def assembly_recipe(self):
         # Use the same small mechanical recipe as the generic procurement tests.
         recipe = self.root / "recipe"
         shutil.copytree(PLUGIN / "fixtures/sensor-enclosure", recipe)
@@ -127,6 +130,10 @@ class Snapshot(unittest.TestCase):
                     bom="boards/release/bom.csv", placements="boards/release/placements.csv",
                     sourcing="boards/source.csv", fabrication=["boards/release/fabrication"],
                     altium="boards/release/manifest.json", altium_sha256=digest)
+        return recipe, item
+
+    def test_assembly_replays_altium_and_preserves_supplied_status(self):
+        recipe, item = self.assembly_recipe()
         config = recipe / "catalog/procurement.json"
 
         def save():
@@ -158,3 +165,77 @@ class Snapshot(unittest.TestCase):
         save()
         (self.dest / "project/Board.PcbDoc").write_bytes(b"changed board")
         call(self, sys.executable, test_procurement.CATALOG, first, recipe, error="snapshot files changed")
+
+    def test_board_revision_reaches_fit_purchases_and_clearance_study(self):
+        import build123d as bd
+
+        # Stand in for an exported STEP with the fixture's real board envelope.
+        geometry = PLUGIN / "fixtures/sensor-enclosure/geometry/build.py"
+        board = runpy.run_path(str(geometry))["board_assembly"]()
+        bd.export_step(board, self.root / "board.step")
+        self.options.extend(["--step", "board.step"])
+        recipe, item = self.assembly_recipe()
+        (recipe / "catalog/procurement.json").write_text(json.dumps({"schema": 1, "subassemblies": [item]}))
+        release = "recipe/boards/release/"
+        lid = "delivery/components/lid.step"
+        call = test_procurement.Procurement.call
+        call(self, sys.executable, test_procurement.CLI, "assembly-build", recipe, "delivery")
+        call(self, sys.executable, test_procurement.CLI, "assembly-fit", lid, release + "board.step",
+             "fit", "--min-mm", "0.5")
+        report = json.loads((self.root / "fit/fit.json").read_text())
+        manifest = json.loads((self.dest / "manifest.json").read_text())
+        self.assertEqual(report["inputs"]["moving"]["sha256"], manifest["sha256"]["board.step"])
+        gap = report["summary"]["measured_mm"]
+        self.assertAlmostEqual(gap, 6.2, places=5)
+
+        # A prescribed 1D lid stroke exercises the simulation handoff without a native solver.
+        travel = [0, 3, 6.5]
+        (self.root / "stroke.json").write_text(json.dumps(travel))
+        margins = [gap - mm for mm in travel]
+        self.assertLess(margins[-1], 0)
+        (self.root / "clearance.json").write_text(json.dumps(margins))
+        outputs = {
+            "capture": [release + name for name in ("board.step", "bom.csv", "manifest.json", "placements.csv")],
+            "housing": [lid],
+            "fit": ["fit/fit.json"],
+            "purchase": ["delivery/bom.xlsx"],
+            "motion": ["clearance.json"],
+        }
+
+        def record(name, inputs):
+            record_files(self.root, name, "Desk variant B, " + name, inputs, outputs[name])
+
+        record("capture", ["source/" + self.project.name, "source/Board.PcbDoc", "source/Sheets/Main.SchDoc",
+                           "source/Parts.PcbLib", "bom.csv", "pick.csv", "board.step", "fab/copper.gbr", "report.html"])
+        record("housing", ["recipe/geometry/build.py"])
+        record("fit", [lid, release + "board.step"])
+        record("purchase", ["recipe/catalog/procurement.json",
+                            *("recipe/" + item[k] for k in ("altium", "bom", "placements", "sourcing"))])
+        record("motion", ["fit/fit.json", "stroke.json"])
+        self.assertEqual(len(check_records(self.root)), len(outputs))
+
+        def impact(code):
+            result = subprocess.run([sys.executable, "-IS", PLUGIN / "tools/impact.py", self.root],
+                                    text=True, capture_output=True, timeout=15)
+            self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+            return json.loads(result.stdout)
+
+        self.assertFalse(impact(0)["affected"])
+        # Updating an order code leaves the geometry and study current.
+        source = recipe / item["sourcing"]
+        original = source.read_text()
+        source.write_text(original.replace("00123", "00789"))
+        self.assertEqual([row["id"] for row in impact(2)["affected"]], ["purchase"])
+        source.write_text(original)
+
+        (self.design / "Board.PcbDoc").write_bytes(b"revision C")
+        self.run_tool("verify", self.dest / "manifest.json", "--project", self.project, error="Project differs")
+        with self.assertRaisesRegex(ValueError, "changed input source/Board.PcbDoc"):
+            check_records(self.root)
+        result = impact(2)
+        self.assertEqual(result["no_recorded_impact"], ["housing"])
+        by_id = {row["id"]: row for row in result["affected"]}
+        self.assertEqual({k: row["outputs"] for k, row in by_id.items()},
+                         {k: v for k, v in outputs.items() if k != "housing"})
+        self.assertEqual(by_id["motion"]["reasons"][0]["chain"], ["capture", "fit", "motion"])
+        self.assertEqual(by_id["purchase"]["reasons"][0]["chain"], ["capture", "purchase"])

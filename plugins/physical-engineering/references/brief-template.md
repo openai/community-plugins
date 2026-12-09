@@ -4,9 +4,9 @@ Start with the decision the next engineer needs to make. Fill in the fields that
 
 | Question | What to record |
 | --- | --- |
-| What are we deciding? | Intended use, proposed change, what must stay fixed and who needs the result. |
-| Which design? | Item IDs, revision, configuration, native editor or PLM record, selected export and source date. |
-| What meets what? | Datums, axes, units, installed transforms, intentional contacts, travel, service access and keepouts. |
+| What are we deciding? | Intended use, proposed change, what must stay fixed, who decides next and what evidence they need. |
+| Which design? | Item IDs, revision, configuration, source owner, native editor or PLM record, selected export and source date. |
+| What meets what? | Datums, axes, units, installed transforms, mounting and electrical interfaces, intentional contacts, travel, service access and keepouts. |
 | What counts as passing? | For each requirement, name the property, limit, tolerance, operating conditions, method and evidence file. |
 | What assumptions matter? | Drawing vs measurement vs estimate, missing models, material and process, loads, environment and uncertainty. |
 | What else depends on this? | Circuits, analyses, scripts, suppliers, approved alternates, build quantity and tests affected by a revision. |
@@ -18,4 +18,4 @@ Start with the decision the next engineer needs to make. Fill in the fields that
 
 The [battery exercise](tool-exchange.md#keep-an-export-or-analysis-tied-to-its-inputs) shows how firmware timing can change that mechanical decision. Ventilation, condensation and reading accuracy need separate tests.
 
-Use the [exchange guide](tool-exchange.md) to record inputs and outputs. For [assemblies](assembly-designs.md), put measured limits in `assembly.json` and decisions in `handoff.md`. For a [single-part study](custom-part.md), put supported checks in the requirements JSON and save the human brief in `src/brief.md`. When requirements change, preserve the original result and measure the old geometry against the new limits before revising it.
+Use the [handoff template](handoffs.md) when work crosses disciplines and the [exchange guide](tool-exchange.md) to record inputs and outputs. For [assemblies](assembly-designs.md), put measured limits in `assembly.json` and decisions in `handoff.md`. For a [single-part study](custom-part.md), put supported checks in the requirements JSON and save the human brief in `src/brief.md`. When requirements change, preserve the original result and measure the old geometry against the new limits before revising it.
