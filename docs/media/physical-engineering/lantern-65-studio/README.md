@@ -4,7 +4,7 @@
 
 **Give the PCB designer more routing room without moving the four screws.** Can the larger board still fit? Take the December 7 Studio aircraft from three board outlines to a flight comparison. The same design question crosses CAD, KiCad and two simulators.
 
-[Measure the STEP files](fit/README.md) · [Follow the controller](../../../../plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) · [Download the motion data](../../../../plugins/physical-engineering/references/lantern-65-studio/motion.csv)
+[Measure the STEP files](fit/README.md) · [Follow the controller](../../../../plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) · [Download the motion data](../../../../plugins/physical-engineering/references/lantern-65-studio/motion.csv) · [Watch the flight](#four-rings-and-a-roll)
 
 ## Start with the airframe
 
@@ -75,6 +75,14 @@ through 8.000 s. Does each flight pass at 3 s? What about 0.90 s?
 [![The two distance curves peak together. A close-up of speed shows the 26 ms delay after the deadline.](../../../../plugins/physical-engineering/assets/lantern-recovery.svg)](../../../../plugins/physical-engineering/assets/lantern-recovery.svg)
 
 **Both pass at 3 s and miss the tighter deadline by 26 ms.** The curves nearly overlap. At 5.025 s both are within 5 mm of the target, but both are still moving faster than 20 mm/s. One millisecond later they meet all three conditions and stay there. That puts recovery at **5.026 s**, or **0.926 s after release**.
+
+## Four rings and a roll
+
+[![Lantern 65 flying through the yellow ring](../../../../plugins/physical-engineering/assets/lantern-course.jpg)](lantern-65-course.mp4)
+
+**[30 s preview](lantern-65-course.mp4)** · [Uncut wide shot · 16.4 s](lantern-65-uncut.mp4)
+
+Both views show the same flight in NVIDIA Isaac Sim on Brev, from takeoff to touchdown.
 
 ## Return the decision to design
 

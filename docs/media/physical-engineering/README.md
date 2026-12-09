@@ -6,7 +6,7 @@ Use Codex to design a board in KiCad, fit it into a mechanical assembly and chec
 
 [![The December 7 Lantern 65 Studio assembly](../../../plugins/physical-engineering/assets/lantern-65-studio.jpg)](lantern-65-studio/README.md)
 
-[Start the Studio project](lantern-65-studio/README.md) or jump to a design decision. You can change both acceptance limits without a GPU.
+[Start the Studio project](lantern-65-studio/README.md) or [watch the flight](lantern-65-studio/README.md#four-rings-and-a-roll). You can change both acceptance limits without a GPU.
 
 | Phase | Try it | Bring to the next review |
 | --- | --- | --- |
