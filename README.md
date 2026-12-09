@@ -66,6 +66,13 @@ To fetch only Physical Engineering, use:
 plugins/physical-engineering
 ```
 
+To fetch only Last Slide, use these two paths instead:
+
+```text
+.agents/plugins
+plugins/last-slide-edit
+```
+
 Adding a marketplace makes its catalog available to browse. It does **not**
 install, enable, or authenticate every plugin. After adding it, install only
 the plugin you want.
@@ -93,6 +100,9 @@ codex plugin add autodesk-fusion@community-plugins
 
 # Or connect mechanical, board, analysis and sourcing work in a local project.
 codex plugin add physical-engineering@community-plugins
+
+# Or connect a Last Slide account to draft and rehearse presentations.
+codex plugin add last-slide-edit@community-plugins
 ```
 
 If you want a full checkout instead of a sparse one:
@@ -117,6 +127,7 @@ are picked up.
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
 | [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and KiCad boards together. Check fit, run simulations and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Compare two solvers](plugins/physical-engineering/references/lantern-65-studio/README.md#3-compare-two-simulations) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
+| [Last Slide](plugins/last-slide-edit/README.md) | Turn notes into private presentations, revise slides and speaker notes, rehearse a talk, and add audience polls through the hosted Last Slide service. | [Guide](plugins/last-slide-edit/README.md) · [Checks](tests/last-slide-edit/README.md) |
 
 Grafana Observability requires Codex and Node.js 22.19 or newer. Its manifest
 declares both `Read` and `Write`. `Write` is limited to
