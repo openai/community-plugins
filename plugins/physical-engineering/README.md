@@ -2,26 +2,26 @@
 
 Design mechanical parts and circuit boards together in Codex. Check how a design behaves in simulation and trace results back to the parts that matter. Start with a sketch, an existing assembly or a board revision. Keep the editable sources, measure how the parts fit and hand the next engineer a model they can inspect and rebuild.
 
-**[Install](#install)** · **[Try Lantern 65 Studio](references/lantern-65-studio/README.md)** · **[Watch the flight](references/simulation.md#lantern-65-in-isaac-sim-on-brev)** · **[Build Pip](#try-pip-in-desktop)** · **[Bring your own files](references/tool-exchange.md)**
+**[Install](#install)** · **[Try Lantern 65 Studio](references/lantern-65-studio/README.md)** · **[Watch the flight](references/simulation.md#flight-test-in-isaac-sim-on-brev)** · **[Build Pip](#try-pip-in-desktop)** · **[Bring your own files](references/tool-exchange.md)**
 
 ## Lantern 65 Studio
 
 [![Lantern 65 Studio with the four guards, populated controller and orange camera canopy](assets/lantern-65-studio.jpg)](references/lantern-65-studio/README.md)
 
-**All four mounting holes line up. Will the board fit?** In the December 7 design, the square board cuts into eight places on the frame. Rounding the corners leaves just **0.558 mm**. The released board clears the frame by **1.600 mm**. The closest print is now the camera deck.
+**All four mounting holes line up. Will the board fit?** The square board hits the frame in eight places. Rounding the corners leaves just 0.558 mm. Follow the trimmed Rev A board from the first fit check to flight.
 
-| [1. CAD fit](references/lantern-65-studio/README.md#1-choose-an-outline) | [2. PCB](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Recovery](references/lantern-65-studio/README.md#3-compare-two-simulations) |
+| [1. CAD](references/lantern-65-studio/README.md#1-choose-an-outline) | [2. PCB Design](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Simulation](references/simulation.md) |
 | --- | --- | --- |
-| [![A red wedge marks the board cutting into a rib](assets/lantern-clash.jpg)](assets/lantern-clash.jpg) | [![U2 on the populated Rev A board](assets/lantern-u2.jpg)](assets/lantern-u2.jpg) | [![Distance and speed from the two simulations](assets/lantern-recovery.svg)](assets/lantern-recovery.svg) |
-| Which board clears 0.60 mm? | Where is the gyro? | Do both settle in 0.90 s? |
+| [![Board material intersecting a frame rib](assets/lantern-clash.jpg)](references/lantern-65-studio/README.md#1-choose-an-outline) | [![M4 trace on the Rev A board in KiCad](assets/lantern-route.jpg)](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [![Lantern 65 lifting off in Isaac Sim](assets/lantern-takeoff.jpg)](references/simulation.md) |
+| Which outline fits the frame? | Which motor does M4 control? | Can Lantern 65 clear four rings? |
 
-The installed [Studio walkthrough](references/lantern-65-studio/README.md) includes the placement table and recorded MuJoCo and Isaac Sim measurements. Start without a GPU. Download the STEP exercise from the walkthrough to measure the fit yourself.
+The [Studio walkthrough](references/lantern-65-studio/README.md) includes the board placements and [hover recovery measurements](references/lantern-65-studio/README.md#3-compare-two-simulations). You can check both without a GPU.
 
 ```text
 Use $verify-engineering-design to walk me through Lantern 65 Studio.
-Which outline survives a 0.60 mm frame clearance? Plot the included
-motion data and tell me when both models recover. Show which results
-we can reuse if only the requirement changes.
+Which outline leaves at least 0.60 mm of frame clearance? Trace M4
+to its motor. Show me the course flight, then plot the separate
+hover tests. Did both models recover within 0.90 s?
 ```
 
 ## What you can do today
@@ -31,7 +31,7 @@ we can reuse if only the requirement changes.
 | [Design a part](references/custom-part.md) or [build an assembly](references/new-assembly.md) | Editable Python CAD, STEP solids, printable meshes and measurements against your requirements. |
 | [Design or revise a KiCad board](references/circuit-authoring.md) | Schematic wiring, specified copper routes, native checks and [fabrication exports](references/board-design.md) with a populated model. |
 | [Check the fit](references/fit.md) | Align solids from different tools. Measure gaps, inspect the exact overlap and allow for moving parts. |
-| [Run or review a simulation](references/simulation.md) | Editable project code, native measurements and a decision tied to the tested revision. |
+| [Run or review a simulation](references/simulation.md#use-simulation-to-answer-a-design-question) | Editable project code, native measurements and a decision tied to the tested revision. |
 | [Trace a change](references/tool-exchange.md#trace-a-change-through-the-project) | Find downstream checks that need review, even before an export changes. |
 | [Prepare a handoff](references/assembly-designs.md) | Rebuild a design with its sources, exploded viewer, bill of materials (BOM) and checks. |
 

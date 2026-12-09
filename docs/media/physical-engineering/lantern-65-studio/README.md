@@ -2,9 +2,9 @@
 
 [![The controller and speed controller on the left, frame in the center, camera and battery on the right](../../../../plugins/physical-engineering/assets/lantern-exploded.jpg)](../../../../plugins/physical-engineering/assets/lantern-exploded.jpg)
 
-**Give the PCB designer more routing room without moving the four screws.** Can the larger board still fit? Take the December 7 Studio aircraft from three board outlines to a flight comparison. The same design question crosses CAD, KiCad and two simulators.
+**Give the PCB designer more routing room without moving the four screws.** Can the larger board still fit? Compare three outlines for the December 7 Studio design, trace a motor command in KiCad, then watch the aircraft fly.
 
-[Measure the STEP files](fit/README.md) · [Follow the controller](../../../../plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) · [Download the motion data](../../../../plugins/physical-engineering/references/lantern-65-studio/motion.csv) · [Watch the flight](#four-rings-and-a-roll)
+[Measure the STEP files](fit/README.md) · [Follow the controller](../../../../plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) · [Watch the flight](#four-rings-and-a-roll) · [Download the hover data](../../../../plugins/physical-engineering/references/lantern-65-studio/motion.csv)
 
 ## Start with the airframe
 
@@ -22,7 +22,7 @@ The guard measurement comes from the full assembly study. The downloadable exerc
 
 - **Plugin only.** [Trace the placements](../../../../plugins/physical-engineering/references/lantern-65-studio/placements.csv) and [score the flights](../../../../plugins/physical-engineering/references/lantern-65-studio/README.md#3-compare-two-simulations) from the included measurements. No solver or GPU is required.
 - **Measure the CAD.** Open the [fit folder](fit/README.md) in Codex, or save [the archive](fit/outlines.zip) and [the runner](fit/run.py) together. Prepare the [CAD runtime](../../../../plugins/physical-engineering/references/assembly-designs.md#prepare-the-runtime-once) first.
-- **Run a new simulation.** Bring a complete design project and a [configured solver](../../../../plugins/physical-engineering/references/simulation.md). The public exercise includes recorded flights and bare board solids. The native flight runners and full assembly stay with the source project.
+- **Run a new simulation.** Bring a complete design project and a [configured solver](../../../../plugins/physical-engineering/references/simulation.md#use-simulation-to-answer-a-design-question). The public exercise includes recorded flights and bare board solids. The native flight runners and full assembly stay with the source project.
 
 ```text
 Use $verify-engineering-design. Measure all three Studio board outlines
@@ -56,7 +56,17 @@ would you check before reusing the previous motion results?
 
 Use the [placement extract](../../../../plugins/physical-engineering/references/lantern-65-studio/placements.csv) to find the gyro and count the 17 distinct order codes. The [channel table](../../../../plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) gives the expected stations. The fault test exchanged two motor assignments in a copy of each model. Both engines flagged M2 and M4. Keep the failed evidence with the corrected mapping.
 
+## Four rings and a roll
+
+One flight in NVIDIA Isaac Sim on Brev. Watch the roll in slow motion or the full course in real time.
+
+| [30 s preview](lantern-65-course.mp4) | [Uncut wide shot · 16.4 s](lantern-65-uncut.mp4) |
+| --- | --- |
+| [![Lantern 65 crossing the yellow ring](../../../../plugins/physical-engineering/assets/lantern-course.jpg)](lantern-65-course.mp4) | [![All four rings and the landing pad from the fixed camera](../../../../plugins/physical-engineering/assets/lantern-wide.jpg)](lantern-65-uncut.mp4) |
+
 ## Change the recovery requirement
+
+In a separate hover test, how quickly does Lantern 65 recover after a disturbance?
 
 | MuJoCo 3.8 at 4.320 s | Isaac Sim 6.2 at 4.320 s |
 | --- | --- |
@@ -76,14 +86,6 @@ through 8.000 s. Does each flight pass at 3 s? What about 0.90 s?
 
 **Both pass at 3 s and miss the tighter deadline by 26 ms.** The curves nearly overlap. At 5.025 s both are within 5 mm of the target, but both are still moving faster than 20 mm/s. One millisecond later they meet all three conditions and stay there. That puts recovery at **5.026 s**, or **0.926 s after release**.
 
-## Four rings and a roll
-
-[![Lantern 65 flying through the yellow ring](../../../../plugins/physical-engineering/assets/lantern-course.jpg)](lantern-65-course.mp4)
-
-**[30 s preview](lantern-65-course.mp4)** · [Uncut wide shot · 16.4 s](lantern-65-uncut.mp4)
-
-Both views show the same flight in NVIDIA Isaac Sim on Brev, from takeoff to touchdown.
-
 ## Return the decision to design
 
 | What changed? | What to hand back |
@@ -92,7 +94,7 @@ Both views show the same flight in NVIDIA Isaac Sim on Brev, from takeoff to tou
 | Recovery time drops to 0.90 s | Give the controls owner the failed deadline and the speed samples at 5.025 and 5.026 s. |
 | The controller moves on the deck | Recheck fit, component locations and mass properties. Update the model and rerun both flights before comparing them. |
 
-Keep the [controller and solver adapters](../../../../plugins/physical-engineering/references/simulation.md) in the project. The native trials used MuJoCo 3.8 and Isaac Sim 6.2 with independent state feedback. Model agreement does not clear hardware for flight.
+Keep the [controller and solver adapters](../../../../plugins/physical-engineering/references/simulation.md#use-simulation-to-answer-a-design-question) in the project. The native trials used MuJoCo 3.8 and Isaac Sim 6.2 with independent state feedback. Model agreement does not clear hardware for flight.
 
 ## Which files go together?
 

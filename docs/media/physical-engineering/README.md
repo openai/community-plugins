@@ -6,13 +6,13 @@ Use Codex to design a board in KiCad, fit it into a mechanical assembly and chec
 
 [![The December 7 Lantern 65 Studio assembly](../../../plugins/physical-engineering/assets/lantern-65-studio.jpg)](lantern-65-studio/README.md)
 
-[Start the Studio project](lantern-65-studio/README.md) or [watch the flight](lantern-65-studio/README.md#four-rings-and-a-roll). You can change both acceptance limits without a GPU.
+[Start the Studio project](lantern-65-studio/README.md). You can change both acceptance limits without a GPU.
 
 | Phase | Try it | Bring to the next review |
 | --- | --- | --- |
 | CAD | [Measure three outlines](lantern-65-studio/fit/README.md) | An interference solid and the frame gaps at the same mounting locations |
-| PCB | [Trace U2 and M4](lantern-65-studio/README.md#hand-the-result-to-electrical) | A parts count for five boards and a signal mapped to a physical corner |
-| Simulation | [Compare the native views and recovery curves](lantern-65-studio/README.md#change-the-recovery-requirement) | A decision at 0.90 s and the first sample that passes |
+| PCB Design | [Trace U2 and M4](lantern-65-studio/README.md#hand-the-result-to-electrical) | A parts count for five boards and a signal mapped to a physical corner |
+| Simulation | [Watch the flight](lantern-65-studio/README.md#four-rings-and-a-roll) · [Compare hover recovery](lantern-65-studio/README.md#change-the-recovery-requirement) | A decision at 0.90 s and the first sample that passes |
 | Revision | [Return the decision to design](lantern-65-studio/README.md#return-the-decision-to-design) | Which results still apply and what needs another run |
 
 Looking for the November film, offline tour or original editable design kit? They are in the [earlier workshop](lantern-65/README.md). Its 26-placement controller and frame are a separate design.

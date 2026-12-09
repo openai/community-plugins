@@ -1,19 +1,25 @@
-# Use simulation to answer a design question
+# Lantern 65 Studio
+
+| [1. CAD](lantern-65-studio/README.md#1-choose-an-outline) | [2. PCB Design](lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Simulation](#flight-test-in-isaac-sim-on-brev) |
+| --- | --- | --- |
+| [<img src="../assets/lantern-exploded.jpg" width="960" alt="Exploded view of the airframe and controller">](lantern-65-studio/README.md#1-choose-an-outline) | [![Populated Rev A flight controller](../assets/lantern-board.jpg)](lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [![Lantern 65 lifting off in Isaac Sim](../assets/lantern-takeoff.jpg)](#flight-test-in-isaac-sim-on-brev) |
+| Frame clearance is **1.600 mm**. | M4 maps to the **front-left motor**. | Can Lantern 65 fly the course? |
+
+## Flight test in Isaac Sim on Brev
+
+Four rings, one roll and a landing on the pad. The wide shot shows the same flight in real time.
+
+| [30 s preview](https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-course.mp4) | [Uncut wide shot · 16.4 s](https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-uncut.mp4) |
+| --- | --- |
+| [![Lantern 65 crossing the yellow ring](../assets/lantern-course.jpg)](https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-course.mp4) | [![All four rings and the landing pad from the fixed camera](../assets/lantern-wide.jpg)](https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-uncut.mp4) |
+
+## Hover recovery
+
+In a separate test, [MuJoCo and Isaac Sim](lantern-65-studio/README.md#3-compare-two-simulations) both recovered in **0.926 s**, missing the 0.90 s deadline by **26 ms**.
+
+## Use simulation to answer a design question
 
 Start with the [decision and interface](handoffs.md). Record the baseline, proposed change, operating conditions, quantity to measure, units and acceptance rule before running. If no limit exists, report a comparison and leave acceptance open.
-
-[Compare two flights on Lantern 65 Studio](lantern-65-studio/README.md#3-compare-two-simulations). Rescore the supplied MuJoCo and Isaac Sim measurements, then decide whether a shorter recovery deadline requires another run.
-
-## Lantern 65 in Isaac Sim on Brev
-
-[![Lantern 65 flying through the yellow ring](../assets/lantern-course.jpg)][preview]
-
-**[30 s preview][preview]** · [Uncut wide shot · 16.4 s][wide]
-
-Four rings, one roll and a landing on the pad.
-
-[preview]: https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-course.mp4
-[wide]: https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-uncut.mp4
 
 ## Choose the simplest useful check
 

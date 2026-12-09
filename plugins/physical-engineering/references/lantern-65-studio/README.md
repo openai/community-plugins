@@ -6,7 +6,7 @@
 
 This is the December 7 Studio design. The **Rev A** controller has 46 top-side placements, a four-layer board and a shared mount for the camera deck. The November workshop used a 26-placement controller with a different origin and motor map. Keep its measurements with that design.
 
-[Inspect the fit](#1-choose-an-outline) · [Trace the board](#2-trace-a-signal-to-a-physical-location) · [Score the flights](#3-compare-two-simulations) · [Decide what to rerun](#4-rebuild-the-experiment-on-a-design-change)
+[Inspect the fit](#1-choose-an-outline) · [Trace the board](#2-trace-a-signal-to-a-physical-location) · [Watch the flight](../simulation.md#flight-test-in-isaac-sim-on-brev) · [Score hover recovery](#3-compare-two-simulations) · [Decide what to rerun](#4-rebuild-the-experiment-on-a-design-change)
 
 ## 1. Choose an outline
 
@@ -55,7 +55,9 @@ The lands send commands to the separate speed controller. Check each channel aga
 
 ## 3. Compare two simulations
 
-Start with the [recorded motion measurements](motion.csv) included in the plugin. No solver installation is needed for this part. Try the following in a fresh project.
+[Watch Lantern 65 fly the four-ring course in Isaac Sim on Brev](../simulation.md#flight-test-in-isaac-sim-on-brev).
+
+For a separate hover test, use the [recorded measurements](motion.csv) to compare MuJoCo and Isaac Sim. You can score both runs without installing either solver.
 
 ```text
 Use $verify-engineering-design with the Lantern 65 Studio example.
@@ -80,11 +82,9 @@ The two curves nearly coincide. At 5.000 s both models are within 5.2 mm of the 
 
 Both pass the original 3 s screen and miss the revised 0.90 s deadline by 26 ms. The comparison flags are 5 mm for peak difference and 0.10 s for recovery difference. This exercise rescores measurements. It does not start a simulator.
 
-For a separate flight test, [watch Lantern 65 fly the four-ring course in Isaac Sim on Brev](../simulation.md#lantern-65-in-isaac-sim-on-brev).
-
 ## 4. Rebuild the experiment on a design change
 
-With the complete design project, give Codex the released CAD, populated STEP, board, mass ledger, interface map and experiment definition. Keep the [controller, loads and scoring code in the project](../simulation.md). Use the [MuJoCo](../simulation/mujoco.md) and [Isaac Sim](../simulation/isaac-sim.md) probes to check the installations first.
+With the complete design project, give Codex the released CAD, populated STEP, board, mass ledger, interface map and experiment definition. Keep the [controller, loads and scoring code in the project](../simulation.md#use-simulation-to-answer-a-design-question). Use the [MuJoCo](../simulation/mujoco.md) and [Isaac Sim](../simulation/isaac-sim.md) probes to check the installations first.
 
 For the Studio run each engine used its own state and the same feedback law. Both ran a nominal flight and a disturbed flight for 12 seconds at 1 ms. The 41.522 g mass and inertia are estimates. Translate from the board origin to the mass center once. Check gravity, trim and each output before the full flight. Use native contacts for landing and compare speed immediately **before** first contact. The two solvers slowed the aircraft at different rates on the ground.
 
