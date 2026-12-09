@@ -87,6 +87,18 @@
         "authentication": "ON_USE"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "produce-interactive-deck",
+      "source": {
+        "source": "local",
+        "path": "./plugins/produce-interactive-deck"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
     }
   ]
 }
