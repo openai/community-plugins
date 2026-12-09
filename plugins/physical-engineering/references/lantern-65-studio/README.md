@@ -80,6 +80,8 @@ The two curves nearly coincide. At 5.000 s both models are within 5.2 mm of the 
 
 Both pass the original 3 s screen and miss the revised 0.90 s deadline by 26 ms. The comparison flags are 5 mm for peak difference and 0.10 s for recovery difference. This exercise rescores measurements. It does not start a simulator.
 
+For a separate flight test, [watch Lantern 65 fly the four-ring course in Isaac Sim on Brev](../simulation.md#lantern-65-in-isaac-sim-on-brev).
+
 ## 4. Rebuild the experiment on a design change
 
 With the complete design project, give Codex the released CAD, populated STEP, board, mass ledger, interface map and experiment definition. Keep the [controller, loads and scoring code in the project](../simulation.md). Use the [MuJoCo](../simulation/mujoco.md) and [Isaac Sim](../simulation/isaac-sim.md) probes to check the installations first.

@@ -4,6 +4,17 @@ Start with the [decision and interface](handoffs.md). Record the baseline, propo
 
 [Compare two flights on Lantern 65 Studio](lantern-65-studio/README.md#3-compare-two-simulations). Rescore the supplied MuJoCo and Isaac Sim measurements, then decide whether a shorter recovery deadline requires another run.
 
+## Lantern 65 in Isaac Sim on Brev
+
+[![Lantern 65 flying through the yellow ring](../assets/lantern-course.jpg)][preview]
+
+**[30 s preview][preview]** · [Uncut wide shot · 16.4 s][wide]
+
+Four rings, one roll and a landing on the pad.
+
+[preview]: https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-course.mp4
+[wide]: https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-uncut.mp4
+
 ## Choose the simplest useful check
 
 - For a clearance, start with [installed solids and travel](fit.md). For a power budget, a [small calculation](tool-exchange.md#keep-an-export-or-analysis-tied-to-its-inputs) may answer the question.
