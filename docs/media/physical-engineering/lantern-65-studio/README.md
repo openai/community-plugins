@@ -14,7 +14,7 @@
 
 First reserve space for the moving parts. In the Studio design the guard leaves **0.93 mm** at the blade tip after the play, tolerance and flex allowances. That clears the 0.80 mm target. Now freeze the frame and its four mounts. How much space can the board designer use between them?
 
-The guard measurement comes from the full assembly study. The downloadable exercise starts with the next decision, where you can check the board against the actual frame.
+The [guard challenge](../../../../plugins/physical-engineering/references/lantern-65-studio/revision/brief.md) starts with the earlier, tighter design. The [board exercise](fit/README.md) uses the released frame.
 
 ## Run it in Codex
 
@@ -87,6 +87,8 @@ through 8.000 s. Does each flight pass at 3 s? What about 0.90 s?
 **Both pass at 3 s and miss the tighter deadline by 26 ms.** The curves nearly overlap. At 5.025 s both are within 5 mm of the target, but both are still moving faster than 20 mm/s. One millisecond later they meet all three conditions and stay there. That puts recovery at **5.026 s**, or **0.926 s after release**.
 
 ## Return the decision to design
+
+[Inspect two autonomous revisions](../../../../plugins/physical-engineering/references/lantern-65-studio/revision/README.md). Widening the guard fixed blade clearance but clipped a power lead. Codex rerouted the lead and rechecked the assembly.
 
 | What changed? | What to hand back |
 | --- | --- |

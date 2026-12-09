@@ -69,6 +69,8 @@ try {
     "scripts/board.py", "scripts/circuit.py", "scripts/assembly_fit.py", "scripts/exchange.py",
     "references/tool-exchange.md", "references/imported-assembly.md", "references/step-examples.md",
     "references/lantern-65-studio/README.md", "references/lantern-65-studio/motion.csv",
+    "references/lantern-65-studio/revision/brief.md", "references/lantern-65-studio/revision/check.py",
+    "references/lantern-65-studio/revision/design.json", "references/lantern-65-studio/revision/verification.json",
     "references/lantern-65-studio/placements.csv", "assets/lantern-65-studio.jpg",
     "references/pip/README.md", "references/pip/eyes.py", "references/pip/airframe.py", "references/pip/build.py",
     "references/pip/motion.py", "references/pip/turn.template.html",

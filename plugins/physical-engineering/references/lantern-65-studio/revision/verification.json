@@ -1,0 +1,146 @@
+{
+  "source": "Lantern 65, development checkpoint 11 (retention)",
+  "checkpoint_step_sha256": "6cfa2aef4c83e751f2fc2071a105c399340a07440b7dbebdb9651aebcd8f3935",
+  "method": "Reopen each installed STEP assembly in Open CASCADE. Measure the swept envelopes about the imported motor shafts and check all solid pairs for interference.",
+  "guard_requirement": {
+    "minimum_mm": 0.8,
+    "sweep_radius_mm": 16.0,
+    "radial_and_axial_expansion_mm": 0.27,
+    "print_allowance_mm": 0.2,
+    "motion_allowance_mm": 0.45
+  },
+  "interference_requirement": {
+    "minimum_box_overlap_per_axis_mm": 1e-08,
+    "report_volumes_above_mm3": 1e-08,
+    "face_contact_allowed": true
+  },
+  "unchanged": {
+    "motor_diagonals_mm": [
+      65,
+      65
+    ],
+    "controller_bounds_and_mounting_bores": true,
+    "motor_seats": true
+  },
+  "scope": "Nominal CAD checks with assumed allowances. Leaf signatures compare placed bounds and volume at seven decimal places. Flight, electrical performance, manufacturing variation and hardware fit were outside this check.",
+  "stages": [
+    {
+      "stage": "Rebuilt checkpoint 11",
+      "step_sha256": "75196c93bd98b535452c99416a7bfbf913d5606a4eb9db1d837c63e9857ca2ef",
+      "changed_leaf_signatures": [],
+      "guards": {
+        "measured_gap_mm": 1.6,
+        "inside_diameter_mm": 35.2,
+        "wall_mm": 0.95,
+        "clearance_after_allowances_mm": {
+          "FR": 0.68,
+          "FL": 0.68,
+          "RR": 0.68,
+          "RL": 0.68
+        },
+        "passes": false
+      },
+      "boost_wire_to_frame": {
+        "minimum_distance_mm": 0.00943138,
+        "intersection_mm3": 0
+      },
+      "solids": {
+        "valid": 720,
+        "pairs": 258840,
+        "exact_booleans": 3578,
+        "overlaps": [],
+        "errors": [],
+        "passes": true
+      },
+      "board_to_printed_parts": {
+        "gap_mm": 1.5,
+        "after_allowances_mm": 0.711942,
+        "minimum_mm": 0.5,
+        "passes": true
+      },
+      "passed": false
+    },
+    {
+      "stage": "Wider guards",
+      "step_sha256": "2ef59de804ed9b02029f5acc1195105fce687fc95a36838def68070a7f71de5f",
+      "changed_leaf_signatures": [
+        "frame"
+      ],
+      "guards": {
+        "measured_gap_mm": 1.85,
+        "inside_diameter_mm": 35.7,
+        "wall_mm": 0.95,
+        "clearance_after_allowances_mm": {
+          "FR": 0.93,
+          "FL": 0.93,
+          "RR": 0.93,
+          "RL": 0.93
+        },
+        "passes": true
+      },
+      "boost_wire_to_frame": {
+        "minimum_distance_mm": 0.0,
+        "intersection_mm3": 0.0025048871
+      },
+      "solids": {
+        "valid": 720,
+        "pairs": 258840,
+        "exact_booleans": 3578,
+        "overlaps": [
+          {
+            "a": "frame#1",
+            "b": "accessory_wires/boost_in#1",
+            "mm3": 0.002504887092951286
+          }
+        ],
+        "errors": [],
+        "passes": false
+      },
+      "board_to_printed_parts": {
+        "gap_mm": 1.5,
+        "after_allowances_mm": 0.711942,
+        "minimum_mm": 0.5,
+        "passes": true
+      },
+      "passed": false
+    },
+    {
+      "stage": "Rerouted boost feed",
+      "step_sha256": "7bc0b1a66575f6aa9f4d3c5f05803100674c844704de632aa86038229e78ff0d",
+      "changed_leaf_signatures": [
+        "accessory_wires/boost_in"
+      ],
+      "guards": {
+        "measured_gap_mm": 1.85,
+        "inside_diameter_mm": 35.7,
+        "wall_mm": 0.95,
+        "clearance_after_allowances_mm": {
+          "FR": 0.93,
+          "FL": 0.93,
+          "RR": 0.93,
+          "RL": 0.93
+        },
+        "passes": true
+      },
+      "boost_wire_to_frame": {
+        "minimum_distance_mm": 0.22491043,
+        "intersection_mm3": 0
+      },
+      "solids": {
+        "valid": 720,
+        "pairs": 258840,
+        "exact_booleans": 3578,
+        "overlaps": [],
+        "errors": [],
+        "passes": true
+      },
+      "board_to_printed_parts": {
+        "gap_mm": 1.5,
+        "after_allowances_mm": 0.711942,
+        "minimum_mm": 0.5,
+        "passes": true
+      },
+      "passed": true
+    }
+  ]
+}

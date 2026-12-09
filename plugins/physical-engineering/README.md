@@ -1,28 +1,21 @@
 # Physical Engineering for Codex
 
-Design mechanical parts and circuit boards together in Codex. Check how a design behaves in simulation and trace results back to the parts that matter. Start with a sketch, an existing assembly or a board revision. Keep the editable sources, measure how the parts fit and hand the next engineer a model they can inspect and rebuild.
+Design parts and KiCad boards in Codex. Check how they fit and move, revise the source and measure again.
 
-**[Install](#install)** · **[Try Lantern 65 Studio](references/lantern-65-studio/README.md)** · **[Watch the flight](references/simulation.md#flight-test-in-isaac-sim-on-brev)** · **[Build Pip](#try-pip-in-desktop)** · **[Bring your own files](references/tool-exchange.md)**
+**[Install](#install)** · **[Try Lantern 65 Studio](references/lantern-65-studio/README.md)** · **[Watch the flight](references/simulation.md#flight-test-in-isaac-sim-on-brev)** · **[Run a revision](#revise-the-guard)** · **[Bring your own files](references/tool-exchange.md)**
 
 ## Lantern 65 Studio
 
 [![Lantern 65 Studio with the four guards, populated controller and orange camera canopy](assets/lantern-65-studio.jpg)](references/lantern-65-studio/README.md)
 
-**All four mounting holes line up. Will the board fit?** The square board hits the frame in eight places. Rounding the corners leaves just 0.558 mm. Follow the trimmed Rev A board from the first fit check to flight.
+**All four mounting holes line up. Will the board fit?** The square board hits the frame in eight places. Follow the trimmed board from KiCad to a four-ring course in Isaac Sim on Brev.
 
 | [1. CAD](references/lantern-65-studio/README.md#1-choose-an-outline) | [2. PCB Design](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Simulation](references/simulation.md) |
 | --- | --- | --- |
 | [![Board material intersecting a frame rib](assets/lantern-clash.jpg)](references/lantern-65-studio/README.md#1-choose-an-outline) | [![M4 trace on the Rev A board in KiCad](assets/lantern-route.jpg)](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [![Lantern 65 lifting off in Isaac Sim](assets/lantern-takeoff.jpg)](references/simulation.md) |
 | Which outline fits the frame? | Which motor does M4 control? | Can Lantern 65 clear four rings? |
 
-The [Studio walkthrough](references/lantern-65-studio/README.md) includes the board placements and [hover recovery measurements](references/lantern-65-studio/README.md#3-compare-two-simulations). You can check both without a GPU.
-
-```text
-Use $verify-engineering-design to walk me through Lantern 65 Studio.
-Which outline leaves at least 0.60 mm of frame clearance? Trace M4
-to its motor. Show me the course flight, then plot the separate
-hover tests. Did both models recover within 0.90 s?
-```
+At the front-left motor, a wider guard cleared the blades but caught a power lead. [See how Codex found and fixed it](references/lantern-65-studio/revision/README.md), or [try it yourself](#revise-the-guard).
 
 ## What you can do today
 
@@ -44,25 +37,20 @@ The plugin works directly with Python CAD and KiCad. For FreeCAD, Onshape, Altiu
 
 **Trying a preview?** [Install the commit under review in a temporary profile](references/compatibility.md#try-a-commit-without-replacing-your-catalog). Check for `references/lantern-65-studio/motion.csv` in the installed folder before starting. For a local checkout or shell commands, see [CLI installation and updates](references/compatibility.md#install-from-the-command-line).
 
-<a id="meet-pip"></a>
+### Revise the guard
 
-### Try Pip in Desktop
-
-For a shorter exercise, build **Pip** from the installed plugin. The controller’s mounting holes line up, but the guards block installation from above. Lift the board in from below, trace the two wires to the LED eyes and turn the blade next to them.
-
-[<img src="assets/pip.png" width="340" alt="Pip with its smiling LED board and mint propeller guards">](references/pip/README.md)
-
-The [Pip walkthrough](references/pip/README.md) uses the [CAD runtime](references/assembly-designs.md#prepare-the-runtime-once) on Apple silicon macOS with Python 3.14, uv and the **KiCad 9.0.2** app with its stock libraries. In a new project, try this prompt.
+Start in a new workspace. The [guard challenge](references/lantern-65-studio/revision/brief.md) includes editable dimensions and a STEP checker for the front-left corner.
 
 ```text
-Use $engineer-subsystem to build Pip from the bundled example.
-Show me the flight controller in KiCad. Trace a gyro reading and a
-motor command. Can I get the populated board into the frame from
-above? Show me the interference, the fix and the exploded assembly.
-Then let me turn the front blade next to the little board with the eyes.
+Use $engineer-subsystem for the Lantern 65 guard challenge.
+Measure the starting design. Leave at least 0.80 mm at the blade tip
+after allowances and keep the power lead clear. Revise and recheck
+until both pass. Show me the failed exports and the final fit.
 ```
 
-Pip has its own [Betaflight target](references/pip/controller/firmware/README.md). Compiling it is optional. The [bench guide](references/pip/bench.md) covers the hardware checks still needed before flight.
+For a review without CAD setup, [trace the board](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) and [score both hover tests](references/lantern-65-studio/README.md#3-compare-two-simulations) from the included data.
+
+## Other exercises
 
 ### First measurement
 

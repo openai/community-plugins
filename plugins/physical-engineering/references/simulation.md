@@ -7,7 +7,7 @@
 
 ## Flight test in Isaac Sim on Brev
 
-Four rings, one roll and a landing on the pad. The wide shot shows the same flight in real time.
+Four rings, one roll and a pad landing. Both views show the same flight.
 
 | [30 s preview](https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-course.mp4) | [Uncut wide shot · 16.4 s](https://github.com/openai/community-plugins/raw/c3f8d59e38918bea19311499dae148a167b8c1f6/docs/media/physical-engineering/lantern-65-studio/lantern-65-uncut.mp4) |
 | --- | --- |
@@ -15,7 +15,20 @@ Four rings, one roll and a landing on the pad. The wide shot shows the same flig
 
 ## Hover recovery
 
-In a separate test, [MuJoCo and Isaac Sim](lantern-65-studio/README.md#3-compare-two-simulations) both recovered in **0.926 s**, missing the 0.90 s deadline by **26 ms**.
+In a [separate hover test](lantern-65-studio/README.md#3-compare-two-simulations), MuJoCo and Isaac Sim both recovered in **0.926 s**, missing the 0.90 s target by **26 ms**.
+
+## A wider guard caught a wire
+
+On an earlier frame, Codex widened all four guards to leave at least **0.80 mm** at the blade tips after allowances. The board and motors stayed fixed.
+
+| Original guard | Wider guard | Rerouted lead |
+| --- | --- | --- |
+| [![Blade tip beside the original guard](../assets/lantern-tip.png)](lantern-65-studio/revision/README.md) | [![Orange section where the wider guard cuts into a power lead](../assets/lantern-lead-clash.png)](lantern-65-studio/revision/README.md) | [![The same section after lowering one bend](../assets/lantern-lead-clear.png)](lantern-65-studio/revision/README.md) |
+| **0.68 mm** at the tip | **0.93 mm**, wire clash | **0.93 mm**, no overlaps |
+
+Codex found the clash at the front-left motor, lowered one bend by **0.52 mm** and rechecked all **720 solids** without another prompt. The fit passed. Hover recovery remains open.
+
+[Inspect the revisions](lantern-65-studio/revision/README.md) · [Run the guard challenge](lantern-65-studio/revision/brief.md)
 
 ## Use simulation to answer a design question
 

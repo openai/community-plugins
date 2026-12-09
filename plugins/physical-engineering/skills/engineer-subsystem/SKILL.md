@@ -9,6 +9,8 @@ Start with the user's design decision. Identify existing sources and the tool th
 
 Set `PE_PLUGIN` to the installed root, two directories above this skill directory. Write outputs in the user's workspace. Consult the [brief](../../references/brief-template.md) and [workflow](../../references/product-workflow.md). Resolve missing information from files and drawings first. Ask when ambiguity changes the design or acceptance criteria. Record provisional assumptions.
 
+For the Lantern 65 guard challenge, start with the [brief and editable dimensions](../../references/lantern-65-studio/revision/brief.md). Choose edits from the measured failures. Consult the worked example only after the run.
+
 ## Choose the shortest useful path
 
 - **Incoming work.** Read the [handoff](../../references/handoffs.md). Confirm the shared revision, what stays fixed and which native feature you own. Reconcile proposed changes before combining exports. Return the revised interface and evidence to the requester.

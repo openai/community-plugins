@@ -115,7 +115,7 @@ are picked up.
 | [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
-| [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and KiCad boards together. Check fit, run simulations and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Compare two solvers](plugins/physical-engineering/references/lantern-65-studio/README.md#3-compare-two-simulations) · [Examples](docs/media/physical-engineering/README.md) |
+| [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and KiCad boards together. Check fit, run simulations and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
 
 Grafana Observability requires Codex and Node.js 22.19 or newer. Its manifest
@@ -161,33 +161,15 @@ independent qualification; installation grants none of these.
 Use $setup-autodesk-fusion to check the synthetic fixture and explain the available connection modes. Do not connect to Autodesk or change a real model.
 ```
 
-Physical Engineering connects mechanical CAD, KiCad and simulation. Put a
-populated board into an assembly, measure interference and revise either design.
-When a connector moves, [trace the affected checks](plugins/physical-engineering/references/handoffs.md)
-and return the measurements to the board designer. You can also bring STEP
-exports from FreeCAD, Onshape, Altium Designer and other editors.
+Physical Engineering connects mechanical CAD, KiCad and simulation. In **[Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md)**, follow one flight controller from the first fit check to a four-ring course in NVIDIA Isaac Sim on Brev.
 
-**[Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md)** pairs a board fit experiment with two simulated flights.
-
-| [CAD fit](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [KiCad](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [Recovery](docs/media/physical-engineering/lantern-65-studio/README.md#change-the-recovery-requirement) |
+| [1. CAD](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [2. PCB Design](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Simulation](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) |
 | --- | --- | --- |
-| [<img src="plugins/physical-engineering/assets/lantern-exploded.jpg" width="280" alt="Exploded view of the frame and electronics">](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [<img src="plugins/physical-engineering/assets/lantern-board.jpg" width="280" alt="Populated Rev A board">](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [<img src="plugins/physical-engineering/assets/lantern-65-studio.jpg" width="280" alt="Assembled Studio aircraft">](docs/media/physical-engineering/lantern-65-studio/README.md#change-the-recovery-requirement) |
+| [<img src="plugins/physical-engineering/assets/lantern-exploded.jpg" width="280" alt="Exploded view of the frame and electronics">](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [<img src="plugins/physical-engineering/assets/lantern-board.jpg" width="280" alt="Populated Rev A board">](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [<img src="plugins/physical-engineering/assets/lantern-takeoff.jpg" width="280" alt="Lantern 65 lifting off in Isaac Sim">](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) |
 
-All four mounting holes line up, but the square board hits eight places on
-the frame. [Measure three outlines](docs/media/physical-engineering/lantern-65-studio/fit/README.md),
-then trace a command from the released controller to the installed motor.
-[Compare the flight data](plugins/physical-engineering/references/lantern-65-studio/README.md)
-in a fresh chat with the plugin installed.
+All four screws line up, but the square board hits the frame in eight places. [Compare three outlines](docs/media/physical-engineering/lantern-65-studio/fit/README.md), trace M4 to the front-left motor and [watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll).
 
-```text
-Use $verify-engineering-design with Lantern 65 Studio. Plot the MuJoCo
-and Isaac Sim measurements. How long after the pulse ended did each
-model take to settle within all three limits? Would 0.90 seconds be enough?
-```
-
-For a smaller bundled exercise, [build Pip](plugins/physical-engineering/references/pip/README.md)
-with KiCad 9.0.2. For CAD alone, try the
-[enclosure](plugins/physical-engineering/README.md#first-measurement).
+At that motor, widening the guard caught a power lead. [See how Codex revised the assembly](plugins/physical-engineering/references/lantern-65-studio/revision/README.md) or [run the challenge](plugins/physical-engineering/README.md#revise-the-guard).
 
 ## Copy-paste Codex prompts
 
