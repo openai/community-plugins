@@ -44,6 +44,16 @@ test("the native transport binds only the owner's environment key to the Podhoc 
   });
 });
 
+test("the shipped skill bounds spending, visibility and status polling", async () => {
+  const skill = await readFile(path.join(source, "skills/podhoc/SKILL.md"), "utf8");
+  assert.match(skill, /`auto_publish` to `false`/);
+  assert.match(skill, /`max_credits`/);
+  assert.match(skill, /at least 60 seconds between any two requests/);
+  assert.match(skill, /at least 15 seconds between polls and stop after 60 checks/);
+  assert.match(skill, /at least 240 seconds between polls and stop after 12 checks/);
+  assert.match(skill, /retry_after_seconds/);
+});
+
 test("installing ships no executable, hook, credential file or link out of the package", async (t) => {
   const root = await copiedPackage(t);
   const files = [];

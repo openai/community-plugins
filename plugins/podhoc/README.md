@@ -6,7 +6,7 @@ Turn a reading list into a private podcast. You can compare the credit cost of a
 
 1. Sign in to Podhoc with an active or trialing Pro account. In API access, create a delegated key with an expiry, a credit limit and the scopes you need. `read` is sufficient to check your balance and get a quote. Add `generate` to create an episode. [Podhoc API access](https://app.podhoc.com/account/api-access)
 2. Supply the key to your **local Codex CLI** as `PODHOC_API_KEY` through your shell’s secret manager. The native MCP transport reads it from the process environment and sends it only to `https://api-ext.podhoc.com/v1/mcp` in `X-Api-Key`. Start a new Codex session after setting the variable. Remote executors may require separate administrator configuration for custom headers.
-3. Install `podhoc@community-plugins` from this Git marketplace. After installation, ask **“Use $podhoc to estimate a five-minute English episode. Show my balance and wait for approval.”** This first prompt spends zero credits.
+3. Add the marketplace with `codex plugin marketplace add openai/community-plugins`, then run `codex plugin add podhoc@community-plugins`. Ask **“Use $podhoc to estimate a five-minute English episode from one source with one voice. Show my account balance and wait for approval.”** This first prompt spends zero credits.
 
 ## Data, charges and permissions
 
