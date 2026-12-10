@@ -1,0 +1,34 @@
+{
+  "name": "podhoc",
+  "version": "1.2.0",
+  "description": "Use Podhoc to turn permitted reading into private audio episodes, with an explicit duration and credit budget.",
+  "author": {
+    "name": "Nexo Apex SL",
+    "url": "https://podhoc.com/"
+  },
+  "homepage": "https://podhoc.com/integrations/ai-agents/",
+  "license": "MIT",
+  "skills": "./skills/",
+  "repository": "https://github.com/nexoapex/podhoc-agents",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Podhoc",
+    "shortDescription": "Turn readings into podcasts",
+    "longDescription": "Estimate the cost of a narrated episode, select voices and generate a private podcast from sources you choose. Follow the job and retrieve the finished audio with a scoped grant from your existing Podhoc account.",
+    "developerName": "Nexo Apex SL",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://podhoc.com/",
+    "supportURL": "https://podhoc.com/support/",
+    "privacyPolicyURL": "https://podhoc.com/privacy/",
+    "termsOfServiceURL": "https://podhoc.com/terms/",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "Use $podhoc to quote a five-minute episode from my reading list. Show the credit cost before generating."
+    ]
+  }
+}
