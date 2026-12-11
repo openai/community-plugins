@@ -108,6 +108,8 @@ are picked up.
 
 ## Available plugins
 
+Rewarx Studio contribution: [AI product photography, model imagery and ecommerce assets](plugins/rewarx-studio/README.md), using Rewarx OAuth and account credits.
+
 | Plugin                                                                         | Purpose                                                                                                                    | Learn more                                                                                                                |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | [Grafana Observability](plugins/grafana-observability/README.md)               | Inspect administrator-approved, read-only Grafana evidence for infrastructure, APM, logs, IoT/edge, and business KPIs.     | [Guide](plugins/grafana-observability/README.md) · [23-second demo](docs/media/grafana-production-monitoring-demo-8x.mp4) |

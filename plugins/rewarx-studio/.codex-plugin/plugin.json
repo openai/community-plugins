@@ -1,0 +1,39 @@
+{
+  "name": "rewarx-studio",
+  "version": "0.1.0",
+  "description": "Create ecommerce product photos, fashion model imagery, mockups and listing assets from product images using your Rewarx account.",
+  "author": {
+    "name": "Rewarx Studio",
+    "url": "https://www.rewarx.com"
+  },
+  "homepage": "https://www.rewarx.com/lang/en/rewarx-mcp",
+  "repository": "https://github.com/rewarxstudio/rewarxstudio.github.io",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ecommerce",
+    "product-photography",
+    "fashion",
+    "mockups",
+    "background-removal",
+    "mcp",
+    "oauth"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Rewarx Studio",
+    "shortDescription": "Ecommerce product photography",
+    "longDescription": "Turn product images into studio photography, lifestyle scenes, model imagery, mockups and ecommerce listing assets. Connect your Rewarx account with OAuth, check available credits and estimate cost, then generate images after the user approves the brief and credit usage. Outputs are AI-generated and require review against the actual product. Requires a Rewarx account with sufficient credits; this package does not purchase credits or publish listings.",
+    "developerName": "Rewarx Studio",
+    "category": "Productivity",
+    "websiteURL": "https://www.rewarx.com",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Check my Rewarx account credits without generating an image.",
+      "Estimate the credits for one 2K product photo before generating it.",
+      "Create one white-background product photo from my uploaded product image."
+    ]
+  }
+}
