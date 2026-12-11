@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="660" viewBox="0 0 1640 660" role="img" aria-labelledby="title desc">
+<title id="title">证据链与结构化事实</title>
+<desc id="desc">每项结论关联固定源码锚点，明确条件、例外与未知边界。</desc>
+<rect x="0" y="0" width="1640" height="660" rx="16" fill="#f9faf8" stroke="none" stroke-width="1.5" />
+<text x="60" y="45" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#5e8eab" text-anchor="start" letter-spacing="2.2">CODE2KB  /  02  /  EVIDENCE-BACKED FACTS</text>
+<text x="60" y="107" font-family="Noto Serif CJK SC, Songti SC, STSong, Georgia, serif" font-size="42" font-weight="400" fill="#273e4f" text-anchor="start" >证据链与结构化事实</text>
+<text x="60" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#607985" text-anchor="start" >每项结论关联固定源码锚点，明确条件、例外与未知边界。</text>
+<g transform="translate(1530 45)" fill="none" stroke="#5e8eab" stroke-width="1.6" opacity="0.8"><path d="M21 47c-2-16-1-31 4-43M22 30C7 30 3 20 4 15c12 0 18 5 18 15Zm2-12C25 7 34 3 44 5c-1 9-8 14-20 13M6 51c12-3 24-3 36 0"/></g>
+<rect x="60" y="205" width="720" height="330" rx="10" fill="#fcfdfb" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="88" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#5e8eab" text-anchor="start" letter-spacing="1.8">SOURCE SNAPSHOT</text>
+<g transform="translate(88 268) scale(0.8)" fill="none" stroke="#5e8eab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5" r="4"/><circle cx="8" cy="29" r="4"/><circle cx="28" cy="13" r="4"/><path d="M8 9v16m0-9c0 9 20 8 20 1"/></g>
+<text x="131" y="292" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500" fill="#273e4f" text-anchor="start" >commit  a1b2c3d4…</text>
+<rect x="88" y="316" width="664" height="144" rx="7" fill="#edf4f7" stroke="none" stroke-width="1.5" />
+<text x="109" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#273e4f" text-anchor="start" style="font-family: ui-monospace, SFMono-Regular, Consolas, monospace">118   if (order.amount &gt; limit) {</text>
+<text x="109" y="378" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#273e4f" text-anchor="start" style="font-family: ui-monospace, SFMono-Regular, Consolas, monospace">119       return &quot;manual_review&quot;;</text>
+<text x="109" y="410" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#273e4f" text-anchor="start" style="font-family: ui-monospace, SFMono-Regular, Consolas, monospace">120   }</text>
+<text x="109" y="442" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#273e4f" text-anchor="start" style="font-family: ui-monospace, SFMono-Regular, Consolas, monospace">121   return &quot;approved&quot;;</text>
+<text x="88" y="505" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#607985" text-anchor="start" >repo:src/order/service.ts:118–121</text>
+<path d="M798 370 H839" fill="none" stroke="#5e8eab" stroke-width="2" /><path d="M832 365 L839 370 L832 375" fill="none" stroke="#5e8eab" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="858" y="205" width="722" height="330" rx="10" fill="#edf4f7" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="886" y="246" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#5e8eab" text-anchor="start" letter-spacing="1.8">STRUCTURED FACT</text>
+<text x="886" y="295" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="500" fill="#273e4f" text-anchor="start" >FACT-ORDER-001</text>
+<rect x="1307" y="264" width="245" height="41" rx="20" fill="#e8f0ea" stroke="none" stroke-width="1.5" />
+<text x="1429" y="292" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#648877" text-anchor="middle" >CODE_VERIFIED</text>
+<text x="886" y="355" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#607985" text-anchor="start" >条件</text>
+<text x="984" y="355" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >订单金额超过阈值</text>
+<path d="M886 377 H1552" fill="none" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="886" y="420" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#607985" text-anchor="start" >结论</text>
+<text x="984" y="420" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >进入人工复核分支</text>
+<path d="M886 442 H1552" fill="none" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="886" y="485" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="400" fill="#607985" text-anchor="start" >边界</text>
+<text x="984" y="485" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#a78c60" text-anchor="start" >线上行为尚未验证</text>
+<path d="M60 578 H1580" fill="none" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="60" y="616" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#607985" text-anchor="start" >FACT GRADES   /   CODE_VERIFIED  ·  INFERRED  ·  UNKNOWN</text>
+<text x="60" y="645" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#607985" text-anchor="start" >图中的代码与编号用于说明结构，并非线上运行结论。</text>
+</svg>
