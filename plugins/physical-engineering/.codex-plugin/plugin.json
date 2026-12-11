@@ -1,6 +1,6 @@
 {
   "name": "physical-engineering",
-  "version": "0.5.0-preview.1",
+  "version": "0.5.0-preview.2",
   "description": "Design CAD parts and KiCad boards, check fit and motion, and trace design changes through simulations and engineering handoffs.",
   "author": {
     "name": "Tony Loehr",

@@ -29,7 +29,7 @@ Measure the starting design, revise it until both checks pass
 and show what changed. Keep the failed exports.
 ```
 
-The [exercise](brief.md) isolates the guard and lead. In a [fresh run](attempts.json), Codex widened the guard by **0.20 mm** and lowered the bend **0.42 mm**. Both checks passed on the third attempt.
+The [exercise](brief.md) isolates the guard and lead. In a [recorded run](attempts.json) with the [original checker](https://github.com/openai/community-plugins/blob/16e2b1f3a77e5fab8a21dfbdb104271570237122/plugins/physical-engineering/references/lantern-65-studio/revision/check.py), Codex widened the guard by **0.20 mm** and lowered the bend **0.42 mm**. Both checks passed on the third attempt.
 
 ## What still needs testing
 

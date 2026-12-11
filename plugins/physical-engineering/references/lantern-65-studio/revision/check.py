@@ -57,7 +57,8 @@ def power_lead(z):
 def measure(out, name, minimum):
     fixed, moving = out / "guard.step", out / f"{name}.step"
     result = subprocess.run([
-        sys.executable, "-B", CLI, "assembly-fit", fixed, moving, out / name,
+        # Keep the CLI's sibling imports, but ignore Python environment and user site.
+        sys.executable, "-E", "-s", "-B", CLI, "assembly-fit", fixed, moving, out / name,
         "--min-mm", str(minimum), "--runtime", sys.prefix,
     ], stdout=subprocess.PIPE, text=True, timeout=300)
     if result.returncode not in (0, 2):
@@ -86,10 +87,16 @@ def main():
             or any(type(design[k]) not in (int, float) or not lo <= design[k] <= hi
                    for k, (lo, hi) in bounds.items())):
         parser.error(f"Expected dimensions in these ranges (mm) {bounds}")
+    workspace = Path.cwd()
+    if args.out.is_symlink():
+        parser.error("Choose a new directory inside the workspace, not a symbolic link")
     out = args.out.resolve()
-    if out.exists():
+    if not out.is_relative_to(workspace):
+        parser.error("Choose a new directory inside the workspace")
+    try:
+        out.mkdir(parents=True)
+    except FileExistsError:
         parser.error("Choose a new directory to preserve the earlier run")
-    out.mkdir(parents=True)
     (out / "design.json").write_bytes(source)
     # Enclose a full turn over the blade's installed height, including radial allowances.
     low, high = 5.141659 - 0.27, 9.438766 + 0.27

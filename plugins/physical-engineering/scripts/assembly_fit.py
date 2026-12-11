@@ -211,7 +211,10 @@ def inspect(fixed_path, moving_path, settings, output=None):
     if not rows:
         raise ValueError("No solid pairs to inspect")
     rows.sort(key=lambda row: row['distance_mm'])
-    summary = dict(status='pass' if not collisions and nearest >= minimum else 'fail',
+    # Allow 1e-9 mm of absolute STEP roundoff at an inclusive limit. Never
+    # turn contact into positive clearance or waive a solid intersection.
+    clears = nearest >= minimum or (nearest > 0 and minimum - nearest <= 1e-9)
+    summary = dict(status='pass' if not collisions and clears else 'fail',
                    minimum_mm=minimum, measured_mm=nearest, overlap_count=len(collisions),
                    pairwise_overlap_mm3=sum(p['volume_mm3'] for row in rows for p in row['intersections']))
     if output is not None:

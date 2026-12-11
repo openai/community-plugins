@@ -1,6 +1,6 @@
 # Compatibility and qualification
 
-Physical Engineering `0.5.0-preview.1` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
+Physical Engineering `0.5.0-preview.2` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
 
 | Task | Requirements | What the checks establish |
 | --- | --- | --- |

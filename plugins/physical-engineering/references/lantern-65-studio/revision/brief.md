@@ -6,7 +6,7 @@ Start with [design.json](design.json) in this folder. Work on a copy in the user
 
 Run the baseline first. Leave at least **0.80 mm** between the guard and the blade sweep after allowances. The guard must not intersect the lead. Choose your own edits, rebuild and repeat both checks after each change. Keep each attempt. Stop on a verified pass or report what prevents one.
 
-With the [CAD runtime](../../assembly-designs.md#prepare-the-runtime-once) ready, run from the workspace. Use a fresh output directory each time.
+With the [CAD runtime](../../assembly-designs.md#prepare-the-runtime-once) ready, run from the workspace. Choose a new output directory inside that workspace for each attempt. The checker rejects output links and paths that lead outside the workspace.
 
 ```sh
 lab="$PE_PLUGIN/references/lantern-65-studio/revision"
