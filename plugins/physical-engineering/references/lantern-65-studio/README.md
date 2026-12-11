@@ -6,7 +6,7 @@
 
 This is the December 7 Studio design. The **Rev A** controller has 46 top-side placements, a four-layer board and a shared mount for the camera deck. The November workshop used a 26-placement controller with a different origin and motor map. Keep its measurements with that design.
 
-[Inspect the fit](#1-choose-an-outline) · [Trace the board](#2-trace-a-signal-to-a-physical-location) · [Score the flights](#3-compare-two-simulations) · [Decide what to rerun](#4-rebuild-the-experiment-on-a-design-change)
+[Inspect the fit](#1-choose-an-outline) · [Trace the board](#2-trace-a-signal-to-a-physical-location) · [Watch the flight](../simulation.md#flight-test-in-isaac-sim-on-brev) · [Score hover recovery](#3-compare-two-simulations) · [Revise the guard](revision/README.md)
 
 ## 1. Choose an outline
 
@@ -51,11 +51,13 @@ Now follow a command in the other direction. Read the rotations from above.
 
 The M4 copper sits **0.753 mm** from the board edge in this revision. That distance answers an electrical layout question. The distance from the board edge to the frame is a separate mechanical check.
 
-The lands send commands to the separate speed controller. Check each channel against the installed corner. A hover alone can hide a wiring mistake. Swapping M2 and M4 in a model copy should fail exactly those two channel checks. Keep the issued wiring table fixed during the fault test.
+The lands send commands to the separate speed controller. Check each channel against the installed corner. A hover alone can hide a wiring mistake. In a deliberate swap test, both simulators flagged exactly M2 and M4. Keep the issued wiring table fixed during the fault test.
 
 ## 3. Compare two simulations
 
-Start with the [recorded motion measurements](motion.csv) included in the plugin. No solver installation is needed for this part. Try the following in a fresh project.
+[Watch Lantern 65 fly the four-ring course in Isaac Sim on Brev](../simulation.md#flight-test-in-isaac-sim-on-brev).
+
+For a separate hover test, use the [recorded measurements](motion.csv) to compare MuJoCo and Isaac Sim. You can score both runs without installing either solver.
 
 ```text
 Use $verify-engineering-design with the Lantern 65 Studio example.
@@ -82,7 +84,11 @@ Both pass the original 3 s screen and miss the revised 0.90 s deadline by 26 ms.
 
 ## 4. Rebuild the experiment on a design change
 
-With the complete design project, give Codex the released CAD, populated STEP, board, mass ledger, interface map and experiment definition. Keep the [controller, loads and scoring code in the project](../simulation.md). Use the [MuJoCo](../simulation/mujoco.md) and [Isaac Sim](../simulation/isaac-sim.md) probes to check the installations first.
+**Keep the Rev A outline. Reopen hover recovery.** The course flight and the disturbance test answer different questions.
+
+[See Codex revise the front-left guard](revision/README.md) from an earlier design. The first change gave the blades more room and pinched a power lead. A second edit cleared it. [Try the same constraint](revision/brief.md) with the installed CAD exercise.
+
+With the complete design project, give Codex the released CAD, populated STEP, board, mass ledger, interface map and experiment definition. Keep the [controller, loads and scoring code in the project](../simulation.md#use-simulation-to-answer-a-design-question). Use the [MuJoCo](../simulation/mujoco.md) and [Isaac Sim](../simulation/isaac-sim.md) probes to check the installations first.
 
 For the Studio run each engine used its own state and the same feedback law. Both ran a nominal flight and a disturbed flight for 12 seconds at 1 ms. The 41.522 g mass and inertia are estimates. Translate from the board origin to the mass center once. Check gravity, trim and each output before the full flight. Use native contacts for landing and compare speed immediately **before** first contact. The two solvers slowed the aircraft at different rates on the ground.
 

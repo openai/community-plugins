@@ -1,6 +1,6 @@
 {
   "name": "physical-engineering",
-  "version": "0.5.0-preview.1",
+  "version": "0.5.0-preview.2",
   "description": "Design CAD parts and KiCad boards, check fit and motion, and trace design changes through simulations and engineering handoffs.",
   "author": {
     "name": "Tony Loehr",
@@ -43,7 +43,7 @@
     "logo": "./assets/icon.svg",
     "composerIcon": "./assets/icon.svg",
     "defaultPrompt": [
-      "Use $engineer-subsystem to revise the enclosure around my PCB and simulate whether the connector is accessible.",
+      "Use $engineer-subsystem for the Lantern 65 guard challenge. Revise until both checks pass. Show me each attempt.",
       "Use $verify-engineering-design to compare Lantern 65 Studio’s MuJoCo and Isaac Sim data. Did both recover within 0.90 s?",
       "Use $prepare-engineering-handoff to give mechanical the board revision, fit limits and evidence needed to approve the cover."
     ]

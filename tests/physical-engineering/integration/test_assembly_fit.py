@@ -156,6 +156,24 @@ class AssemblyFit(unittest.TestCase):
         self.assertEqual(inspect(8)['status'], 'pass')
         self.assertAlmostEqual(inspect(8.75)['measured_mm'], .75)
 
+    def test_inclusive_clearance_allows_only_step_roundoff(self):
+        bd.export_step(bd.Box(2, 2, 2), self.fixed)
+        bd.export_step(bd.Box(2, 2, 2), self.moving)
+
+        def inspect(x, minimum):
+            return assembly_fit.inspect(self.fixed, self.moving, dict(
+                min_mm=minimum, translate_mm=[x, 0, 0]))['summary']
+
+        # The exact 0.8 mm gap can round down when subtracting the face positions.
+        equal = inspect(2.8, .8)
+        self.assertAlmostEqual(equal['measured_mm'], .8, places=12)
+        self.assertEqual(equal['status'], 'pass')
+        self.assertEqual(inspect(2.7999999, .8)['status'], 'fail')
+        self.assertEqual(inspect(2, 1e-10)['status'], 'fail')
+        overlap = inspect(1.99, 0)
+        self.assertGreater(overlap['pairwise_overlap_mm3'], 0)
+        self.assertEqual(overlap['status'], 'fail')
+
     def test_declared_gap_distinguishes_a_cavity_from_buried_material(self):
         # The chip sits 1 mm from the nearest face in both cases. Each
         # assembly extends past the other, hiding containment if only the

@@ -30,6 +30,8 @@ The command measures private copies of both exports. Before it saves the result,
 
 ## Read the result
 
+The minimum clearance is inclusive. The checker allows up to `1e-9` mm of STEP rounding error when comparing a positive gap with the minimum. It reports the original measurement. Contact still fails a positive minimum, and solid overlap always fails.
+
 Open **fit.step** to confirm placement. In **fit.json**, check the source hashes and pose. The reported clearance is the **shortest three-dimensional distance** across all solid pairs between the files. A sidewall may set that distance even if you were interested in height above a chip. For a directional requirement, measure the specified faces along the drawing axis and over the relevant area.
 
 - For separated parts, `pairs[0]` identifies a limiting pair and `closest_mm` gives two points in installed coordinates. Parallel faces can have many equally close points.
