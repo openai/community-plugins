@@ -97,11 +97,22 @@ require renewed code-owner review. Maintainers must confirm the CLA integration
 is configured; a missing check is not evidence of a signed CLA. See the
 [maintainer guide](docs/maintainer-guide.md) for the required repository controls.
 
-Read [the Community Plugins CLA](CLA.md). When the CLA Assistant asks, sign by
-posting exactly `I have read the CLA Document and I hereby sign the CLA` in your
-pull request. Each contributor must sign for themselves; maintainers must also
-verify coauthor attribution and any third-party contributions. Ask a maintainer
-to coordinate with Legal if your employer requires a corporate CLA.
+Read the [Community Plugins CLA](CLA.md). If you agree and have not signed
+before, post a separate comment on your open PR with exactly this line.
+
+```text
+I have read the CLA Document and I hereby sign the CLA
+```
+
+Each contributor signs for themselves. Use the GitHub account linked to your
+commits. A signature in the PR description does not count. If your employer
+requires a corporate CLA, ask a maintainer to coordinate with Legal.
+
+**Verify CLA signatures** checks the register and the original comments. If
+you already signed and the check failed, comment `recheck`. If it stays
+blocked, ask a maintainer to approve the fork run or rerun the verifier on
+the latest commit. Maintainers review coauthors and third-party contributions
+separately.
 
 Report suspected vulnerabilities using the private route in
 [SECURITY.md](SECURITY.md), rather than including exploit details in a public
