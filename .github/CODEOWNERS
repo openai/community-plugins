@@ -1,10 +1,10 @@
 # Current CDE maintainers; keep account eligibility verified through the
 # organization's access-review process. All files, including this file and
 # workflow changes, require maintainer review through branch protection.
-* @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai
+* @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai @justinthelaw-oai @rtaylor-oai @kingchris-oai
 
 # Keep these sensitive paths explicit when introducing narrower ownership.
-/.github/ @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai
-/CLA.md @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai
-/SECURITY.md @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai
-/docs/maintainer-guide.md @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai
+/.github/ @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai @justinthelaw-oai @rtaylor-oai @kingchris-oai
+/CLA.md @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai @justinthelaw-oai @rtaylor-oai @kingchris-oai
+/SECURITY.md @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai @justinthelaw-oai @rtaylor-oai @kingchris-oai
+/docs/maintainer-guide.md @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai @justinthelaw-oai @rtaylor-oai @kingchris-oai
