@@ -20,7 +20,7 @@ In Codex, choose **Add plugin marketplace** and use a repository slug or clone
 URL, not a raw `marketplace.json` URL:
 
 ```text
-Source: tonyloehr/community-plugins
+Source: openai/community-plugins
 Git ref: main
 Sparse paths:
 .agents/plugins
@@ -59,7 +59,7 @@ To fetch only Autodesk Fusion interoperability, use:
 plugins/autodesk-fusion
 ```
 
-To fetch the Physical Engineering candidate, use:
+To fetch only Physical Engineering, use:
 
 ```text
 .agents/plugins
@@ -74,7 +74,7 @@ The same flow from the CLI:
 
 ```sh
 # Load the full catalog efficiently.
-codex plugin marketplace add tonyloehr/community-plugins \
+codex plugin marketplace add openai/community-plugins \
   --ref main \
   --sparse .agents/plugins \
   --sparse plugins
@@ -91,14 +91,14 @@ codex plugin add react-native-to-swiftui@community-plugins
 # Or install the Fusion interoperability preview (starts in synthetic fixture mode).
 codex plugin add autodesk-fusion@community-plugins
 
-# Or install the reusable mechanical CAD workflow and examples.
+# Or connect mechanical, board, analysis and sourcing work in a local project.
 codex plugin add physical-engineering@community-plugins
 ```
 
 If you want a full checkout instead of a sparse one:
 
 ```sh
-codex plugin marketplace add tonyloehr/community-plugins --ref main
+codex plugin marketplace add openai/community-plugins --ref main
 ```
 
 The `@community-plugins` selector comes from the top-level `name` in
@@ -109,8 +109,8 @@ are picked up.
 ## Available plugins
 
 BoundaryXP adds a Windows/Linux x64 local MCP using pinned compiled npm
-rc.10 / rc.10-linux.1 packages (B345), with host LLM analysis, native verification
-and complete L2/L3 directory imports. Plugin 0.3.0 preserves old plugin data through copy migration.
+rc.13 / rc.13-linux.1 packages (B353), with host LLM analysis, native verification
+and complete L2/L3 directory imports. Plugin 0.6.0 preserves old plugin data through copy migration.
 See its [English](plugins/boundaryxp/README.md) / [中文](plugins/boundaryxp/README.zh-CN.md)
 guides and [local test scope](tests/boundaryxp/README.md). Original Core source
 is not included; first use downloads the locked dependency into plugin-owned storage.
@@ -119,9 +119,10 @@ is not included; first use downloads the locked dependency into plugin-owned sto
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | [Grafana Observability](plugins/grafana-observability/README.md)               | Inspect administrator-approved, read-only Grafana evidence for infrastructure, APM, logs, IoT/edge, and business KPIs.     | [Guide](plugins/grafana-observability/README.md) · [23-second demo](docs/media/grafana-production-monitoring-demo-8x.mp4) |
 | [ReviewOps Auditor + Benchmark](plugins/reviewops-auditor-benchmark/README.md) | Normalize sanitized review-run exports, audit evaluation validity, benchmark lanes, and emit shadow-only guidance offline. | [Guide](plugins/reviewops-auditor-benchmark/README.md)                                                                    |
+| [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
-| [Physical Engineering](plugins/physical-engineering/README.md) | Build mechanical CAD from a brief, measure exports, preserve revisions and deliver a repeatable handoff. Custom parts plus a drone assembly example. Preview. | [Guide](plugins/physical-engineering/README.md) · [Two-minute demo](docs/media/physical-engineering/README.md) · [Session runbook](docs/physical-engineering-demo-runbook.md) |
+| [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and KiCad boards together. Check fit, run simulations and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Compare two solvers](plugins/physical-engineering/references/lantern-65-studio/README.md#3-compare-two-simulations) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
 
 Grafana Observability requires Codex and Node.js 22.19 or newer. Its manifest
@@ -167,47 +168,92 @@ independent qualification; installation grants none of these.
 Use $setup-autodesk-fusion to check the synthetic fixture and explain the available connection modes. Do not connect to Autodesk or change a real model.
 ```
 
-Physical Engineering targets macOS arm64 with Python 3.14 and separately
-installed Text-to-CAD 0.10.3. It declares `Read` and `Write` for the selected
-local study, runtime and handoff. Custom single-solid parts use declared
-measurements; the drone assembly is an optional specialized example. Neither
-needs a CAD account. Setup downloads public dependencies, and Codex uses the
-user's configured model provider. Digital checks do not qualify fabrication.
+Physical Engineering connects mechanical CAD, KiCad and simulation. Put a
+populated board into an assembly, measure interference and revise either design.
+When a connector moves, [trace the affected checks](plugins/physical-engineering/references/handoffs.md)
+and return the measurements to the board designer. You can also bring STEP
+exports from FreeCAD, Onshape, Altium Designer and other editors.
+
+**[Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md)** pairs a board fit experiment with two simulated flights.
+
+| [CAD fit](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [KiCad](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [Recovery](docs/media/physical-engineering/lantern-65-studio/README.md#change-the-recovery-requirement) |
+| --- | --- | --- |
+| [<img src="plugins/physical-engineering/assets/lantern-exploded.jpg" width="280" alt="Exploded view of the frame and electronics">](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [<img src="plugins/physical-engineering/assets/lantern-board.jpg" width="280" alt="Populated Rev A board">](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [<img src="plugins/physical-engineering/assets/lantern-65-studio.jpg" width="280" alt="Assembled Studio aircraft">](docs/media/physical-engineering/lantern-65-studio/README.md#change-the-recovery-requirement) |
+
+All four mounting holes line up, but the square board hits eight places on
+the frame. [Measure three outlines](docs/media/physical-engineering/lantern-65-studio/fit/README.md),
+then trace a command from the released controller to the installed motor.
+[Compare the flight data](plugins/physical-engineering/references/lantern-65-studio/README.md)
+in a fresh chat with the plugin installed.
 
 ```text
-Use $engineer-subsystem to start a mechanical-part study from my brief in an empty directory. Record supported measurements and unresolved requirements, then build and check the CAD.
+Use $verify-engineering-design with Lantern 65 Studio. Plot the MuJoCo
+and Isaac Sim measurements. How long after the pulse ended did each
+model take to settle within all three limits? Would 0.90 seconds be enough?
 ```
 
+For a smaller bundled exercise, [build Pip](plugins/physical-engineering/references/pip/README.md)
+with KiCad 9.0.2. For CAD alone, try the
+[enclosure](plugins/physical-engineering/README.md#first-measurement).
+
 ## Copy-paste Codex prompts
+
+Try Local Review Workbench with its bundled synthetic example:
+
+```sh
+codex plugin marketplace add openai/community-plugins --ref main \
+  --sparse .agents/plugins --sparse plugins/local-review-workbench
+codex plugin add local-review-workbench@community-plugins
+```
+
+For an unmerged contribution, replace `main` with its candidate branch.
+Start a new task and select **Review Local Changes** from the skill picker
+or use its full name in the prompt.
+
+```text
+Use $local-review-workbench:review-local-changes on the bundled API example. Trace the caller and skip the answer key.
+```
+
+This preview contains instructions and fixtures, with no additional server,
+authentication or runtime dependency. It uses the current Codex session's
+available tools and configured model provider. ReviewOps evaluates review-run
+exports; Local Review Workbench reviews code changes. See the plugin guide for
+its data boundaries and manual evaluation steps.
 
 Browse before installing:
 
 ```text
-Add the Git-backed marketplace from tonyloehr/community-plugins at ref main. Use sparse paths .agents/plugins and plugins. List the available plugins and recommend the best fit for this repository, but do not install or authenticate anything yet.
+Add the Git-backed marketplace from openai/community-plugins at ref main. Use sparse paths .agents/plugins and plugins. List the available plugins and recommend the best fit for this repository, but do not install or authenticate anything yet.
 ```
 
 Install one plugin:
 
 ```text
-If community-plugins is not already configured, add it from tonyloehr/community-plugins at ref main using sparse paths .agents/plugins and plugins/grafana-observability. Install grafana-observability@community-plugins, explain its permissions and authentication policy, and give me the credential-free smoke-test prompt for a new Codex task.
+If community-plugins is not already configured, add it from openai/community-plugins at ref main using sparse paths .agents/plugins and plugins/grafana-observability. Install grafana-observability@community-plugins, explain its permissions and authentication policy, and give me the credential-free smoke-test prompt for a new Codex task.
 ```
 
 Install ReviewOps without private data:
 
 ```text
-If community-plugins is not already configured, add it from tonyloehr/community-plugins at ref main using sparse paths .agents/plugins and plugins/reviewops-auditor-benchmark. Install reviewops-auditor-benchmark@community-plugins, explain its read-only offline boundary, and give me the synthetic-fixture smoke-test prompt for a new Codex task.
+If community-plugins is not already configured, add it from openai/community-plugins at ref main using sparse paths .agents/plugins and plugins/reviewops-auditor-benchmark. Install reviewops-auditor-benchmark@community-plugins, explain its read-only offline boundary, and give me the synthetic-fixture smoke-test prompt for a new Codex task.
 ```
 
 Install React Native to SwiftUI with a read-only first run:
 
 ```text
-If community-plugins is not already configured, add it from tonyloehr/community-plugins at ref main using sparse paths .agents/plugins and plugins/react-native-to-swiftui. Install react-native-to-swiftui@community-plugins, explain its Read and Write boundaries and ON_USE authentication policy, and give me the read-only parity-planning prompt for a new Codex task.
+If community-plugins is not already configured, add it from openai/community-plugins at ref main using sparse paths .agents/plugins and plugins/react-native-to-swiftui. Install react-native-to-swiftui@community-plugins, explain its Read and Write boundaries and ON_USE authentication policy, and give me the read-only parity-planning prompt for a new Codex task.
+```
+
+Install Physical Engineering:
+
+```text
+Add openai/community-plugins at ref main with sparse paths .agents/plugins and plugins/physical-engineering if needed. Install physical-engineering@community-plugins. Show me how to check two STEP files in a fresh chat and which dependencies I still need.
 ```
 
 Review before adoption:
 
 ```text
-Review tonyloehr/community-plugins before I install it. Inspect .agents/plugins/marketplace.json, each plugin manifest, declared capabilities, authentication policy, external endpoints, licenses, and setup instructions. Flag anything that needs security or admin review.
+Review openai/community-plugins before I install it. Inspect .agents/plugins/marketplace.json, each plugin manifest, declared capabilities, authentication policy, external endpoints, licenses, and setup instructions. Flag anything that needs security or admin review.
 ```
 
 ## Update or remove
@@ -221,6 +267,7 @@ codex plugin add grafana-observability@community-plugins
 codex plugin add reviewops-auditor-benchmark@community-plugins
 codex plugin add react-native-to-swiftui@community-plugins
 codex plugin add autodesk-fusion@community-plugins
+codex plugin add physical-engineering@community-plugins
 
 # Remove the configured marketplace source.
 codex plugin marketplace remove community-plugins

@@ -11,6 +11,18 @@
       "category": "Developer Tools"
     },
     {
+      "name": "local-review-workbench",
+      "source": {
+        "source": "local",
+        "path": "./plugins/local-review-workbench"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "grafana-observability",
       "source": {
         "source": "local",

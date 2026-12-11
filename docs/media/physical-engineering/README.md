@@ -1,18 +1,61 @@
-# Physical Engineering demo
+# Physical Engineering examples and recordings
+
+Use Codex to design a board in KiCad, fit it into a mechanical assembly and check revisions against the same dimensions. The [plugin guide](../../../plugins/physical-engineering/README.md) covers setup. The [exchange guide](../../../plugins/physical-engineering/references/tool-exchange.md) explains what to bring from another editor.
+
+## Lantern 65 Studio
+
+[![The December 7 Lantern 65 Studio assembly](../../../plugins/physical-engineering/assets/lantern-65-studio.jpg)](lantern-65-studio/README.md)
+
+[Start the Studio project](lantern-65-studio/README.md) or jump to a design decision. You can change both acceptance limits without a GPU.
+
+| Phase | Try it | Bring to the next review |
+| --- | --- | --- |
+| CAD | [Measure three outlines](lantern-65-studio/fit/README.md) | An interference solid and the frame gaps at the same mounting locations |
+| PCB | [Trace U2 and M4](lantern-65-studio/README.md#hand-the-result-to-electrical) | A parts count for five boards and a signal mapped to a physical corner |
+| Simulation | [Compare the native views and recovery curves](lantern-65-studio/README.md#change-the-recovery-requirement) | A decision at 0.90 s and the first sample that passes |
+| Revision | [Return the decision to design](lantern-65-studio/README.md#return-the-decision-to-design) | Which results still apply and what needs another run |
+
+Looking for the November film, offline tour or original editable design kit? They are in the [earlier workshop](lantern-65/README.md). Its 26-placement controller and frame are a separate design.
+
+## Build Pip in Codex
+
+For a shorter hands-on example, [build Pip](../../../plugins/physical-engineering/references/pip/README.md) or use the [live prompts](../../physical-engineering-demo-runbook.md). Trace a motor signal, install the board from below and turn the blade beside the LED eyes. Pip has its own optional [Betaflight target](../../../plugins/physical-engineering/references/pip/controller/firmware/README.md).
+
+## Other exercises
+
+| Question | What to open |
+| --- | --- |
+| Can we accept the thicker display? | [Handheld walkthrough](../../../plugins/physical-engineering/references/imported-assembly.md). Compare a part record and STEP, measure the stack and repeat the check on rebuild. |
+| What happens if the board moves up 0.50 mm? | [Plant monitor live prompts](../../physical-engineering-enclosure-runbook.md). Open the exploded enclosure, inspect the two gaps and follow the board into the workbook. |
+| Does the battery estimate still apply? | [Analysis example](../../../plugins/physical-engineering/references/tool-exchange.md). Change the sampling input and see which saved result needs attention. |
+| Can I start with another editor? | [Independent STEP files](../../../plugins/physical-engineering/references/step-examples.md) from FreeCAD, Onshape and an Altium project. Inspect and measure them locally. |
+| Can I start with an empty project? | [Author a two-part gauge](../../../plugins/physical-engineering/references/new-assembly.md) or [wire and route a KiCad indicator](../../../plugins/physical-engineering/references/new-board/README.md). |
+
+## Recorded examples
+
+- [Guard and sensor test bench](guard-bench/README.md). Inspect the fixture,
+  recorder design and sourcing records for a proposed physical experiment.
+- [Earlier flight controller study](whoop-flight-controller/README.md).
+  Download its own revision and read-along.
+
+The [rebuild reports](../../physical-engineering-assembly-rebuilds.md)
+preserve measured results for the enclosure and a separate reference aircraft.
+All recordings and kits are optional. Use their recorded revisions for replay.
+
+## Battery tray animation
 
 [![Build from a brief in Codex](poster.png)](physical-engineering-from-brief.mp4)
 
 **[Watch the two-minute demo](physical-engineering-from-brief.mp4)** ·
 [Captions: SRT](physical-engineering-from-brief.srt) ·
 [Captions: VTT](physical-engineering-from-brief.vtt) ·
-[Run it live](../../physical-engineering-demo-runbook.md)
+[Repeat the tray exercise](../../physical-engineering-battery-tray-runbook.md)
 
 Build a battery tray and removable electronics bridge from a brief. Check the
 fit, introduce a wider battery, preserve the failure, then revise the design
-and deliver checked CAD. This is one worked example of the plugin's workflow;
-the installed package does not depend on these media files.
+and deliver checked CAD.
 
-## Source and review
+### Source and review
 
 This narrated animation uses actual CAD construction stages, sections and
 separately rebuilt geometry. It introduces the live exercise; it is not a
@@ -35,7 +78,7 @@ perceptual playback, listening and native-player subtitle layout were not
 assessed. The [build guide](../../../tests/physical-engineering/support/showcase/README.md)
 describes the rendering and verification process.
 
-## License and generation tools
+### License and generation tools
 
 Original media, captions and presentation source use the repository's
 [Apache-2.0 license](../../../LICENSE). Rendering used Three.js 0.185.1

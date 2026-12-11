@@ -1,6 +1,6 @@
 interface:
   display_name: "Verify an Engineering Design"
-  short_description: "Measure CAD geometry against saved requirements"
-  default_prompt: "Use $verify-engineering-design to measure my CAD exports against saved requirements and retain failed or unknown checks."
+  short_description: "Check simulations, fit and revision impact"
+  default_prompt: "Use $verify-engineering-design to trace this board change, rerun affected simulations and check the results independently."
 policy:
   allow_implicit_invocation: true

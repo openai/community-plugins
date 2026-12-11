@@ -1,5 +1,22 @@
 # BoundaryXP plugin checks
 
+## Upstream merge and conflict resolution — December 11, 2026
+
+Merged upstream main `9a1e9d0` and retained both BoundaryXP and the upstream
+Local Review Workbench catalog entries and root master commands. The root
+README now matches the existing plugin 0.6.0 / rc.13 packages. No BoundaryXP
+launcher, runtime lock, MCP manifest or native test was changed.
+
+On Windows x64 with official Node 22.19.0, marketplace validation passed,
+`npm run test:boundaryxp` passed 9/9 with zero skips, and the marketplace
+dispatcher tests passed 11/11. The cold native install exposed 26 tools and
+17 resources; the isolated workbench returned HTTP 200 and reconnect preserved
+the project and two custom dictionaries, with zero server model requests.
+The desktop-bundled Node without npm first failed the expected npm prerequisite;
+the official Node distribution resolved it without changing the guard or tests.
+Linux, other Node versions and the unrelated full marketplace/provider suite
+were not rerun. Earlier matrix results below retain their original dates.
+
 ## rc.13 / B353 synchronization — December 2, 2026
 
 Plugin **0.6.0** pins Windows **0.4.0-rc.13** and Linux **0.4.0-rc.13-linux.1**.

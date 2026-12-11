@@ -17,7 +17,9 @@ jobs:
   physical-engineering-e2e:
     name: Physical Engineering E2E
     runs-on: macos-latest
-    timeout-minutes: 90
+    # Three full CAD suites run serially. Allow each its own Python deadline
+    # plus setup, Node checks and the final dependency audits.
+    timeout-minutes: 230
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       CAD_TELEMETRY: "0"
@@ -39,8 +41,28 @@ jobs:
           python plugins/physical-engineering/scripts/engineering.py setup --runtime "$RUNNER_TEMP/physical-engineering-runtime"
           printf 'PE_RUNTIME=%s\n' "$RUNNER_TEMP/physical-engineering-runtime" >> "$GITHUB_ENV"
           printf 'PE_PYTHON=%s\n' "$RUNNER_TEMP/physical-engineering-runtime/bin/python" >> "$GITHUB_ENV"
-      - name: Catalog and complete master suite / Node 22.19.0
-        run: npm run validate:marketplace && npm run test:physical-engineering
+      - name: Catalog and complete master suite with KiCad / Node 22.19.0
+        env:
+          PE_TEST_FILM: "1"
+        run: |
+          npm run validate:marketplace
+          image="$RUNNER_TEMP/kicad.dmg"
+          mount="$RUNNER_TEMP/kicad"
+          curl --fail --location --retry 3 --output "$image" \
+            https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.2/kicad-unified-universal-9.0.2.dmg
+          echo "4c5e28dd755c86a02f7934682d6ff1797c1c098079c599d5092dd285768c848e  $image" | shasum -a 256 -c -
+          mkdir "$mount"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/KiCad/KiCad.app/Contents"
+          export PE_KICAD_CLI="$app/MacOS/kicad-cli"
+          export PE_KICAD_PYTHON="$app/Frameworks/Python.framework/Versions/Current/bin/python3"
+          export KICAD_CONFIG_HOME="$RUNNER_TEMP/kicad-settings"
+          mkdir -p "$KICAD_CONFIG_HOME/9.0"
+          cp "$app/SharedSupport/template/sym-lib-table" "$KICAD_CONFIG_HOME/9.0/"
+          test "$("$PE_KICAD_CLI" version)" = 9.0.2
+          test -x "$PE_KICAD_PYTHON"
+          npm run test:physical-engineering
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
