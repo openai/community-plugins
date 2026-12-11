@@ -87,6 +87,18 @@
         "authentication": "ON_USE"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "staticbox-staging-checks",
+      "source": {
+        "source": "local",
+        "path": "./plugins/staticbox-staging-checks"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
     }
   ]
 }

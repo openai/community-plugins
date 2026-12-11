@@ -1,0 +1,39 @@
+{
+  "name": "staticbox-staging-checks",
+  "version": "1.0.0",
+  "description": "Run a Chrome smoke check of a verified staging page and capture diagnostics and a screenshot.",
+  "author": {
+    "name": "StaticBox",
+    "url": "https://staticbox.co/staging"
+  },
+  "homepage": "https://staticbox.co/staging",
+  "repository": "https://github.com/staticbox-co/staticbox",
+  "license": "MIT",
+  "keywords": [
+    "staging",
+    "smoke-testing",
+    "browser",
+    "deployment"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "StaticBox Staging Checks",
+    "shortDescription": "Run a browser smoke check of a staging page.",
+    "longDescription": "Check a staging deployment in a fresh Chrome profile. The report includes HTTP status, failed assets, broken images, console errors, horizontal overflow, and a screenshot. Try the built-in sample, then verify control of the HTTPS origin before checking your own deployment.",
+    "developerName": "StaticBox",
+    "category": "Developer Tools",
+    "websiteURL": "https://staticbox.co/staging",
+    "supportURL": "https://staticbox.co/staging",
+    "privacyPolicyURL": "https://staticbox.co/privacy",
+    "termsOfServiceURL": "https://staticbox.co/terms",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Run the StaticBox staging example and summarize the HTTP status and browser errors.",
+      "Check my verified staging preview and attach the screenshot.",
+      "Show me the ownership record for the staging origin I provide."
+    ]
+  }
+}
