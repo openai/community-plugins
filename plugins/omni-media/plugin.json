@@ -6,7 +6,7 @@
   "author": {
     "name": "Lumyne"
   },
-  "repository": "https://github.com/petercjl/lumyne-plugins",
+  "repository": "https://github.com/lumyne-ai/plugins",
   "extensions": {
     "com.openai": {
       "interface": {

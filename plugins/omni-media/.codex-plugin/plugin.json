@@ -5,8 +5,8 @@
   "author": {
     "name": "Lumyne"
   },
-  "homepage": "https://github.com/petercjl/lumyne-plugins/tree/main/plugins/omni-media",
-  "repository": "https://github.com/petercjl/lumyne-plugins",
+  "homepage": "https://github.com/lumyne-ai/plugins/tree/main/plugins/omni-media",
+  "repository": "https://github.com/lumyne-ai/plugins",
   "license": "MIT",
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
