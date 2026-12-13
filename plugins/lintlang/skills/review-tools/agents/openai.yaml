@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review MCP Tools"
+  short_description: "Spot confusing tool choices and input mismatches"
+  default_prompt: "Use $lintlang:review-tools to compare both invoice examples. Explain the risks and what the revision changes."
+policy:
+  allow_implicit_invocation: false
