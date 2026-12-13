@@ -1,5 +1,15 @@
 # BoundaryXP plugin checks
 
+## rc.14 / B354 synchronization — December 13, 2026
+
+Plugin **0.7.0** pins Windows **0.4.0-rc.14** and Linux **0.4.0-rc.14-linux.1**, exposing 27 tools and 17 resources. `npm run test:boundaryxp` passed **9/9, zero skips in each Windows/Linux x64 × Node 22.19/24.19 environment**. Marketplace validation passed; dispatcher unit checks passed 10 tests with its one opt-in lifecycle check skipped. Unrelated plugin suites were not rerun.
+
+The actual wrapper completed an additional formal-team case on Windows and Linux through stdio: two distinct DEV steps, native verification, complete taskbook/template artifacts, explicit batch instantiation, identical HTTP/MCP content, invalid-parameter rejection and unchanged original results. This uses synthetic regression model output, not a fresh business-semantic benchmark. Linux's first cold-install case exceeded the test client's 60-second connection timeout; the retained second run passed with a 240-second connection budget. No product change was needed.
+
+Both platforms passed inactive rc.13 copy-migration checks with 66 source files unchanged, active-source rejection and reconnect to the same new target. The shared source fixture is a synthetic Windows rc.13 acceptance store; this is not qualification of arbitrary cross-OS customer migrations. Both dependency audits reported zero vulnerabilities. Glama separately passed native startup and 27-tool / 17-resource discovery; exact rc.14 release naming is still blocked by the pre-existing `0.4.0` entry.
+
+[Sanitized receipt](evidence/rc14-20261213.json) · [Product acceptance](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC14.md). Original Core source and customer data are excluded. Existing installations and 58618 were not accessed or changed. No workflow was manually dispatched; marketplace approval remains pending.
+
 ## Upstream merge and conflict resolution — December 11, 2026
 
 Merged upstream main `9a1e9d0` and retained both BoundaryXP and the upstream

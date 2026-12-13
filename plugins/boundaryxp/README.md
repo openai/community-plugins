@@ -1,15 +1,17 @@
-> rc.13: five new tools generate a Chinese taskbook example and workflow draft from an approved review. Original reviews and failed attempts are preserved. Plugin 0.6.0 pins compiled Windows/Linux rc.13 packages; review is still pending.
+> rc.14: complete approved-team taskbooks, shared-step workflow templates and explicit batch instantiation. Original reviews and failed attempts are preserved. Plugin 0.7.0 pins compiled Windows/Linux rc.14 packages; marketplace review is still pending.
+
+Plugin 0.7.0 pins rc.14 / B354: 27 tools and 17 resources. Approved formal-team taskbooks and templates share stable steps, dependencies and acceptance criteria; `bx_documents_instantiate` uses explicit batch values without another model request. cross-spawn is locked to 7.1.1. Prior inactive plugin data is copied to a separate data-rc14 directory; originals remain intact.
 
 [简体中文](README.zh-CN.md) | **English**
 
 # BoundaryXP · 7+1 task boundary verification
 
-**Plugin 0.6.0 · MCP rc.13 / B353 · Windows / Linux x64 · Node.js >=22.19 with npm**
+**Plugin 0.7.0 · MCP rc.14 / B354 · Windows / Linux x64 · Node.js >=22.19 with npm**
 
 | Platform | Locked MCP package | Requirements |
 |---|---|---|
-| Windows x64 | `0.4.0-rc.13` | Inactive plugin rc.12 (then rc.11, rc.10 or rc.9) data is copied; original records retained |
-| Linux x64 | `0.4.0-rc.13-linux.1` | glibc >=2.36 (e.g. Debian 12 / Ubuntu 24.04); no Alpine/musl or ARM64 |
+| Windows x64 | `0.4.0-rc.14` | Inactive plugin rc.13 (then rc.12, rc.11, rc.10 or rc.9) data is copied; original records retained |
+| Linux x64 | `0.4.0-rc.14-linux.1` | glibc >=2.36 (e.g. Debian 12 / Ubuntu 24.04); no Alpine/musl or ARM64 |
 
 The launcher selects a separate, exact lockfile for each platform. No macOS support is claimed.
 
@@ -19,7 +21,7 @@ finite operands. Reports distinguish LLM judgments, calculation receipts,
 source evidence and unknowns. Computation does not prove semantic extraction
 correct or authorize execution of the task.
 
-There are 26 tools, 17 resources, custom L2/L3 dictionary import and a loopback
+There are 27 tools, 17 resources, custom L2/L3 dictionary import and a loopback
 browser workbench. Multiple DEV children remain distinct through explicit IDs.
 No model API key, executable installer or separately installed BoundaryXP
 application is required for this host-mode plugin. Core implementation source
@@ -37,10 +39,12 @@ B353 also conservatively repairs omitted operation kinds, extra path escaping an
 
 ### Linux MCP and Glama verification
 
+**December 13, rc.14:** [Glama build and discovery passed](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/GLAMA-RC14.md), with 27 tools / 17 resources and the actual B354 Linux native package. Creating release `0.4.0-rc.14` remains blocked by Glama's existing `0.4.0` version ordering. Build success is distinct from a published Glama release. npm and GitHub rc.14 downloads are available.
+
 [Glama rc.12 evidence](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/GLAMA-RC12.md): build 01a221a5-5b6b-758f-99e0-1bde7c002499 passed on November 28 in 1m 1.9s, pinned to public commit a2064abb41f5dc6f68db7742a8b864d4bfb98268. Native startup and discovery passed (21 tools / 17 resources). Published as Latest at 18:15 UTC+8; Glama automatically assigned platform ID 0.4.0, mapping to npm 0.4.0-rc.12-linux.1, not an npm stable release. Original Core source stays private.
 
-The current standalone **Linux x64** release is rc.13-linux.1 (Node >=22.19,
-glibc >=2.36), with 26 tools and 17 resources. The earlier
+The current standalone **Linux x64** release is rc.14-linux.1 (Node >=22.19,
+glibc >=2.36), with 27 tools and 17 resources. The earlier
 `0.4.0-rc.9-linux.1` has separate historical Glama evidence:
 [Glama](https://glama.ai/mcp/servers/joinwell52-AI/BoundaryXP) successfully built
 and started that package, discovered its tools/resources and published the Linux
@@ -53,7 +57,7 @@ CPU and Linux glibc before creating storage or installing anything. The Windows
 lockfile is in `runtime/package-lock.json`; Linux uses `runtime/linux/package-lock.json`.
 Glama verification concerns the standalone package; this wrapper's separate
 installation and case evidence is documented in the [test guide](../../tests/boundaryxp/README.md).
-Neither verifies semantic accuracy for arbitrary inputs. Earlier dated Glama builds remain historical. [Current rc.13 release acceptance](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC13.md).
+Neither verifies semantic accuracy for arbitrary inputs. Earlier dated Glama builds remain historical. [Current rc.14 release acceptance](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC14.md).
 
 ### Install on Windows or Linux
 
@@ -83,7 +87,7 @@ Ask:
 > bx_profiles_list and bx_workbench_open. Return the actual version and URL.
 > Do not submit analysis or change projects.
 
-Expect the platform-specific MCP version above, 26 tools and a localhost workbench URL. Open the returned URL;
+Expect the platform-specific MCP version above, 27 tools and a localhost workbench URL. Open the returned URL;
 `browser_opened:false` means opening the browser is a host/user action.
 The URL's random port is a workbench, not a remote MCP endpoint.
 
@@ -126,7 +130,7 @@ test data, not permission to build, deploy or execute anything.
   Linux: `$XDG_DATA_HOME/BoundaryXP/CommunityPlugin`, or
   `$HOME/.local/share/BoundaryXP/CommunityPlugin` when XDG_DATA_HOME is unset.
   The selected home contains the npm
-  cache, pinned runtime, empty host profiles and `data-rc13` task/dictionary store.
+  cache, pinned runtime, empty host profiles and `data-rc14` task/dictionary store.
   An older plugin's `data-rc9` is retained after copy migration.
   This is separate from existing standalone installations. No existing tasks,
   dictionary directories, host settings or ports are discovered or changed.
@@ -150,13 +154,13 @@ test data, not permission to build, deploy or execute anything.
 
 ## Updates, removal and safe failures
 
-This plugin pins Windows rc.13 and Linux rc.13-linux.1, not a moving npm tag.
+This plugin pins Windows rc.14 and Linux rc.14-linux.1, not a moving npm tag.
 Close older plugin connections before upgrading. On the first connection, the
-shipped migration helper copies this plugin's inactive `data-rc12` (then `data-rc11`, `data-rc10`, then `data-rc9` if newer directories are absent) to `data-rc13`,
+shipped migration helper copies this plugin's inactive `data-rc13` (then `data-rc12`, `data-rc11`, `data-rc10`, then `data-rc9` if newer directories are absent) to `data-rc14`,
 verifies file hashes and retains the original directory, profiles and migration
 receipt. Active old processes, inconsistent identities and incomplete target
 directories are refused without killing processes or deleting data. New work
-uses `data-rc13`; reverting to the older plugin reads the old snapshot and does
+uses `data-rc14`; reverting to the older plugin reads the old snapshot and does
 not include work created afterward. `--install-only` downloads the runtime but
 does not migrate data. No standalone installation is scanned. Keep the plugin home when
 updating/removing the plugin; plugin cache deletion does not delete this home.

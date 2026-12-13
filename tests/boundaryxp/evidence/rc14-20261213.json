@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "plugin": "0.7.0",
+  "windows": "0.4.0-rc.14",
+  "linux": "0.4.0-rc.14-linux.1",
+  "baseline": "B354",
+  "tools": 27,
+  "resources": 17,
+  "canonical_suite": {"windows_node22": "9/9 PASS; zero skips", "windows_node24": "9/9 PASS; zero skips", "linux_node22": "9/9 PASS; zero skips", "linux_node24": "9/9 PASS; zero skips"},
+  "marketplace_validation": "PASS",
+  "dispatcher_unit": {"pass": 10, "fail": 0, "skipped_opt_in_lifecycle": 1},
+  "complete_case": {"windows": "PASS", "linux": "PASS", "transport": "REAL_STDIO", "model_output": "SYNTHETIC_REGRESSION_FIXTURE", "tools": 27, "documents": 2, "batch_instantiation": true, "invalid_parameters_rejected": true, "http_mcp_identical": true, "original_preserved": true, "server_model_requests": 0, "linux_first_attempt": "Cold-install connection exceeded 60s; retained failure", "linux_second_attempt": "PASS with 240s test-client connection budget; no product change"},
+  "copy_migration": {"windows": "PASS", "linux": "PASS", "source": "synthetic Windows rc13 acceptance store", "source_files": 66, "source_unchanged": true, "copied_records_unchanged": true, "active_source_rejected": true, "reconnect_same_target": true, "general_cross_os_user_migration_qualified": false},
+  "production_dependency_vulnerabilities": {"windows": 0, "linux": 0},
+  "glama_rc14": {"build": "01a27003-f22e-700c-b8e3-2ca3cddcb5a5", "build_and_discovery": "PASS", "duration_seconds": 18.8, "commit": "913de406e35fa0d06e7f6ca1a7ae3be5874e8d22", "release": "BLOCKED_BY_EXISTING_0.4.0_ORDERING"},
+  "full_unrelated_marketplace_suite": "NOT_RERUN",
+  "core_source_included": false,
+  "existing_installations_changed": false,
+  "accessed_58618": false
+}
