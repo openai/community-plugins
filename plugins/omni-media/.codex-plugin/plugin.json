@@ -1,0 +1,25 @@
+{
+  "name": "omni-media",
+  "version": "0.1.0",
+  "description": "List authorized media models, submit requested image or video jobs, and verify downloads from an OMNI gateway.",
+  "author": {
+    "name": "Lumyne"
+  },
+  "homepage": "https://github.com/petercjl/lumyne-plugins/tree/main/plugins/omni-media",
+  "repository": "https://github.com/petercjl/lumyne-plugins",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Omni Media",
+    "shortDescription": "Create and retrieve media with enterprise-authorized models.",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "List available Omni Media models without generating anything. Stop before login if disconnected."
+    ]
+  }
+}
