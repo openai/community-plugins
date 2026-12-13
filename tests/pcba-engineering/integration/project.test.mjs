@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { importProject, projectStatus, checkProject, planChange, applyChange, exportHandoff, verifyHandoff, digest } from '../../../plugins/pcba-engineering/lib/project.mjs';
-import { fixture, workspace } from '../support/project-fixture.mjs';
-const cli = new URL('../../../plugins/pcba-engineering/scripts/pcba.mjs', import.meta.url).pathname;
+import { fixture, repo, workspace } from '../support/project-fixture.mjs';
+const cli = path.join(repo, 'plugins/pcba-engineering/scripts/pcba.mjs');
 const cliEnv = { ...process.env };
 delete cliEnv.NODE_OPTIONS; // Keep host-injected loader warnings out of the CLI error-contract assertion.
 cliEnv.NODE_NO_WARNINGS = '1'; // Node 22's ambient proxy warning is outside this CLI JSON contract.
