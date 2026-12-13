@@ -1,0 +1,27 @@
+{
+  "name": "little-canary",
+  "version": "0.1.0",
+  "description": "Screen one untrusted text file for prompt injection patterns before opening it in a Codex task.",
+  "author": {
+    "name": "Hermes Labs",
+    "url": "https://github.com/hermes-labs-ai"
+  },
+  "homepage": "https://github.com/hermes-labs-ai/little-canary",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["prompt-injection", "triage", "security", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Little Canary",
+    "shortDescription": "Check a ticket for prompt injection patterns",
+    "longDescription": "Screen a local ticket, message or retrieval snippet without printing its contents. Runs the Little Canary structural filter on request with Python 3.10+ on macOS or Linux. No behavioral probe or automatic enforcement. A negative result cannot establish safety.",
+    "developerName": "Hermes Labs",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/hermes-labs-ai/little-canary",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "Use $little-canary:screen-text on both bundled tickets. Explain the results and coverage without quoting either ticket.",
+      "Use $little-canary:screen-text on one local file. Ask me for its relative path first."
+    ]
+  }
+}
