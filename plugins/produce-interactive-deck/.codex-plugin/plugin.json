@@ -1,0 +1,29 @@
+{
+  "name": "produce-interactive-deck",
+  "version": "0.1.0",
+  "description": "Plan, build and rehearse interactive HTML presentations with optional branches and visual review of playback.",
+  "author": {
+    "name": "Ethereal-Space-one",
+    "url": "https://github.com/Ethereal-Space-one"
+  },
+  "repository": "https://github.com/Ethereal-Space-one/produce-interactive-deck",
+  "homepage": "https://github.com/Ethereal-Space-one/produce-interactive-deck",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Interactive Deck Studio",
+    "shortDescription": "Build and rehearse interactive HTML presentations.",
+    "longDescription": "Plan each scene around an audience decision, build the main route and optional branches, and verify the result with a desktop playback and an independent visual readback.",
+    "developerName": "Ethereal-Space-one",
+    "websiteURL": "https://github.com/Ethereal-Space-one/produce-interactive-deck",
+    "supportURL": "https://github.com/Ethereal-Space-one/produce-interactive-deck/issues",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $produce-interactive-deck:produce-interactive-deck to storyboard a three-scene desktop presentation. Give me the main route, one optional explanation, and the evidence to check after playback. Keep this step in chat."
+    ]
+  }
+}

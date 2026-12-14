@@ -30,3 +30,5 @@ docs/media/pcba-engineering/** -text
 docs/media/pcba-engineering/handoff/** linguist-generated=true
 docs/media/pcba-engineering/handoff/*.csv whitespace=cr-at-eol
 docs/media/pcba-engineering/LICENSE-CC-BY-SA-4.0.txt -whitespace linguist-vendored=true
+# The deck skill's four upstream release files are hash-verified.
+plugins/produce-interactive-deck/skills/** text eol=lf
