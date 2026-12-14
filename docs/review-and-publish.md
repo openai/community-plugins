@@ -92,6 +92,10 @@ licensed acceptance scenarios and independent engineering/security review need
 their own evidence. Do not enable real-provider managed writes or the disabled
 Automation recipe just to make a setup or test result appear complete.
 
+## Siemens NX verification
+
+Run `npm run test:siemens-nx` from the repository root. The [test guide](../tests/siemens-nx/README.md) covers package installation, protocol tests, the six solid checks, the Physical Engineering exchange and licensed qualification. The single Siemens NX job runs the suite sequentially on Node 22.19.0, 24 and 26. Keep the native provider labeled experimental until an interactive Windows NX 2512 run on the packaged build has passed. A skipped native test supplies no evidence of NX compatibility.
+
 ## Physical Engineering verification
 
 Use the [release review](physical-engineering-release.md) and

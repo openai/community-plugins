@@ -59,6 +59,13 @@ To fetch only Autodesk Fusion interoperability, use:
 plugins/autodesk-fusion
 ```
 
+To fetch only Siemens NX, use:
+
+```text
+.agents/plugins
+plugins/siemens-nx
+```
+
 To fetch only Physical Engineering, use:
 
 ```text
@@ -91,6 +98,9 @@ codex plugin add react-native-to-swiftui@community-plugins
 # Or install the Fusion interoperability preview (starts in synthetic fixture mode).
 codex plugin add autodesk-fusion@community-plugins
 
+# Or explore the offline NX connector study and local STEP checks.
+codex plugin add siemens-nx@community-plugins
+
 # Or connect mechanical, board, analysis and sourcing work in a local project.
 codex plugin add physical-engineering@community-plugins
 ```
@@ -115,6 +125,7 @@ are picked up.
 | [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
+| [Siemens NX](plugins/siemens-nx/README.md) | Review an NX part change, compare material and verify fit. Native operations require licensed Windows qualification. | [The 2 mm shift](plugins/siemens-nx/examples/port-shift/README.md) |
 | [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and KiCad boards together. Check fit, run simulations and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
 | [Little Canary](plugins/little-canary/README.md) | Check one local text file for prompt injection patterns before opening it in a task. Structural checks only. | [Try two sample tickets](plugins/little-canary/README.md#first-run) |
@@ -160,6 +171,12 @@ independent qualification; installation grants none of these.
 
 ```text
 Use $setup-autodesk-fusion to check the synthetic fixture and explain the available connection modes. Do not connect to Autodesk or change a real model.
+```
+
+[Siemens NX](plugins/siemens-nx/README.md) includes a [six-case panel review](plugins/siemens-nx/examples/port-shift/README.md), a standalone STEP checker and a [licensed NXOpen exercise](plugins/siemens-nx/references/nxopen.md#run-the-licensed-test). In a fresh Codex session, try this with Node.js 22.19 or newer.
+
+```text
+Use $use-nx to review the 2 mm connector shift. Which panels can we keep, and can we recut existing stock? Keep Board B fixed.
 ```
 
 Physical Engineering connects mechanical CAD, KiCad and simulation. In **[Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md)**, follow one flight controller from the first fit check to a four-ring course in NVIDIA Isaac Sim on Brev.
@@ -243,6 +260,7 @@ codex plugin add grafana-observability@community-plugins
 codex plugin add reviewops-auditor-benchmark@community-plugins
 codex plugin add react-native-to-swiftui@community-plugins
 codex plugin add autodesk-fusion@community-plugins
+codex plugin add siemens-nx@community-plugins
 codex plugin add physical-engineering@community-plugins
 
 # Remove the configured marketplace source.

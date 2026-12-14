@@ -30,4 +30,7 @@ docs/media/pcba-engineering/** -text
 docs/media/pcba-engineering/handoff/** linguist-generated=true
 docs/media/pcba-engineering/handoff/*.csv whitespace=cr-at-eol
 docs/media/pcba-engineering/LICENSE-CC-BY-SA-4.0.txt -whitespace linguist-vendored=true
+# Keep the STEP byte digests identical on NX workstations and review hosts.
+plugins/siemens-nx/** text eol=lf
+plugins/siemens-nx/examples/port-shift/step/*.step -text -whitespace linguist-generated=true
 plugins/little-canary/skills/screen-text/scripts/structural_filter.py text eol=lf linguist-vendored=true
