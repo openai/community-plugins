@@ -34,6 +34,7 @@ const settings = Object.entries(process.env).filter(([key]) => /^(?:npm_config_|
 appendFileSync('invocations.jsonl', JSON.stringify({ pid: process.pid, args, execPath: process.execPath, cwd: process.cwd(), setting_hash: createHash('sha256').update(JSON.stringify(settings)).digest('hex') }) + '\\n');
 const behavior = JSON.parse(readFileSync('behavior.json', 'utf8'));
 clearTimeout(guard);
+if (behavior.signals?.[args[1]]) process.kill(process.pid, behavior.signals[args[1]]);
 process.exit(args.length === 2 && args[0] === 'run' ? (behavior.exitCodes[args[1]] ?? 0) : 96);
 `;
 
@@ -47,7 +48,7 @@ function absent(pid) {
   catch (error) { if (error.code === "ESRCH") return true; throw error; }
 }
 
-function fixture(t, { names = ["alpha", "beta"], scripts, exitCodes = {} } = {}) {
+function fixture(t, { names = ["alpha", "beta"], scripts, exitCodes = {}, signals = {} } = {}) {
   const root = realpathSync(mkdtempSync(path.join(tmpdir(), "marketplace runner ")));
   const value = { root, runner: path.join(root, "scripts/run-marketplace-tests.mjs"), cli: path.join(root, "npm client & (literal)", "npm-cli.js"), unrelatedCwd: path.join(root, "unrelated cwd"), emptyPath: path.join(root, "empty path"), runners: [], cleanupUncertain: false };
   t.after(async () => {
@@ -71,7 +72,7 @@ function fixture(t, { names = ["alpha", "beta"], scripts, exitCodes = {} } = {})
   copyFileSync(runnerSource, value.runner);
   writeFileSync(path.join(root, ".agents/plugins/marketplace.json"), JSON.stringify({ plugins: names.map(name => ({ name })) }));
   writeFileSync(path.join(root, "package.json"), JSON.stringify({ private: true, type: "module", scripts: scripts ?? Object.fromEntries(names.map(name => [`test:${name}`, "a reviewed test script"])) }));
-  writeFileSync(path.join(root, "behavior.json"), JSON.stringify({ exitCodes }));
+  writeFileSync(path.join(root, "behavior.json"), JSON.stringify({ exitCodes, signals }));
   writeFileSync(value.cli, probeCli);
   return value;
 }
@@ -142,6 +143,17 @@ test("propagates a failing master status and never launches later catalog entrie
   assert.equal(result.status, 23, result.stderr);
   assert.deepEqual(invocations(repo).map(row => row.args[1]), ["test:alpha", "test:beta"]);
   assert.match(result.stderr, /test:beta failed with exit code 23/);
+  assert.doesNotMatch(result.stdout, /Marketplace plugin tests passed/);
+});
+
+test("names the signal that stopped a plugin and never launches later catalog entries", {
+  skip: process.platform === "win32",
+}, async t => {
+  const repo = fixture(t, { names: ["alpha", "beta", "gamma"], signals: { "test:beta": "SIGTERM" } });
+  const result = run(repo);
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(invocations(repo).map(row => row.args[1]), ["test:alpha", "test:beta"]);
+  assert.match(result.stderr, /test:beta was terminated by SIGTERM/);
   assert.doesNotMatch(result.stdout, /Marketplace plugin tests passed/);
 });
 
