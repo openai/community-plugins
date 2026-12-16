@@ -1,17 +1,17 @@
-> rc.14：完整正式团队任务书、共享步骤模板及明确参数的批次实例化，保留原评审与失败记录。插件 0.7.0 锁定 Windows/Linux rc.14 编译包，市场收录仍待审核。
+> **rc.15 / B355** 按主任务和子任务生成任务书。同岗多步骤分别编号，可按岗位预览和复制正文。社区市场仍在审核。
 
-插件 0.7.0 固定 rc.14 / B354：27 个工具、17 项资源。完整正式团队任务书与模板共用稳定步骤、依赖及验收条件；新增 `bx_documents_instantiate`，使用明确批次参数生成新稿，不再调用模型。cross-spawn 锁定 7.1.1。只复制已停止的旧插件数据到独立 data-rc14 目录，保留原目录。
+插件 0.8.0 提供 27 个工具、17 项资源。团队任务完成并通过评审后，用 `bx_documents_get` 获取任务书和模板。`package_artifact` 包含分步正文，`workflow_artifact` 包含参数。将完整批次参数交给 `bx_documents_instantiate` 生成新稿，无需调用模型，保留原件。请复核依赖关系，工具不会自动派发任务。
 
 **简体中文** | [English](README.md)
 
 # BoundaryXP · 界痕：7+1 任务边界核验
 
-**插件 0.7.0 · MCP rc.14 / B354 · Windows / Linux x64 · Node.js >=22.19（含 npm）**
+**插件 0.8.0 · MCP rc.15 / B355 · Windows / Linux x64 · Node.js >=22.19（含 npm）**
 
 | 平台 | 锁定 MCP 版本 | 条件 |
 |---|---|---|
-| Windows x64 | `0.4.0-rc.14` | 复制已停止使用的插件 rc.13（其次 rc.12、rc.11、rc.10、rc.9）数据，保留原记录 |
-| Linux x64 | `0.4.0-rc.14-linux.1` | glibc >=2.36，例如 Debian 12、Ubuntu 24.04 |
+| Windows x64 | `0.4.0-rc.15` | 复制已停止使用的插件 rc.14（其次 rc.13、rc.12、rc.11、rc.10、rc.9）数据，保留原记录 |
+| Linux x64 | `0.4.0-rc.15-linux.1` | glibc >=2.36，例如 Debian 12、Ubuntu 24.04 |
 
 启动器按平台选择独立依赖锁；不支持 macOS、ARM64、Alpine/musl。
 
@@ -28,11 +28,11 @@ B353 对运算类型漏交、引文路径重复转义、预算共同字段漏填
 
 ### Linux MCP 与 Glama 验证
 
-**12 月 13 日 rc.14：** [Glama 构建与发现通过](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/GLAMA-RC14.md)，实际启动 B354 Linux 原生包，发现 27 工具、17 资源。创建 `0.4.0-rc.14` 发行仍被平台既有 `0.4.0` 排序规则拒绝；构建通过不等于 Glama 已发布新版。npm 和 GitHub 的 rc.14 下载已可用。
+[Glama 实测](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/GLAMA-RC15.md)通过 Linux rc.15 构建和启动，发现 27 个工具、17 项资源。平台已有 `0.4.0` 标签，拒绝创建 rc.15 发行。请使用锁定的 npm 包。
 
 [rc.12 Glama 实测](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/GLAMA-RC12.md)于 11 月 28 日通过构建、启动及 21 工具 / 17 资源发现，耗时 1 分 1.9 秒，18:15 发布为 Latest。平台自动编号 `0.4.0` 对应 npm `0.4.0-rc.12-linux.1`，不是 npm 稳定版；构建 ID 为 `01a221a5-5b6b-758f-99e0-1bde7c002499`。
 
-当前 Linux x64 编译版为 rc.14-linux.1，需要 Node >=22.19、glibc >=2.36。
+当前 Linux x64 编译版为 rc.15-linux.1，需要 Node >=22.19、glibc >=2.36。
 此前 `0.4.0-rc.9-linux.1` 的 Glama 平台验证保留为历史证据：
 [Glama](https://glama.ai/mcp/servers/joinwell52-AI/BoundaryXP)
 于 2026-11-16 实际构建并启动该包，工具与资源发现通过，Linux 发行已完成。
@@ -42,8 +42,8 @@ B353 对运算类型漏交、引文路径重复转义、预算共同字段漏填
 **本插件封装现支持 Windows 和 Linux x64。** 创建目录或安装之前检查 Node、CPU 和
 Linux glibc。Windows 使用 `runtime/package-lock.json`；Linux 使用 `runtime/linux/package-lock.json`。
 Glama 验证的是独立编译包；本插件另行做安装与完整案例检查，见[测试说明](../../tests/boundaryxp/README.md)。
-这些验证不代表任意任务的语义正确性认证，旧 Glama 构建也不算 rc.14 平台验证。
-见[当前 rc.14 发行验收](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC14.md)。
+这些验证不代表任意任务的语义正确性认证，旧 Glama 构建也不算 rc.15 平台验证。
+见[当前 rc.15 发行验收](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC15.md)。
 
 ### 安装 Windows 或 Linux 插件
 
@@ -87,7 +87,7 @@ main。保留完整仓库，或稀疏路径填写 `.agents/plugins` 和 `plugins
 - Windows 默认目录仍为 `%LOCALAPPDATA%/BoundaryXP/CommunityPlugin`。
   Linux 为 `$XDG_DATA_HOME/BoundaryXP/CommunityPlugin`；未设 XDG 时使用
   `$HOME/.local/share/BoundaryXP/CommunityPlugin`。目录包含 npm 缓存、锁定运行包、
-  空 host profiles 和 `data-rc14`。旧插件 `data-rc9` 在复制迁移后保留；不扫描独立安装或修改宿主配置、端口。
+  空 host profiles 和 `data-rc15`。旧插件 `data-rc9` 在复制迁移后保留；不扫描独立安装或修改宿主配置、端口。
 - 可用 `BXP_PLUGIN_HOME` 指定专用绝对路径；无本插件标记的非空目录会被拒绝。不要指向
   现有安装目录。Read/Write 权限限于显式提供的任务、所选字典和插件自己的保存记录。
 - 默认使用当前宿主模型，无需另配 API Key。本封装只启用 host 模式，不读取 `.env` 或
@@ -100,10 +100,10 @@ main。保留完整仓库，或稀疏路径填写 `.agents/plugins` 和 `plugins
 
 ## 升级、卸载和排障
 
-Windows 固定 rc.14、Linux 固定 rc.14-linux.1，不跟随浮动标签。升级前关闭旧插件连接；首次连接
-调用包内迁移工具，将本插件已停止使用的 `data-rc13`（其次选择 `data-rc12`、`data-rc11`、`data-rc10`、`data-rc9`）复制到 `data-rc14`，校验摘要并保留原目录、
+Windows 固定 rc.15、Linux 固定 rc.15-linux.1，不跟随浮动标签。升级前关闭旧插件连接；首次连接
+调用包内迁移工具，将本插件已停止使用的 `data-rc14`（其次选择 `data-rc13`、`data-rc12`、`data-rc11`、`data-rc10`、`data-rc9`）复制到 `data-rc15`，校验摘要并保留原目录、
 配置和迁移回执。旧进程仍活动、身份不匹配或目标目录不完整时拒绝启动，不杀进程、不删除数据。
-新操作写入 `data-rc14`；退回旧插件只能读旧快照，不包含升级后新增工作。
+新操作写入 `data-rc15`；退回旧插件只能读旧快照，不包含升级后新增工作。
 `--install-only` 只下载运行包，不迁移。升级或卸载插件时保留上述插件目录；删除插件缓存不删除数据目录。
 避免两个连接同时操作同一个任务存储。未验收跨操作系统搬迁旧任务库；各平台使用专用目录。
 

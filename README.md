@@ -109,9 +109,9 @@ are picked up.
 ## Available plugins
 
 BoundaryXP adds a Windows/Linux x64 local MCP using pinned compiled npm
-rc.14 / rc.14-linux.1 packages (B354), with host LLM analysis, native verification,
-complete L2/L3 directory imports and reviewed team taskbooks with batch templates.
-Plugin 0.7.0 preserves old plugin data through copy migration.
+rc.15 / rc.15-linux.1 packages (B355), with host LLM analysis, native verification,
+complete L2/L3 directory imports and main-task and subtask briefs with reusable templates.
+Plugin 0.8.0 preserves old plugin data through copy migration.
 See its [English](plugins/boundaryxp/README.md) / [中文](plugins/boundaryxp/README.zh-CN.md)
 guides and [local test scope](tests/boundaryxp/README.md). Original Core source
 is not included; first use downloads the locked dependency into plugin-owned storage.

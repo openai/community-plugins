@@ -5,7 +5,7 @@
   "description": "Pinned compiled runtime dependency for the BoundaryXP plugin; no lifecycle scripts.",
   "license": "MIT",
   "dependencies": {
-    "boundaryxp-mcp": "0.4.0-rc.14"
+    "boundaryxp-mcp": "0.4.0-rc.15"
   },
   "overrides": { "cross-spawn": "7.1.1" }
 }

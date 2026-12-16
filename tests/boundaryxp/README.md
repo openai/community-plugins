@@ -1,5 +1,15 @@
 # BoundaryXP plugin checks
 
+## rc.15 / B355 — December 16, 2026
+
+Plugin **0.8.0** pins published Windows x64 **0.4.0-rc.15** and Linux x64 **0.4.0-rc.15-linux.1**. Each Node 22.19 and 24.19 run of `npm run test:boundaryxp` passed 9/9 on both platforms with zero skips. Both runtime lockfile audits reported zero findings. `npm run validate:marketplace` passed.
+
+Additional local checks used the actual wrapper over stdio with synthetic model output. They verified a main task with two DEV steps, per-step bodies and hashes, workflow parameters, batch substitution, HTTP/MCP agreement and preservation of original results. Both platforms rejected an active synthetic rc.14 store and copied 66 files after it was inactive. Reconnecting used the same target. This does not qualify customer migrations between operating systems.
+
+The initial Windows unit check caught stale test digests. After correcting them we reran the suites. One Windows cold document run timed out during connection. A separate rerun passed with the same timeout. This is integration evidence, with no new model accuracy claim.
+
+[Sanitized receipt](evidence/rc15-20261216.json) · [Release verification](https://github.com/joinwell52-AI/BoundaryXP/blob/main/docs/mcp/RC15-PUBLICATION.json).
+
 ## rc.14 / B354 synchronization — December 13, 2026
 
 Plugin **0.7.0** pins Windows **0.4.0-rc.14** and Linux **0.4.0-rc.14-linux.1**, exposing 27 tools and 17 resources. `npm run test:boundaryxp` passed **9/9, zero skips in each Windows/Linux x64 × Node 22.19/24.19 environment**. Marketplace validation passed; dispatcher unit checks passed 10 tests with its one opt-in lifecycle check skipped. Unrelated plugin suites were not rerun.
