@@ -1,0 +1,27 @@
+{
+  "name": "i-am-human",
+  "version": "0.2.0",
+  "description": "Draft and edit prose in 12 languages while preserving the author's voice, factual claims and uncertainty.",
+  "author": {
+    "name": "TimurMisharin",
+    "url": "https://github.com/TimurMisharin"
+  },
+  "homepage": "https://github.com/TimurMisharin/i-am-human",
+  "repository": "https://github.com/TimurMisharin/i-am-human",
+  "license": "MIT",
+  "keywords": ["writing", "editing", "proofreading", "translation", "multilingual"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "I am human",
+    "shortDescription": "Edit drafts in 12 languages without turning estimates into promises.",
+    "longDescription": "Draft from notes, proofread a short update or review wording without rewriting it. One skill consults the relevant language guides and preserves technical terms, dates and conditions.",
+    "developerName": "TimurMisharin",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/TimurMisharin/i-am-human",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "Use $i-am-human:draft-and-edit-prose to shorten this update: We anticipate that we may need two more days for review.",
+      "Use $i-am-human:draft-and-edit-prose to review my draft. Flag ambiguous deadlines without rewriting it."
+    ]
+  }
+}
