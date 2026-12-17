@@ -1,0 +1,40 @@
+name: Moderate CODEOWNERS self-assignment
+
+on:
+  workflow_run:
+    workflows: [Marketplace]
+    types: [requested]
+  # Conflicts, fork approval policies and workflow edits can suppress a PR run.
+  schedule:
+    - cron: '23 * * * *'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  moderate:
+    if: >-
+      github.repository_id == '1342175101' &&
+      (github.event_name == 'schedule' || github.event.workflow_run.event == 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # For both triggers github.sha is on the default branch. Never check out
+      # the triggering head, restore a cache or consume a PR artifact here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/check-codeowners.mjs
+            /scripts/moderate-codeowners.mjs
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.19.0"
+          package-manager-cache: false
+      - name: Verify open PRs against GitHub and close direct self-assignments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/moderate-codeowners.mjs

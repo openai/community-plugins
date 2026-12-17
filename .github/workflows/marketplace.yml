@@ -22,11 +22,29 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "22.19.0"
           package-manager-cache: false
+      - name: Check for CODEOWNERS self-assignment
+        if: github.event_name == 'pull_request'
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Run the target branch's policy even if the PR replaces the script.
+          guard=scripts/check-codeowners.mjs
+          if git cat-file -e "HEAD^1:$guard" 2>/dev/null; then
+            git show "HEAD^1:$guard" > "$RUNNER_TEMP/check-codeowners.mjs"
+            node "$RUNNER_TEMP/check-codeowners.mjs"
+          elif ! git diff --quiet HEAD^1 HEAD -- .github/CODEOWNERS CODEOWNERS docs/CODEOWNERS; then
+            # Bootstrap and older branches have no trusted copy of the guard.
+            echo "::error::The target lacks the ownership check. Submit ownership edits against a protected branch with the check installed."
+            exit 1
+          fi
       - run: npm run validate:marketplace
 
   runner-contracts:

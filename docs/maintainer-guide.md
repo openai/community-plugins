@@ -27,6 +27,38 @@ OpenAI's official Plugins Directory requires a separate review.
   [reporting link](../SECURITY.md) works. Keep vulnerability details private
   during triage and remediation.
 
+## Ownership changes
+
+Ask another maintainer to propose adding you as an owner. On pull requests,
+`Marketplace catalog` compares the target tree with GitHub's proposed merge
+tree. The job fails if the opener adds their own GitHub login to a new pattern
+in `.github/CODEOWNERS`, `CODEOWNERS`, or `docs/CODEOWNERS`. Use logins for
+new assignments. The check cannot verify email aliases and rejects new ones.
+Review team membership and changes to overlapping patterns manually.
+
+The job reads the check from the target parent. If the target lacks the script,
+the job rejects ownership edits until the check is installed. The workflow
+itself still comes from the PR. Require independent review of workflow edits
+and keep `Marketplace catalog` required. Fork approvals and merge conflicts
+can delay the job. Run the regression tests with `npm run test:marketplace:runner`.
+
+### Automatic closure and locking
+
+Once installed on the default branch, `Moderate CODEOWNERS self-assignment`
+checks the current PR when GitHub requests a Marketplace run. An hourly scan
+also covers open PRs that missed the event. The workflow uses read-only access
+to Git objects and PR write access to close and lock. It never runs PR code or
+uses a test result as a reason to close a PR.
+
+The workflow acts only on a direct assignment of the opener's login to a
+pattern absent for that login from both the merge base and the target.
+Indirect assignments, unsupported syntax and changes that merely expose an
+existing rule stay with reviewers. The workflow checks the PR identity and
+revision again before each write. GitHub cannot make the two writes atomic.
+If a run fails, inspect the current PR state and head before intervening.
+For a mistaken closure, unlock and reopen the PR after resolving the match.
+An unchanged match can trigger again.
+
 ## CI and CLA configuration
 
 Run PR tests only on GitHub-hosted runners with read-only tokens, no repository
