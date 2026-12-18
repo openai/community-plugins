@@ -1,0 +1,37 @@
+name: Tempest owner eligibility
+on:
+  pull_request:
+    branches: [main]
+  # The organization workflow runs on PR updates only. The repository
+  # also runs this same required check when a review changes.
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  route:
+    name: Tempest review state
+    if: github.event_name != 'pull_request_review' || github.event.pull_request.base.ref == 'main'
+    # Only supersede older review events. Keep the pinned PR run independent.
+    concurrency:
+      group: tempest-${{ github.event_name }}-${{ github.event_name == 'pull_request_review' && github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The organization rule pins this workflow. Fetch only its exact reviewed
+      # script blob. No checkout, secrets, write permissions or PR code.
+      - name: Verify PR author, latest pusher, paths and human approval
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROUTE_BLOB: 45cbf86cb6361466b51269a2b816d46983b21db9
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY_ID" = 1342175101
+          cd "$RUNNER_TEMP"
+          gh api "repos/openai/community-plugins/git/blobs/$ROUTE_BLOB" --jq .content | base64 -d > route.mjs
+          test "$(git hash-object --no-filters route.mjs)" = "$ROUTE_BLOB"
+          node route.mjs

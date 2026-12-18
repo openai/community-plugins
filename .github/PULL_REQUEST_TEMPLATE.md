@@ -26,6 +26,6 @@
 <!-- Maintainers verify these before merging; authors must not self-approve. -->
 
 - [ ] Applicable CLA verified
-- [ ] Latest revision approved by a non-author CDE code owner (see SECURITY.md for the proposed owner-only exception)
+- [ ] Latest revision meets the code-owner approval policy in SECURITY.md
 - [ ] Required test and security checks pass for the changes being merged
 - [ ] Execution, file access, off-machine data flows, dependencies, and secrets reviewed

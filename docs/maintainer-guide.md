@@ -29,21 +29,26 @@ OpenAI's official Plugins Directory requires a separate review.
 
 ## Enable Tempest review
 
-[OWNERS](../OWNERS) sets the entire repository to evaluation only. Keep
-native code-owner review on every path. Dismiss stale reviews and require
-a reviewer other than the last pusher to approve the current revision.
+Keep human review on all paths until EntSec signs off and an admin enforces
+the [ruleset](../.github/rulesets/tempest.json) on `main`. Committing the
+file alone changes no GitHub settings.
 
-1. Confirm app access. After the app reports on internal and fork PRs, have
-   an admin require the [app status and native review](../.github/rulesets/tempest.json).
-   Committing this file alone changes no GitHub settings.
-2. For future automation, check the PR author and latest pusher against
-   the owner list on the base. If either is a non-owner or unverified,
-   require a human owner even when Tempest approves or an owner reruns the
-   check. Review instructions alone cannot enforce this.
-3. Test identical edits by an owner and a non-owner in staging, including
-   changes to the roster, dismissed reviews and new commits. Preserve human
-   review for protected files. Activate only after security approval and
-   a separate human-reviewed policy change.
+- The [pinned workflow](../.github/workflows/tempest-route.yml) checks the
+  [approval rule](../SECURITY.md#code-owner-approval) on PR updates. If it
+  failed before a human approved, rerun it after approval.
+- The repository runs the same check on review submissions, edits and
+  dismissals. Require `Tempest review state` from GitHub Actions as well as
+  `codeownerous` from production Tempest and native review of the latest push.
+
+In staging, swap either owner for a non-owner. Approve, dismiss and approve
+again without pushing. Verify that dismissal blocks merging even with a
+green app status. Test forks, shared commits, role changes and protected
+paths. Access changes alone do not trigger this workflow. Verify enforcement
+at merge before enabling the exception.
+
+For script updates, pin the reviewed blob in the workflow and its commit in
+the ruleset. To roll back, restore wildcard ownership and evaluation-only
+mode before disabling checks.
 
 ## CI and CLA configuration
 
