@@ -1,0 +1,29 @@
+{
+  "name": "otterly",
+  "version": "0.1.0",
+  "description": "Three small otter companions for your agent: a deterministic daily fortune, a dual-lane day planner, and a body diary with sleep score and HRV state.",
+  "author": {
+    "name": "magnolooo",
+    "url": "https://github.com/magnolooo"
+  },
+  "homepage": "https://github.com/magnolooo/otterly-lucky-lite",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "MIT",
+  "keywords": ["fortune", "planning", "health-diary", "sleep", "skills"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Otterly",
+    "shortDescription": "Daily fortune, day planning, and a body diary with an otter.",
+    "longDescription": "Otterly Lucky computes a deterministic daily fortune score from BaZi, Western zodiac, and the Chinese almanac, with Lenormand/Tarot card draws. Otterly Daily plans one day on two lanes — what you do and what your AI does — and replans honestly when the day changes. Otterly Health is a body diary: HRV body state, a transparent sleep score, a mood calendar, and a period countdown estimate. All three run from what you tell your agent in the conversation; no account, no hosted service, nothing is sent anywhere by the plugin.",
+    "developerName": "magnolooo",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/magnolooo",
+    "capabilities": ["Read"],
+    "logo": "./assets/icon.jpg",
+    "defaultPrompt": [
+      "Use $otterly:otterly-lucky to read my fortune for today. Ask me for my birth date first.",
+      "Use $otterly:otterly-daily to plan today on two lanes: what I do and what my AI does.",
+      "Use $otterly:otterly-health to score last night's sleep from the numbers I give you."
+    ]
+  }
+}

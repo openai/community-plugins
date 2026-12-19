@@ -1,0 +1,6 @@
+interface:
+  display_name: "Otterly Lucky"
+  short_description: "Deterministic daily fortune and card draws"
+  default_prompt: "Use $otterly:otterly-lucky to read my fortune for today. Ask me for my birth date first."
+policy:
+  allow_implicit_invocation: true

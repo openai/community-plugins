@@ -1,0 +1,6 @@
+interface:
+  display_name: "Otterly Health"
+  short_description: "Body diary: HRV state, sleep score, mood calendar"
+  default_prompt: "Use $otterly:otterly-health to score last night's sleep from the numbers I give you."
+policy:
+  allow_implicit_invocation: true

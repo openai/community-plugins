@@ -1,0 +1,6 @@
+interface:
+  display_name: "Otterly Daily"
+  short_description: "Plan your day and your AI's day on two lanes"
+  default_prompt: "Use $otterly:otterly-daily to plan today on two lanes: what I do and what my AI does."
+policy:
+  allow_implicit_invocation: true
