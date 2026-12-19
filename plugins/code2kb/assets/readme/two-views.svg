@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="610" viewBox="0 0 1640 610" role="img" aria-labelledby="title desc">
+<title id="title">业务版与研发版双视图</title>
+<desc id="desc">共享的业务正文保持一致，研发版另含接口、方法与源码锚点。</desc>
+<rect x="0" y="0" width="1640" height="610" rx="16" fill="#f9faf8" stroke="none" stroke-width="1.5" />
+<text x="60" y="45" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#5e8eab" text-anchor="start" letter-spacing="2.2">CODE2KB  /  03  /  AUDIENCE-SEPARATED KNOWLEDGE</text>
+<text x="60" y="107" font-family="Noto Serif CJK SC, Songti SC, STSong, Georgia, serif" font-size="42" font-weight="400" fill="#273e4f" text-anchor="start" >业务版与研发版双视图</text>
+<text x="60" y="151" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#607985" text-anchor="start" >共享的业务正文保持一致，研发版另含接口、方法与源码锚点。</text>
+<g transform="translate(1530 45)" fill="none" stroke="#5e8eab" stroke-width="1.6" opacity="0.8"><path d="M21 47c-2-16-1-31 4-43M22 30C7 30 3 20 4 15c12 0 18 5 18 15Zm2-12C25 7 34 3 44 5c-1 9-8 14-20 13M6 51c12-3 24-3 36 0"/></g>
+<rect x="60" y="203" width="730" height="294" rx="10" fill="#edf4f7" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="88" y="243" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#5e8eab" text-anchor="start" letter-spacing="1.8">BUSINESS VIEW</text>
+<g transform="translate(710 233) scale(1)" fill="none" stroke="#5e8eab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8C10 3 3 5 3 5v23s8-2 14 3c6-5 14-3 14-3V5s-7-2-14 3Zm0 0v23M7 12h6m-6 6h6m8-6h6m-6 6h6"/></g>
+<text x="88" y="294" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="31" font-weight="500" fill="#273e4f" text-anchor="start" >业务版</text>
+<text x="90" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#5e8eab" text-anchor="start" >01</text>
+<text x="140" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >模块概览与功能范围</text>
+<text x="90" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#5e8eab" text-anchor="start" >02</text>
+<text x="140" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >业务流程与规则</text>
+<text x="90" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#5e8eab" text-anchor="start" >03</text>
+<text x="140" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >常见问题与已确认意图</text>
+<rect x="850" y="203" width="730" height="294" rx="10" fill="#fcfdfb" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="878" y="243" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#5e8eab" text-anchor="start" letter-spacing="1.8">ENGINEERING VIEW</text>
+<g transform="translate(1500 233) scale(1)" fill="none" stroke="#5e8eab" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7 3 15l8 8m12-16 8 8-8 8m-4-21-5 28"/></g>
+<text x="878" y="294" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="31" font-weight="500" fill="#273e4f" text-anchor="start" >研发版</text>
+<text x="880" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#5e8eab" text-anchor="start" >01</text>
+<text x="930" y="350" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >相同的业务知识正文</text>
+<text x="880" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#5e8eab" text-anchor="start" >02</text>
+<text x="930" y="405" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >技术实现、接口与方法</text>
+<text x="880" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#5e8eab" text-anchor="start" >03</text>
+<text x="930" y="460" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#273e4f" text-anchor="start" >源码锚点与事实编号</text>
+<path d="M60 545 H1580" fill="none" stroke="#d5e2e7" stroke-width="1.5" />
+<text x="60" y="583" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="400" fill="#607985" text-anchor="start" >SEPARATION BY AUDIENCE   ·   业务版不包含源码路径、类名或内部事实编号。</text>
+</svg>

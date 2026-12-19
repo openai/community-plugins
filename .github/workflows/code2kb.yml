@@ -1,0 +1,22 @@
+name: Code2KB
+on:
+  pull_request:
+    paths:
+      - "plugins/code2kb/**"
+      - ".github/workflows/code2kb.yml"
+      - "package.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  code2kb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm run test:code2kb
