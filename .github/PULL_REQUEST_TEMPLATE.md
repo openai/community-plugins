@@ -2,6 +2,10 @@
 
 <!-- What changed, and who benefits? -->
 
+<!-- First contribution? Read https://github.com/openai/community-plugins/blob/main/CLA.md
+and follow the signing instructions in CONTRIBUTING.md. Each contributor
+signs in a separate PR comment. Text in this description does not count. -->
+
 ## Plugin impact
 
 <!-- Name the affected plugin(s). Describe commands/code executed, files read/written, off-machine destinations and data sent, dependency changes, authentication, and secret handling. -->
