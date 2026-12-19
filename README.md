@@ -128,6 +128,7 @@ are picked up.
 | [Siemens NX](plugins/siemens-nx/README.md) | Review an NX part change, compare material and verify fit. Native operations require licensed Windows qualification. | [The 2 mm shift](plugins/siemens-nx/examples/port-shift/README.md) |
 | [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and assemblies, check fit and motion, and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
+| [AI/ML API](plugins/aimlapi/README.md) | Choose models and build chat, media, speech, batch, webhook and sandbox integrations with 13 upstream skills. | [Guide](plugins/aimlapi/README.md) |
 
 Grafana Observability requires Codex and Node.js 22.19 or newer. Its manifest
 declares both `Read` and `Write`. `Write` is limited to
