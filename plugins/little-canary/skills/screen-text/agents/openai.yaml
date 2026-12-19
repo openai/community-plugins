@@ -1,0 +1,6 @@
+interface:
+  display_name: "Screen Text"
+  short_description: "Check one file for prompt injection patterns"
+  default_prompt: "Use $little-canary:screen-text on both bundled tickets. Explain the results and coverage without quoting either ticket."
+policy:
+  allow_implicit_invocation: false
