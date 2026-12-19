@@ -1,0 +1,74 @@
+{
+  "observed_date": "2026-12-07",
+  "endpoint": "https://www.rewarx.com/mcp",
+  "tools": [
+    {
+      "name": "rewarx_ad_poster",
+      "description": "Rewarx Studio Commercial Ad Poster: generate high-conversion advertising posters with exact on-image copywriting (headline / subline / CTA) and an optional brand logo. Same engine as the website: a Creative-Director AI (rewarx-pro) first analyses the product(s) and produces 4 ad schemes (rw_analyze_ad_scheme); scheme #0 is used by default (like the website's default selection) \u2014 pick others with scheme_indices, or supply your own scheme (selected_schemes / visual_prompt). Units = product images x selected schemes x quantity (1-4); each poster is billed at 2x the normal per-image credit rate. Text strings are rendered verbatim (no translation / spelling correction). Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_ai_try_on",
+      "description": "Rewarx Studio Virtual Model Try-On: dress a model in one or more apparel/accessory product images (Seedream / Ark provider, same prompt as the website). Provide the apparel as image_url/image_base64 and/or product_images[]. Provide a model photo (model_image_url/base64) to dress that exact person, or omit it (or set generate_model=true) to have a model generated from model_description. Default aspect ratio 3:4. Credits are deducted only on success. Use idempotency_key to avoid duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_background_removal",
+      "description": "Rewarx Background Remover: remove the background from product image(s) and replace it with a solid colour (or a transparent cut-out with is_transparent=true). Same prompt engine as the Rewarx website. One result per image. Platform presets (amazon / etsy / shopify) force a pure white seamless background (etsy defaults to 4:3, others 1:1, 1K). Credits are only deducted for successful generations. Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_ecommerce_detail",
+      "description": "Rewarx Studio Product Page Builder (E-commerce Detail): turn a product photo into a localized e-commerce listing image set. Same pipeline as the website: AI extracts listing metadata from the image (rw_extract_ecommerce_context: rewarx-pro, in the requested language), AI proposes market themes for the target country (rewarx-flash, first theme auto-selected), then renders production images. Supports 8 e-commerce production steps (1 MAIN HERO, 2 QUALITY DETAIL, 3 TECHNICAL PROFILE, 4 LIFESTYLE BENEFIT, 5 PACKAGE CONTENTS, 6 MATERIAL TEXTURE, 7 BRAND STATEMENT, 8 AUDIENCE RELEVANCE). Defaults to step 1 (1 image) to keep latency and credit cost predictable; pass steps:[1,2,3,4,5,6,7,8] to generate the full 8-image set. Billed per rendered image at the normal per-image credit rate. Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_estimate_cost",
+      "description": "Estimate required credits before running a Rewarx generation and check if the current account has enough credits."
+    },
+    {
+      "name": "rewarx_get_account",
+      "description": "Get the authenticated Rewarx account profile, remaining credit balance, and per-image pricing."
+    },
+    {
+      "name": "rewarx_get_job",
+      "description": "Check the status and output image URL of a previously submitted Rewarx MCP job belonging to the current user."
+    },
+    {
+      "name": "rewarx_ghost_mannequin",
+      "description": "Rewarx Ghost Mannequin: turn garment photo(s) (on a mannequin / model / hanger) into a professional invisible-mannequin catalog shot. Same prompt engine as the Rewarx website. One image is generated per (source image x angle). Credits are only deducted for successful generations. Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_group_shot",
+      "description": "Rewarx Studio Group Shot: synthesize several source images (products, props, people, animals) into ONE cohesive commercial composite render. ALL provided images are combined into exactly 1 output image (1 unit, billed at 2x the normal per-image credit rate). Provide 1-8 images via images[] (each {url|base64}) or image_url/image_base64. Pass selections to choose which items from each image to include and flag the hero subject; if omitted, the same AI analysis the website performs (rewarx-flash) picks all detected objects and treats image 0 as the hero. Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_image_edit",
+      "description": "Rewarx Image Retouch: refine / retouch an existing image following a text instruction (website \"AI Product Editing\"). Set upscale=true with resolution=\"4K\" (and no instruction) for a pixel-faithful 4K upscale (billed as \"Upscale 4K\", Gemini); all other edits run as \"Image Retouch\" (Seedream). Credits are only deducted for successful generations. Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_list_jobs",
+      "description": "List recent Rewarx MCP generation jobs belonging to the authenticated user."
+    },
+    {
+      "name": "rewarx_lookalike",
+      "description": "Rewarx Studio Lookalike / Vibe Match: transfer the aesthetic, lighting and composition of a REFERENCE image onto your PRODUCT image, exactly like the Rewarx website. Provide the product (image_url / image_base64) and a reference (reference_image_url / reference_image_base64, or reference_url). If focus_subject is omitted the product is auto-detected with the same AI step as the website. One image is generated per angle. Credits are deducted from the authenticated Rewarx account per successful image (1K=1, 2K=2, 4K=3). Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_mockup",
+      "description": "Rewarx Studio Mockup Generator: fuse a design pattern / artwork / logo onto a physical product with realistic 3D wrapping, exactly like the Rewarx website. Two modes: \"text\" (describe the object, e.g. text_item=\"white ceramic mug\") and \"image\" (supply a base product template photo via template_image_url; the pattern is mapped onto the product in that photo). The primary image (image_url / image_base64) is the DESIGN PATTERN. One image is generated per angle. If auto_bg=false the result has a transparent background. Credits are deducted from the authenticated Rewarx account per successful image (1K=1, 2K=2, 4K=3). Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_model_photography",
+      "description": "Rewarx Studio Model Photography: place a product on a human model. Same pipeline as the website: when you do not supply a ready scheme, an AI creative-director step (rewarx-pro) analyses the product (and optional reference image) and produces production schemes, then one image is generated per scheme. Provide the product image (image_url / image_base64). Optional reference_image_url/base64 guides the look. Default aspect ratio 3:4. Each generated image costs credits (only on success). Use idempotency_key to avoid duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_product_photography",
+      "description": "Rewarx Studio Photography: generate a commercial product photograph from a source product image (public HTTPS URL or base64). Uses the exact same prompt engine as the Rewarx website. Credits are deducted from the authenticated Rewarx account only when generation succeeds. Defaults match the website (all \"auto\"). For clean e-commerce packshots use aesthetic=\"studio-pro\", bg_id=\"white\", lighting=\"studio\", atmosphere=\"clean\", angle=\"front\". Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_product_visual_x",
+      "description": "Rewarx AI Product Visual X (Studio V2): premium product visual from a source product photo, optionally guided by a Brand Style reference image (match look & feel) and up to several extra angle reference photos of the same product (cross-reference materials and details), exactly like the Rewarx website. Describe the scene in aesthetic (or visual_prompt). One image is generated per angle. Credits are deducted from the authenticated Rewarx account per successful image (1K=1, 2K=2, 4K=3). Pass idempotency_key to prevent duplicate charges on retries."
+    },
+    {
+      "name": "rewarx_template_photography",
+      "description": "Rewarx Studio Template Studio: place your PRODUCT into the exact scene, lighting and props of a TEMPLATE photo (high-fidelity clone), exactly like the Rewarx website. Provide the product (image_url / image_base64) and the template scene (template_image_url / template_image_base64, or template_url). Unless reasoning_directives is given, an AI audit of template + product (rewarx-flash) produces the production directives, as on the website. Credits are deducted from the authenticated Rewarx account per successful image (1K=1, 2K=2, 4K=3). Pass idempotency_key to prevent duplicate charges on retries."
+    }
+  ]
+}
