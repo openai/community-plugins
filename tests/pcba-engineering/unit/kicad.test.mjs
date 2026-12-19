@@ -14,11 +14,14 @@ function setup(t, mode = 'success') {
   const board = path.join(root, 'board with spaces;$(echo INERT).kicad_pcb');
   const schematic = path.join(root, 'board.kicad_sch');
   const output = path.join(root, 'native output');
-  const kicad = path.join(root, 'fake-kicad-protocol.mjs');
+  const kicad = path.join(root, 'fake-kicad-protocol');
   fs.writeFileSync(board, '(kicad_pcb (version 20260128))\n');
   fs.writeFileSync(schematic, '(kicad_sch (version 20260128))\n');
-  fs.writeFileSync(kicad, `#!${process.execPath}
-import fs from 'node:fs';
+  // A shebang splits the interpreter path at whitespace. Keep the exact
+  // test runner and pass fixture arguments through without interpolation.
+  fs.symlinkSync(process.execPath, kicad + '.node');
+  fs.writeFileSync(kicad, '#!/bin/sh\nexec "$0.node" "$0.mjs" "$@"\n', { mode: 0o755 });
+  fs.writeFileSync(kicad + '.mjs', `import fs from 'node:fs';
 import path from 'node:path';
 const mode = ${JSON.stringify(mode)}, destination = ${JSON.stringify(output)};
 const args = process.argv.slice(2);
@@ -35,7 +38,7 @@ else if (args[2] === 'svg') { if (!out.endsWith('.svg')) process.exit(12); fs.mk
 else fs.writeFileSync(out, args[2] === 'pos' ? 'Ref,PosX,PosY,Rot,Side\\nR1,1,2,0,top\\n' : 'Reference,Value,Footprint,Datasheet\\nR1,10k,R_0603,\\n');
 if (mode === 'race-output') { fs.mkdirSync(destination, {recursive:true}); fs.writeFileSync(path.join(destination, 'keep.txt'), 'last good'); }
 console.log('Fixture protocol command complete');
-`, { mode: 0o755 });
+`);
   return { root, board, schematic, output, kicad };
 }
 
