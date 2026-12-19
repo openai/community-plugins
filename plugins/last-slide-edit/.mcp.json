@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "last-slide-edit": {
+      "url": "https://last-slide.com/api/mcp?preset=edit",
+      "scopes": [
+        "decks:read",
+        "decks:write"
+      ],
+      "enabled_tools": [
+        "check_connection",
+        "list_starters",
+        "inspect_starter",
+        "list_presentations",
+        "read_slide",
+        "preview_slide",
+        "review_slide",
+        "list_slides",
+        "list_files",
+        "read_file",
+        "get_slide_question_formats",
+        "create_presentation",
+        "apply_edits",
+        "set_slide_question_formats"
+      ]
+    }
+  }
+}

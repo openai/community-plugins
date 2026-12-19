@@ -1,0 +1,43 @@
+{
+  "name": "last-slide-edit",
+  "version": "1.0.1",
+  "description": "Turn notes into private Last Slide presentations, revise a single slide, rehearse a talk and add audience polls.",
+  "author": {
+    "name": "Murhaf Abulees",
+    "url": "https://last-slide.com/connect"
+  },
+  "homepage": "https://last-slide.com/connect",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Last Slide",
+    "shortDescription": "Create and review presentations in Last Slide",
+    "longDescription": "Turn notes into private Last Slide presentations, revise a single slide, rehearse a talk and add audience polls. Requires a Last Slide account and browser authorization. Changes save directly to your drafts.",
+    "developerName": "Murhaf Abulees",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://last-slide.com/connect",
+    "privacyPolicyURL": "https://last-slide.com/privacy",
+    "termsOfServiceURL": "https://last-slide.com/terms",
+    "defaultPrompt": [
+      "Check my Last Slide connection and report its permissions without opening or changing a presentation.",
+      "Turn my notes into a private five-slide draft with speaker notes and a poll.",
+      "Review slide three for legibility and suggest a shorter transition. Leave the draft unchanged."
+    ],
+    "brandColor": "#414CFF",
+    "composerIcon": "./assets/last-slide.png",
+    "logo": "./assets/last-slide.png"
+  },
+  "repository": "https://github.com/Anas-Lees/last-slide-plugins",
+  "license": "MIT",
+  "keywords": [
+    "presentations",
+    "slides",
+    "speaker-notes",
+    "polls",
+    "mcp"
+  ]
+}
