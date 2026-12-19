@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "find_invoice",
+      "description": "Find an invoice by its invoice ID and return the current balance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "invoice_id": { "type": "string", "description": "Invoice reference on the statement" } },
+        "required": ["invoice_id"]
+      }
+    },
+    {
+      "name": "send_invoice",
+      "description": "Email the invoice to its billing contact only after explicit approval.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "invoice_id": { "type": "string", "description": "Invoice reference on the statement" } },
+        "required": ["invoice_id"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "lintlang",
+  "version": "0.1.0",
+  "description": "Review a saved MCP tool list for ambiguous tool choices and mismatched input fields before connecting a server.",
+  "author": {
+    "name": "Hermes Labs",
+    "url": "https://github.com/hermes-labs-ai"
+  },
+  "homepage": "https://github.com/hermes-labs-ai/lintlang",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["mcp", "tool-selection", "input-schema", "static-analysis"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LintLang",
+    "shortDescription": "Review MCP tool descriptions and input schemas",
+    "longDescription": "Check a local tools/list export for confusing tool pairs, missing descriptions and mismatched fields. Compare the invoice examples to see how a read and a send can look identical. Runs offline with a prepared Python environment. Never starts the MCP server.",
+    "developerName": "Hermes Labs",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/hermes-labs-ai/lintlang",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "Use $lintlang:review-tools to compare both invoice examples. Explain the risks and what the revision changes.",
+      "Use $lintlang:review-tools on one saved MCP tool list. Ask for its path first and keep the server offline."
+    ]
+  }
+}
