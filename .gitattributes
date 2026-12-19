@@ -33,3 +33,8 @@ docs/media/pcba-engineering/LICENSE-CC-BY-SA-4.0.txt -whitespace linguist-vendor
 # Keep the STEP byte digests identical on NX workstations and review hosts.
 plugins/siemens-nx/** text eol=lf
 plugins/siemens-nx/examples/port-shift/step/*.step -text -whitespace linguist-generated=true
+# Open Design's release checks verify the bundled runtime byte for byte.
+plugins/open-design/** text eol=lf
+plugins/open-design/assets/mcp-app.html -text -whitespace linguist-generated=true
+plugins/open-design/bin/design-canvas-mcp.mjs -text -whitespace linguist-generated=true
+plugins/open-design/THIRD-PARTY-NOTICES.txt -text -whitespace linguist-generated=true

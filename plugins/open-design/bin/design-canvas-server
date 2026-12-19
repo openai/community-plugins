@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+server="$(dirname "$0")/design-canvas-mcp.mjs"
+for node in "${CODEX_MCP_NODE_PATH:-}" \
+  "${CODEX_ELECTRON_RESOURCES_PATH:-}/cua_node/bin/node" \
+  '/Applications/Codex.app/Contents/Resources/cua_node/bin/node' \
+  '/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node' \
+  "${XDG_CACHE_HOME:-$HOME/.cache}/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node" \
+  "$(command -v node || true)" /opt/homebrew/bin/node /usr/local/bin/node; do
+  if [ -x "$node" ]; then
+    exec "$node" "$server" "$@"
+  fi
+done
+echo 'Open Design needs the Codex Node runtime or Node.js 20+ on PATH.' >&2
+exit 127

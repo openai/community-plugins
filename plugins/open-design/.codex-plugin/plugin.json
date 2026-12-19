@@ -1,0 +1,33 @@
+{
+  "name": "open-design",
+  "description": "Review HTML artboards beside a Codex conversation, move elements by hand and apply targeted edits without overwriting newer revisions.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Open Design",
+    "shortDescription": "Edit HTML artboards locally",
+    "category": "Design",
+    "developerName": "Open Design Contributors",
+    "logo": "./assets/logo.svg",
+    "defaultPrompt": [
+      "Open an empty Open Design canvas. Do not publish or export anything.",
+      "Read the comments on the current artboard without changing it."
+    ],
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/ltsg123/open-design",
+    "privacyPolicyURL": "https://github.com/ltsg123/open-design/blob/main/docs/privacy.md",
+    "termsOfServiceURL": "https://github.com/ltsg123/open-design/blob/main/docs/terms.md",
+    "composerIcon": "./assets/logo.svg"
+  },
+  "version": "1.4.0",
+  "repository": "https://github.com/ltsg123/open-design",
+  "homepage": "https://github.com/ltsg123/open-design",
+  "author": {
+    "name": "Open Design Contributors",
+    "url": "https://github.com/ltsg123/open-design"
+  }
+}
