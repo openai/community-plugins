@@ -1,0 +1,25 @@
+{
+  "name": "worktree-overview",
+  "version": "0.9.15",
+  "description": "A Codex desktop plugin for visualizing local Git commits, branches, worktrees, and linked chats.",
+  "author": {
+    "name": "Local Worktree Tools",
+    "url": "https://github.com/jinhefeng"
+  },
+  "homepage": "https://github.com/jinhefeng/codex-worktree-overview",
+  "repository": "https://github.com/jinhefeng/codex-worktree-overview",
+  "license": "MIT",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Worktree Overview · 工作区总览",
+    "shortDescription": "Local Git worktree map",
+    "longDescription": "An interactive local Git graph for branches, commits, worktrees, reflog activity, and linked Codex chats. It reads local Git state and local Codex App Server metadata. The optional cleanup action removes a clean, inactive worktree only after an explicit confirmation in the plugin panel, and preserves its branch.",
+    "developerName": "Local Worktree Tools",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": ["Show the branches and worktrees in this local Git repository without changing anything."],
+    "brandColor": "#171A20",
+    "composerIcon": "./assets/worktree.png",
+    "logo": "./assets/worktree.png"
+  }
+}

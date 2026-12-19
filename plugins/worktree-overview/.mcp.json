@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "worktree-overview": {
+      "command": "/bin/zsh",
+      "args": ["./launch.sh"],
+      "cwd": ".",
+      "env_vars": ["CODEX_HOME"]
+    }
+  }
+}
