@@ -99,6 +99,18 @@
         "authentication": "ON_USE"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "omni-media",
+      "source": {
+        "source": "local",
+        "path": "./plugins/omni-media"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Creativity"
     }
   ]
 }

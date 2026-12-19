@@ -1,0 +1,83 @@
+{
+  "title": "Omni Media · 山海创作",
+  "language": "zh-CN",
+  "revision": 1,
+  "status": "DELIVERED",
+  "summary": "员工使用山海授予的模型创作。示例：用山海创作生成一张窗边橘猫图。",
+  "input": "员工的查询或生成要求、可选的指定模型、任务编号。",
+  "output": "授权模型列表、可恢复的任务号或经完整性校验的文件。",
+  "steps": [
+    {
+      "name": "核对权限",
+      "input": "查询或生成意图",
+      "work": "确认当前企业并获取可用模型",
+      "handoff": "授权目录",
+      "method": "读取实时权限，查询在此结束",
+      "evidence": "山海账户与网关实测",
+      "decision": "按企业及成员隔离",
+      "exception": "失效后重新登录再核对",
+      "acceptance": "仅展示获授模型"
+    },
+    {
+      "name": "匹配参数",
+      "input": "提示词、模型和尺寸",
+      "work": "读取模型详情，校验输入",
+      "handoff": "有效请求",
+      "method": "按 inputSchema 的 anyOf 验证组合",
+      "evidence": "网关契约和组合测试",
+      "decision": "尊重指定模型，多选无默认时询问",
+      "exception": "参数不支持时说明可用选项，回到本步",
+      "acceptance": "不静默降级"
+    },
+    {
+      "name": "提交和查单",
+      "input": "明确生成请求或旧任务号",
+      "work": "提交一次，跟踪任务",
+      "handoff": "任务状态和编号",
+      "method": "已有任务直接查单，授权生成后按同一请求标识提交",
+      "evidence": "新客户端实测和断线测试",
+      "decision": "查询不触发消费",
+      "exception": "结果不明时保留编号，回到查单",
+      "acceptance": "可追踪且无重复提交"
+    },
+    {
+      "name": "下载成品",
+      "input": "成功任务",
+      "work": "下载到独立文件",
+      "handoff": "文件和摘要",
+      "method": "核对大小及 SHA-256",
+      "evidence": "真实图片实测",
+      "decision": "保留已有文件",
+      "exception": "失败仅重试下载",
+      "acceptance": "文件完整可读"
+    }
+  ],
+  "knowledgeDesign": {
+    "mode": "hybrid",
+    "profile": "shareable",
+    "wikiAccess": "not-requested",
+    "entry": "references/index.md",
+    "strategyFiles": [
+      "references/topics/recovery.md"
+    ]
+  },
+  "openDecisions": [],
+  "scope": "omni-media/skills/omni-media 下的 SKILL.md、能力声明、通用适配器和任务恢复说明。仅异常时查恢复说明。市场从源包构建。首验 macOS，Windows 待测。参考图上传等待网关支持。",
+  "verification": "校验格式与可移植性，检查只读查询、撤权、断线和文件完整性。在隔离环境验证市场安装和工具发现。",
+  "template": {
+    "name": "skill-flow-explainer",
+    "version": "0.1.2",
+    "sha256": "7e7b17c3b83dd8c05e9ea1a0bc15f6f4ed427649c1aebd7313862b6d9db7a72f"
+  },
+  "changeHistory": [
+    {
+      "revision": 1,
+      "kind": "created",
+      "date": "2026-12-13",
+      "change": "山海创作首版，按企业授权执行查询、提交、查单与下载。",
+      "reason": "统一媒体工作流。",
+      "validation": "macOS 下客户端和工具测试通过，Windows 待验证。",
+      "skillVersion": "0.1.0"
+    }
+  ]
+}

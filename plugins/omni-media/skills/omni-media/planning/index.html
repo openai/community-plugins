@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skill · 流程与策略</title>
+<style>
+:root{--ink:#213747;--muted:#667986;--line:#dce5e9;--blue:#346c9b;--bg:#f4f7f9;--teal:#137b71}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}header,main,footer{max-width:1240px;margin:auto;padding:32px}header{padding-top:48px}h1{font-size:38px;line-height:1.3;margin:12px 0}h2{font-size:22px}h3{font-size:20px;margin:5px 0 14px}p{margin:8px 0}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:2px;font-weight:700}.lead{font-size:20px;max-width:1000px}.muted{color:var(--muted);font-size:14px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.chip{background:#e8eff5;color:var(--blue);padding:4px 12px;border-radius:8px;font-size:13px}.io{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.io>div{background:white;border:1px solid var(--line);border-radius:12px;padding:18px 22px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:15px 0 24px}input,button,select{font:inherit;padding:9px 12px;border:1px solid #c8d7df;border-radius:8px;background:white;color:var(--ink)}input{flex:1;min-width:220px}button,summary{cursor:pointer}button:hover{background:#edf4fa}button:focus-visible,summary:focus-visible{outline:3px solid #5da9d4}.columns,.row{display:grid;grid-template-columns:minmax(260px,330px) 48px minmax(0,1fr)}.columns{color:var(--muted);margin:0 0 15px;font-size:14px}.row{align-items:start;position:relative;margin-bottom:32px}.business{padding:25px;background:white;border:1px solid #bad0df;border-top:4px solid var(--blue);border-radius:12px;position:sticky;top:20px}.number{color:var(--blue);font-size:13px;font-weight:700}.business p{font-size:15px}.business label{display:block;color:var(--muted);font-size:12px;margin-top:14px}.bridge{text-align:center;padding-top:35px;color:#98afbf;font-size:25px}.down{text-align:center;color:#94aebf;margin:14px 0 -10px;font-size:26px}.strategies{background:white;border:1px solid var(--line);border-radius:12px;padding:8px 24px}.item{padding:18px 0;border-bottom:1px solid #e9eef1}.item:last-child{border:0}.item h4{display:inline;font-size:17px}.tag{font-size:12px;padding:3px 7px;border-radius:5px;margin-right:8px;background:#eaf1f7;color:var(--blue)}.tag.策略{background:#e8f4ef;color:#23735a}.tag.验收{background:#fff0de;color:#965b21}.item p{font-size:16px}.basis{font-size:12px;color:var(--muted)}details{margin-top:10px}summary{font-size:14px;color:var(--blue)}blockquote{margin:10px 0;padding:12px 16px;background:#f5f7f9;border-left:3px solid #c2d3df;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,monospace}.evidence-path{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.section{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:24px}.notice{border-left:4px solid #c48a4d;background:#fff8ef}.file{padding:12px 0;border-bottom:1px solid #e6edf1}.file code{color:var(--blue);overflow-wrap:anywhere}.empty{padding:14px;color:var(--muted)}footer{color:var(--muted);font-size:13px}.hidden{display:none!important}@media(max-width:760px){header,main,footer{padding:20px}h1{font-size:29px}.io{grid-template-columns:1fr}.columns{display:none}.row{grid-template-columns:1fr}.business{position:static}.bridge{padding:5px;transform:rotate(90deg)}.strategies{padding:5px 18px}}@media print{.toolbar{display:none}body{background:white}.business{position:static}.row{break-inside:avoid}details{display:block}}
+</style></head><body><header id="header"></header><main><div class="toolbar"><input id="search" aria-label="搜索策略" placeholder="搜索策略、工具或关键词"><select id="kind" aria-label="内容类型"><option value="">全部内容</option><option>策略</option><option>工具</option><option>规则</option><option>验收</option></select><button id="expand">展开全部依据</button><button id="collapse">收起依据</button></div><div class="columns"><span>业务流程 · 做什么</span><span></span><span>对应策略与执行 · 怎么做</span></div><div id="flow"></div><div id="extra"></div></main><footer>离线报告 · 源码摘录已随文件保存 · 阅读与筛选不会执行被分析 Skill</footer>
+<script type="application/json" id="report-data">{"schemaVersion":1,"title":"Omni Media · 山海创作","skill":"方案版本 1 · Skill 使用说明","summary":"员工使用山海授予的模型创作。示例：用山海创作生成一张窗边橘猫图。","scope":"实施范围 — omni-media/skills/omni-media 下的 SKILL.md、能力声明、通用适配器和任务恢复说明。仅异常时查恢复说明。市场从源包构建。首验 macOS，Windows 待测。参考图上传等待网关支持。\n\n知识层：hybrid / shareable。企业 Wiki：本次未请求。按需读取入口：references/index.md。策略文件：references/topics/recovery.md。","input":"员工的查询或生成要求、可选的指定模型、任务编号。","output":"授权模型列表、可恢复的任务号或经完整性校验的文件。","sourceHash":"cc671ee4728fa112b59f718448dc1ec77060103fb21c483435de58db9fcf6f25","nodes":[{"id":"step-1","title":"核对权限","purpose":"确认当前企业并获取可用模型","input":"查询或生成意图","output":"授权目录","dependsOn":[],"items":[{"kind":"策略","title":"怎么做","text":"读取实时权限，查询在此结束","basis":"inferred","evidence":[]},{"kind":"规则","title":"怎么判断","text":"按企业及成员隔离","basis":"inferred","evidence":[]},{"kind":"规则","title":"信息不足时","text":"失效后重新登录再核对","basis":"inferred","evidence":[]},{"kind":"验收","title":"验收","text":"仅展示获授模型","basis":"inferred","evidence":[]}]},{"id":"step-2","title":"匹配参数","purpose":"读取模型详情，校验输入","input":"提示词、模型和尺寸","output":"有效请求","dependsOn":["step-1"],"items":[{"kind":"策略","title":"怎么做","text":"按 inputSchema 的 anyOf 验证组合","basis":"inferred","evidence":[]},{"kind":"规则","title":"怎么判断","text":"尊重指定模型，多选无默认时询问","basis":"inferred","evidence":[]},{"kind":"规则","title":"信息不足时","text":"参数不支持时说明可用选项，回到本步","basis":"inferred","evidence":[]},{"kind":"验收","title":"验收","text":"不静默降级","basis":"inferred","evidence":[]}]},{"id":"step-3","title":"提交和查单","purpose":"提交一次，跟踪任务","input":"明确生成请求或旧任务号","output":"任务状态和编号","dependsOn":["step-2"],"items":[{"kind":"策略","title":"怎么做","text":"已有任务直接查单，授权生成后按同一请求标识提交","basis":"inferred","evidence":[]},{"kind":"规则","title":"怎么判断","text":"查询不触发消费","basis":"inferred","evidence":[]},{"kind":"规则","title":"信息不足时","text":"结果不明时保留编号，回到查单","basis":"inferred","evidence":[]},{"kind":"验收","title":"验收","text":"可追踪且无重复提交","basis":"inferred","evidence":[]}]},{"id":"step-4","title":"下载成品","purpose":"下载到独立文件","input":"成功任务","output":"文件和摘要","dependsOn":["step-3"],"items":[{"kind":"策略","title":"怎么做","text":"核对大小及 SHA-256","basis":"inferred","evidence":[]},{"kind":"规则","title":"怎么判断","text":"保留已有文件","basis":"inferred","evidence":[]},{"kind":"规则","title":"信息不足时","text":"失败仅重试下载","basis":"inferred","evidence":[]},{"kind":"验收","title":"验收","text":"文件完整可读","basis":"inferred","evidence":[]}]}],"branches":[],"limitations":[],"files":[],"planning":{"language":"zh-CN","labels":{"revision":"方案版本","input":"输入","output":"输出","flow":"业务流程","strategy":"逐步策略","work":"做什么","handoff":"交付给下一步","method":"怎么做","evidence":"依据","decision":"怎么判断","exception":"信息不足时","acceptance":"验收","open":"待确认事项","scope":"实施范围","verification":"验证计划","confirmation":"请确认这一版方案后，再生成 Skill。","delivered":"Skill 使用说明","history":"历史记录","reason":"修改原因","validated":"验收结果","created":"创建","baseline":"补录基线","updated":"修改","template":"模板","skillVersion":"Skill 版本","deliveredFooter":"本页随 Skill 一起交付。"},"evidence":["山海账户与网关实测","网关契约和组合测试","新客户端实测和断线测试","真实图片实测"],"verification":"校验格式与可移植性，检查只读查询、撤权、断线和文件完整性。在隔离环境验证市场安装和工具发现。","history":[{"revision":1,"kind":"created","date":"2026-12-13","change":"山海创作首版，按企业授权执行查询、提交、查单与下载。","reason":"统一媒体工作流。","validation":"macOS 下客户端和工具测试通过，Windows 待验证。","skillVersion":"0.1.0"}],"template":{"name":"skill-flow-explainer","version":"0.1.2","sha256":"7e7b17c3b83dd8c05e9ea1a0bc15f6f4ed427649c1aebd7313862b6d9db7a72f"}}}</script>
+<script>
+const d=JSON.parse(document.getElementById('report-data').textContent),basis={explicit:'文档明确规定',code:'静态代码确认',inferred:'分析归纳',runtime:'运行记录支持'},coverage={full:'已全文阅读',partial:'部分阅读',unread:'未阅读',skipped:'未采集内容'};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function add(p,tag,text,cls){const e=el(tag,text,cls);p.append(e);return e}
+document.title=d.title;const header=document.getElementById('header');add(header,'div','SKILL / WORKFLOW × STRATEGY','eyebrow');add(header,'h1',d.title);add(header,'p',d.summary,'lead');let meta=add(header,'div',undefined,'meta');[d.skill,d.nodes.length+' 个业务节点','源码解读 · 非业务执行'].forEach(x=>add(meta,'span',x,'chip'));add(header,'p',d.scope,'muted');add(header,'details').append(el('summary','源码快照标识'),el('p',d.sourceHash,'evidence-path'));const io=add(header,'div',undefined,'io');for(const [t,v] of [['输入',d.input],['输出',d.output]]){const b=add(io,'div');add(b,'b',t);add(b,'p',v)}
+const flow=document.getElementById('flow');for(const [idx,n] of d.nodes.entries()){const row=add(flow,'section',undefined,'row');row.id=n.id;const b=add(row,'div',undefined,'business');add(b,'div',String(idx+1).padStart(2,'0')+' / 业务节点','number');add(b,'h3',n.title);add(b,'p',n.purpose);for(const [t,v]of[['输入',n.input],['产物',n.output]]){add(b,'label',t);add(b,'p',v)}if(n.dependsOn.length)add(b,'p','承接：'+n.dependsOn.map(id=>d.nodes.find(x=>x.id===id).title).join('、'),'muted');if(idx<d.nodes.length-1)add(b,'div','↓','down');add(row,'div','→','bridge');const right=add(row,'div',undefined,'strategies');for(const i of n.items){const item=add(right,'article',undefined,'item');item.dataset.kind=i.kind;add(item,'span',i.kind,'tag '+i.kind);add(item,'h4',i.title);add(item,'p',i.text);add(item,'span',basis[i.basis],'basis');const detail=add(item,'details');add(detail,'summary','查看源码依据 · '+i.evidence.length+' 处');for(const ev of i.evidence){add(detail,'p',ev.file+' · L'+ev.start+'–'+ev.end,'evidence-path');add(detail,'blockquote',ev.quote)}}add(right,'div','此节点没有符合当前筛选的条目；业务流程保持显示。','empty hidden')}
+const extra=document.getElementById('extra');for(const [title,items,cls]of[['条件分支与返回路径',d.branches,'section'],['覆盖范围与待确认事项',d.limitations,'section notice']]){if(items.length){const s=add(extra,'section',undefined,cls);add(s,'h2',title);items.forEach((x,i)=>add(s,'p',(i+1)+'. '+x))}}const files=add(extra,'details',undefined,'section');add(files,'summary','文件分工与阅读覆盖 · '+d.files.length+' 项');for(const f of d.files){const r=add(files,'div',undefined,'file');add(r,'code',f.path);add(r,'span',' · '+coverage[f.coverage],'basis');add(r,'p',f.role)}
+function filter(){const q=document.getElementById('search').value.toLowerCase(),k=document.getElementById('kind').value;for(const i of document.querySelectorAll('.item'))i.classList.toggle('hidden',!!(k&&i.dataset.kind!==k)||!i.textContent.toLowerCase().includes(q));for(const s of document.querySelectorAll('.strategies'))s.querySelector('.empty').classList.toggle('hidden',!!s.querySelector('.item:not(.hidden)'))}document.getElementById('search').oninput=filter;document.getElementById('kind').onchange=filter;document.getElementById('expand').onclick=()=>document.querySelectorAll('.item details').forEach(x=>x.open=true);document.getElementById('collapse').onclick=()=>document.querySelectorAll('.item details').forEach(x=>x.open=false);
+</script><script>(function planningView(data) {
+  const view = data.planning;
+  const labels = view.labels;
+  const english = view.language !== 'zh-CN';
+  const set = (selector, text, root = document) => {
+    root.querySelector(selector).textContent = text;
+  };
+  document.documentElement.lang = view.language;
+  set('#header .meta .chip:last-child', view.history ? labels.delivered : english ? 'Plan review' : '规划审阅');
+  set('#header .meta .chip:nth-child(2)', data.nodes.length + (english ? ' steps' : ' 个业务步骤'));
+  set('#header details summary', english ? 'Plan content hash' : '方案内容标识');
+  const columns = document.querySelectorAll('.columns span');
+  columns[0].textContent = labels.flow;
+  columns[2].textContent = labels.strategy;
+  const search = document.querySelector('#search');
+  if (english) {
+    search.placeholder = 'Search strategies';
+    search.setAttribute('aria-label', 'Search strategies');
+    const selector = document.querySelector('#kind');
+    selector.setAttribute('aria-label', 'Filter by type');
+    const kinds = {'': 'All content', 策略: 'Strategy', 工具: 'Tool', 规则: 'Rule', 验收: 'Acceptance'};
+    for (const option of selector.options) {
+      option.value = option.value;
+      option.textContent = kinds[option.value];
+    }
+  }
+  set('#expand', english ? 'Expand all evidence' : '展开全部依据');
+  set('#collapse', english ? 'Collapse evidence' : '收起依据');
+  const ioLabels = document.querySelectorAll('#header .io b');
+  ioLabels[0].textContent = labels.input;
+  ioLabels[1].textContent = labels.output;
+  const rows = document.querySelectorAll('#flow .row');
+  for (const [index, row] of rows.entries()) {
+    const business = row.querySelector('.business');
+    const fieldLabels = business.querySelectorAll('label');
+    fieldLabels[0].textContent = labels.input;
+    fieldLabels[1].textContent = labels.handoff;
+    const nodeNumber = String(index + 1).padStart(2, '0');
+    set('.number', nodeNumber + (english ? ' / Step' : ' / 业务步骤'), business);
+    const dependency = business.querySelector('.muted');
+    if (dependency && english) dependency.textContent = 'Follows: ' + data.nodes[index - 1].title;
+    const items = row.querySelectorAll('.item');
+    for (const [itemIndex, item] of items.entries()) {
+      item.querySelector('.basis').remove();
+      const detail = item.querySelector('details');
+      if (itemIndex === 0) {
+        set('summary', labels.evidence, detail);
+        const quote = document.createElement('blockquote');
+        quote.textContent = view.evidence[index];
+        detail.append(quote);
+      } else {
+        detail.remove();
+      }
+      if (english) item.querySelector('.tag').textContent = ['Strategy', 'Rule', 'Rule', 'Acceptance'][itemIndex];
+    }
+    if (english) set('.empty', 'No strategy entries match the current filter.', row);
+  }
+  if (data.limitations.length) set('#extra .notice h2', labels.open);
+  const extra = document.querySelector('#extra');
+  extra.querySelector('details').remove();
+  const verification = document.createElement('section');
+  verification.className = 'section';
+  const heading = document.createElement('h2');
+  heading.textContent = labels.verification;
+  const details = document.createElement('p');
+  details.textContent = view.verification;
+  verification.append(heading, details);
+  extra.append(verification);
+  if (view.history) {
+    const history = document.createElement('section');
+    history.className = 'section';
+    const title = document.createElement('h2');
+    title.textContent = labels.history;
+    history.append(title);
+    for (const entry of [...view.history].reverse()) {
+      const revision = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = labels.revision + ' ' + entry.revision + ' · ' + entry.date + ' · ' +
+        labels[entry.kind] + ' — ' + entry.change;
+      revision.append(summary);
+      for (const [label, text] of [[labels.reason, entry.reason], [labels.validated, entry.validation],
+        [labels.skillVersion, entry.skillVersion]]) {
+        if (!text) continue;
+        const line = document.createElement('p');
+        line.textContent = label + ' — ' + text;
+        revision.append(line);
+      }
+      history.append(revision);
+    }
+    const provenance = document.createElement('p');
+    provenance.className = 'muted evidence-path';
+    provenance.textContent = labels.template + ' — ' + view.template.name + ' ' + view.template.version +
+      ' · SHA-256 ' + view.template.sha256;
+    history.append(provenance);
+    extra.append(history);
+  }
+  set('footer', view.history ? labels.deliveredFooter : labels.confirmation);
+})(d);</script></body></html>

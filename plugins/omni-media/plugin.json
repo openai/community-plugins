@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "omni-media",
+  "version": "0.1.0",
+  "description": "Discover authorized models and create images and videos with an OMNI gateway.",
+  "author": {
+    "name": "Lumyne"
+  },
+  "repository": "https://github.com/lumyne-ai/plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Omni Media · 山海创作",
+        "shortDescription": "使用企业授权模型生成图片与视频，查回任务并下载成品。",
+        "category": "Creativity",
+        "defaultPrompt": [
+          "查看山海创作可用的模型，不生成素材。"
+        ]
+      }
+    }
+  }
+}
