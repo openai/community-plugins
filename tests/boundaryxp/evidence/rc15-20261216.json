@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-16",
+  "plugin": "0.8.0",
+  "product": "B355",
+  "command": "npm run test:boundaryxp",
+  "suites": [
+    {
+      "version": "0.4.0-rc.15",
+      "platform": "win32",
+      "node": "v22.19.0",
+      "model_requests": 0,
+      "original_core_source_in_plugin": false,
+      "tools": 27,
+      "resources": 17,
+      "workbench_http": 200,
+      "nodes": 3,
+      "format_examples": 4,
+      "reconnect_preserved": true,
+      "custom_dictionaries": 2,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "version": "0.4.0-rc.15",
+      "platform": "win32",
+      "node": "v24.19.0",
+      "model_requests": 0,
+      "original_core_source_in_plugin": false,
+      "tools": 27,
+      "resources": 17,
+      "workbench_http": 200,
+      "nodes": 3,
+      "format_examples": 4,
+      "reconnect_preserved": true,
+      "custom_dictionaries": 2,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "version": "0.4.0-rc.15-linux.1",
+      "platform": "linux",
+      "node": "v22.19.0",
+      "model_requests": 0,
+      "original_core_source_in_plugin": false,
+      "tools": 27,
+      "resources": 17,
+      "workbench_http": 200,
+      "nodes": 3,
+      "format_examples": 4,
+      "reconnect_preserved": true,
+      "custom_dictionaries": 2,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "version": "0.4.0-rc.15-linux.1",
+      "platform": "linux",
+      "node": "v24.19.0",
+      "model_requests": 0,
+      "original_core_source_in_plugin": false,
+      "tools": 27,
+      "resources": 17,
+      "workbench_http": 200,
+      "nodes": 3,
+      "format_examples": 4,
+      "reconnect_preserved": true,
+      "custom_dictionaries": 2,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "wrapper_document_case": {
+    "platforms": [
+      "win32",
+      "linux"
+    ],
+    "transport": "stdio",
+    "actual_compiled_packages": true,
+    "model_output": "synthetic regression fixture",
+    "external_model_calls": 0,
+    "steps": 3,
+    "distinct_step_ids": true,
+    "role_body_hashes_verified": true,
+    "batch_substitution": true,
+    "http_mcp_agreement": true,
+    "original_preserved": true
+  },
+  "copy_migration": {
+    "source": "inactive synthetic rc.14 plugin fixture",
+    "platforms": [
+      "win32",
+      "linux"
+    ],
+    "files": 66,
+    "source_unchanged": true,
+    "busy_source_rejected": true,
+    "reconnect_same_target": true,
+    "cross_os_customer_migration_qualified": false
+  },
+  "marketplace_validation": "PASS",
+  "production_lockfile_audit_findings": [
+    0,
+    0
+  ],
+  "initial_failures": [
+    "Windows unit test retained rc.14 integrity expectations. Updated to match the published rc.15 digests and reran the complete suites.",
+    "Windows cold document case exceeded the 240-second connection timeout. An isolated rerun with identical limits passed."
+  ],
+  "core_source_included": false
+}
