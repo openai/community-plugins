@@ -27,8 +27,13 @@ codex plugin marketplace add openai/community-plugins --ref main \
 codex plugin add local-review-workbench@community-plugins
 ```
 
-**Trying an unmerged PR?** Replace `main` with the PR's branch name. The selected
-branch must contain this plugin. Start a new Codex task after installing.
+**Trying an unmerged PR?** Use the PR's head repository as the marketplace source
+and its head branch as `--ref`. For a fork PR, use the contributor's fork instead
+of `openai/community-plugins`. The selected ref must contain this plugin. Review
+the plugin source at that ref before installing, and proceed only if you trust
+it.
+
+Start a new Codex task after installing.
 The skill requires explicit selection. Use the full name below or select
 **Review Local Changes** from the skill picker. If it is missing, check the
 marketplace ref and installation with `codex plugin list` before continuing.
