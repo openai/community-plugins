@@ -115,8 +115,8 @@ separately from current test results.
 1. Review the complete diff, source receipts, media, and test results.
 2. Confirm the GitHub Actions workflows cover the changed package paths and
    that all required test and security checks pass on the changes being merged.
-3. Verify the applicable CLA and obtain approval of the latest changes from a
-   CDE maintainer listed in `CODEOWNERS`. Merge through a pull request under the
+3. Verify the applicable CLA and [code-owner approval](../SECURITY.md#code-owner-approval)
+   on the latest revision. Merge through a pull request under the
    [maintainer policy](maintainer-guide.md). Missing CLA integration or required
    checks block merge until configured and verified. For the one-time CLA setup,
    follow the [reviewed bootstrap sequence](maintainer-guide.md#ci-and-cla-configuration)
