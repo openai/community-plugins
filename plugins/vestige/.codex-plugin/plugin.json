@@ -1,0 +1,39 @@
+{
+  "name": "vestige",
+  "version": "7.2.2",
+  "description": "Deterministic nervous system for AI coding agents written in Rust. Replaces probabilistic guesswork with hard sub-millisecond code rules, signed Strata causal logs, and offline Ed25519 DSSE PR proofs.",
+  "author": {
+    "name": "Sam Valladares",
+    "url": "https://github.com/samvallad33"
+  },
+  "homepage": "https://github.com/samvallad33/vestige",
+  "repository": "https://github.com/samvallad33/vestige",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "vestige",
+    "vestige-mcp",
+    "agent-security",
+    "guardrails",
+    "proof-carrying-pr",
+    "strata"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Vestige",
+    "shortDescription": "Deterministic Rust rules, causal logs, and offline PR proofs.",
+    "longDescription": "Deterministic nervous system for AI coding agents written in Rust. Replaces probabilistic guesswork with hard sub-millisecond code rules across PreToolUse, PostToolUse, and Stop hooks, an append-only signed Strata causal log, and offline Ed25519 in-toto DSSE Proof-Carrying PR attestations. Local-first with zero cloud proxy, zero telemetry, and zero API keys.",
+    "developerName": "Sam Valladares",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/samvallad33/vestige",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $vestige:vestige-guardrails to inspect active Strata invariants and check stop receipts before editing guarded code.",
+      "Use $vestige:vestige-causal-debug to trace this failing test backward to its root-cause commit using causal_walk.",
+      "Use $vestige:vestige-proof-pr to configure offline Ed25519 DSSE PR verification with proof-carrying-pr-action@v1.0.1."
+    ]
+  }
+}
