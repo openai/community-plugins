@@ -13,3 +13,6 @@ __pycache__/
 
 # Local PCBA recordings, installed-client evidence and working data
 work/pcba-engineering/
+
+# OpenPnP generated qualification state stays local.
+/validation/

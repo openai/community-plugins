@@ -59,6 +59,15 @@ To fetch only Autodesk Fusion interoperability, use:
 plugins/autodesk-fusion
 ```
 
+To fetch only the OpenPnP simulator review package, use:
+
+```text
+.agents/plugins
+plugins/openpnp
+```
+
+This package-only fetch requires a separately prepared compatible OpenPnP runtime. Fetch the complete repository (leave sparse paths blank) to use the documented native build scripts and source tests.
+
 To fetch only Siemens NX, use:
 
 ```text
@@ -124,6 +133,7 @@ are picked up.
 | [ReviewOps Auditor + Benchmark](plugins/reviewops-auditor-benchmark/README.md) | Normalize sanitized review-run exports, audit evaluation validity, benchmark lanes, and emit shadow-only guidance offline. | [Guide](plugins/reviewops-auditor-benchmark/README.md)                                                                    |
 | [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
+| [OpenPnP](plugins/openpnp/README.md) | Configure and operate the pinned native pick-and-place simulator with local control and retained recovery history; full-plan and hardware qualification remain open. | [Guide](plugins/openpnp/README.md) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
 | [Siemens NX](plugins/siemens-nx/README.md) | Review an NX part change, compare material and verify fit. Native operations require licensed Windows qualification. | [The 2 mm shift](plugins/siemens-nx/examples/port-shift/README.md) |
 | [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and assemblies, check fit and motion, and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) · [Examples](docs/media/physical-engineering/README.md) |
@@ -170,6 +180,12 @@ independent qualification; installation grants none of these.
 
 ```text
 Use $setup-autodesk-fusion to check the synthetic fixture and explain the available connection modes. Do not connect to Autodesk or change a real model.
+```
+
+OpenPnP requires Node.js 22.19 or newer and a separately built pinned native runtime. It includes 61 tools and 14 skills; no qualified physical-machine profile is included. Start with:
+
+```text
+Use $setup-openpnp to inspect the available simulator profile, runtime binding and qualification limits.
 ```
 
 [Siemens NX](plugins/siemens-nx/README.md) includes a [six-case panel review](plugins/siemens-nx/examples/port-shift/README.md), a standalone STEP checker and a [licensed NXOpen exercise](plugins/siemens-nx/references/nxopen.md#run-the-licensed-test). In a fresh Codex session, try this with Node.js 22.19 or newer.
