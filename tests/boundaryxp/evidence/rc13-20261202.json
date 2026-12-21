@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02",
+  "plugin": "0.6.0",
+  "windows": "0.4.0-rc.13",
+  "linux": "0.4.0-rc.13-linux.1",
+  "tools": 26,
+  "resources": 17,
+  "canonical_suite": {"windows_node22": "9/9 PASS; zero skips", "windows_node24": "9/9 PASS; zero skips", "linux_node22": "9/9 PASS; zero skips", "linux_node24": "9/9 PASS; zero skips"},
+  "marketplace_validation": "PASS",
+  "complete_case": {"windows": "PASS", "linux": "PASS", "mode": "saved current-Codex response replay", "calculations": 4, "invalid": 0, "documents": 2, "original_revision": 7, "recheck_revision": 8, "server_model_requests": 0},
+  "copy_migration": {"windows": "PASS", "linux": "PASS", "source": "synthetic rc12 acceptance store", "source_files": 66, "source_unchanged": true, "copied_records_unchanged": true, "active_source_rejected": true, "reconnect_same_target": true, "general_cross_os_user_migration_qualified": false},
+  "glama_rc13": "OWNER_LOGIN_REQUIRED",
+  "full_unrelated_marketplace_suite": "NOT_RERUN",
+  "core_source_included": false,
+  "existing_installations_changed": false,
+  "accessed_58618": false
+}
