@@ -1,0 +1,30 @@
+{
+  "name": "spanish-top-tech-companies",
+  "version": "0.1.0",
+  "description": "Find tech jobs in Spain and remote positions open to people in Spain. Compare posted pay with reported salaries by role, location and employer. Ofertas de empleo y sueldos en España.",
+  "author": {
+    "name": "Pablo Ugarte",
+    "url": "https://github.com/pugarte7"
+  },
+  "homepage": "https://spanishtoptechcompanies.com/en/",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["jobs", "salaries", "remote", "spain", "empleo", "sueldos", "teletrabajo"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Spanish Top Tech Companies",
+    "shortDescription": "Tech jobs and pay in Spain",
+    "longDescription": "Search openings on employer job boards, compare remote eligibility and published salary ranges, or benchmark an offer against reported annual pay in Spain. No account or API key is required.",
+    "developerName": "Pablo Ugarte",
+    "category": "Productivity",
+    "capabilities": ["Search job postings", "Compare job requirements", "Benchmark salaries"],
+    "websiteURL": "https://spanishtoptechcompanies.com/en/",
+    "privacyPolicyURL": "https://spanishtoptechcompanies.com/en/legal/",
+    "defaultPrompt": [
+      "Busco trabajo de backend en remoto desde España. ¿Qué ofertas publican el sueldo?",
+      "How much do software engineers with six years of experience earn in Madrid?",
+      "Which companies are hiring data engineers in Barcelona?"
+    ]
+  }
+}
