@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Graph · v1.0.9</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--bg:#12161d;--bar:#1b212b;--soft:#8f9db0;--text:#e1e8f2;--line:#2a323f;--blue:#81bcff;--rail:108px}body{margin:0;font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,.line,.top{display:flex;align-items:center;gap:9px}header{padding:12px 14px 8px;flex-wrap:nowrap;white-space:nowrap}h1{flex:none;font-size:16px;margin:0;font-weight:650;color:#edf4ff;letter-spacing:-.4px;display:flex;gap:7px;align-items:center}h1 svg{color:#68b2ff}nav{padding:4px 14px 12px;border-bottom:1px solid var(--line)}button,select,input{font:inherit;border:1px solid #333c4b;border-radius:6px;background:var(--bar);color:var(--text);padding:5px 9px;min-width:0}button,select,summary{cursor:pointer}button:hover,select:hover,summary:hover{background:#283443}button:focus-visible,input:focus,select:focus{outline:1px solid var(--blue)}#repo{font-weight:600;max-width:42%}#branch{max-width:49%;flex:1}#search{flex:1;width:0;background:#10141a}#total{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#reload{margin-left:auto;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;position:relative;color:#b9c8db}
+#reload:hover{color:var(--text)}
+#reload[data-notice]::after{content:"";position:absolute;right:2px;top:2px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+#total,.soft{color:var(--soft)}#list{overflow-anchor:none;overflow:auto;min-height:0;flex:1;position:relative;scrollbar-color:#3b4755 transparent}#rows{position:relative}#graph{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:1}
+.row{height:32px;display:flex;align-items:center;padding:0 14px 0 var(--rail);gap:8px;cursor:pointer;border-bottom:1px solid #242b35}
+.row:hover{background:#1b2330}.row.on{background:#1d3551;box-shadow:inset 3px 0 #6eb9ff}.row.dim{opacity:.25}.info{flex:1;min-width:0;display:flex;align-items:center;gap:12px}.title,.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{flex:1;min-width:40px;font-weight:520;font-size:13px;line-height:22px}.meta{flex:none;max-width:60%;display:flex;gap:7px;align-items:center;height:22px;color:#9aaabd;font-size:11px;overflow:hidden;white-space:nowrap}.hash,code,pre{font:12px ui-monospace,SFMono-Regular,Menlo,monospace}.hash{color:var(--blue)}.chip{border-radius:4px;background:#193a38;color:#79dcc1;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip.current{background:#205187;color:#cdebff}.chip.remote{background:#302847;color:#c8b4fb}.chip.tag{background:#453523;color:#ffca7b}
+#details{border-top:1px solid #43566e;background:#161b23;overflow:auto;max-height:40vh;min-height:123px;resize:vertical}#details[hidden]{display:none}.top{position:sticky;top:0;padding:9px 14px;background:#202837;z-index:2}.top strong{flex:1}#content{padding:10px 15px 16px}.line{flex-wrap:wrap;margin:0 0 7px}.line button{font:12px ui-monospace,Menlo,monospace;padding:2px 5px;color:#a0ccff}.line button.active{background:#284562;border-color:#4993dd}.note{white-space:pre-wrap;font:inherit;margin:6px 0;overflow-wrap:anywhere}details{border-top:1px solid var(--line)}summary{padding:5px 2px;font:12px/1.55 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}.status{color:#83c4ff;padding-right:11px}.status.A{color:#6bdfab}.status.D{color:#ff9e9d}pre{margin:0;overflow:auto;background:#11171f;line-height:1.6}pre span{display:block;min-width:100%;width:max-content;padding:0 8px}.plus{background:#143327;color:#91e1ba}.minus{background:#3a2027;color:#fea7b4}.hunk{color:#88bfff;background:#182c43}footer{background:#1a202a;border-top:1px solid var(--line);padding:5px 14px;font-size:11px;color:#a9b6c7}#stamp{margin-left:auto}.dot{color:#71dab3}#message{padding:17px;font-size:13px}#message:empty{display:none}#close{padding:1px 7px}#count{font-size:12px}.line .hash{font-size:12px}.meta time{flex:none;margin-left:8px}.meta .hash{flex:none}.meta .clip{max-width:120px}.meta .chip{max-width:180px}
+@media(max-width:550px){header,nav{padding-left:9px;padding-right:9px}h1{font-size:14px}#total{display:none}.row{padding-right:9px}.meta{gap:5px}.meta time{display:none}.title{font-size:12px}.chip{max-width:64%}#details{max-height:45vh}.top{padding:8px}.top strong{font-size:12px}.line{gap:6px}#content{padding:9px}#repo{max-width:48%}}
+#working{flex:none;max-height:27vh;overflow:auto;border-bottom:1px solid var(--line);background:#161c25}#working>details{border-top:0}#working summary{padding:5px 14px;font:inherit;color:#b9c8db}#working .working-files{max-height:18vh;overflow:auto;padding:0 9px 6px}#working button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:3px;overflow-wrap:anywhere;padding:4px 10px}#working button:hover,#working button.on{background:#24374e}#working-note{padding:3px 14px;color:var(--soft)}
+</style>
+<header><h1><svg width="19" height="21" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6v10m0-2c0-6 10-2 10-8"/><circle cx="5" cy="4" r="2.3"/><circle cx="5" cy="18" r="2.3"/><circle cx="15" cy="4" r="2.3"/></svg>Git Graph</h1><select id="repo" aria-label="Repository"></select><span id="total"></span><button id="reload" title="Refresh" aria-label="Refresh"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 4M20 4v6h-6"/></svg></button></header>
+<nav><select id="branch" aria-label="Branch"></select><input id="search" type="search" placeholder="Search commits, authors or hashes" aria-label="Search"><button id="next" hidden>Next</button></nav>
+<section id="working" aria-label="Working tree changes"><div id="working-note">Loading working tree…</div><details id="working-staged"><summary>Staged changes</summary><div class="working-files"></div></details><details id="working-unstaged"><summary>Unstaged changes</summary><div class="working-files"></div></details></section>
+<main id="list"><div id="message">Loading Git history…</div><div id="rows"></div></main>
+<section id="details" hidden><div class="top"><button class="hash" id="copy" title="Copy full hash"></button><strong id="headline" class="clip"></strong><button id="close" aria-label="Close details">✕</button></div><div id="content"></div></section>
+<footer><span class="dot">●</span><span class="clip" id="current"></span><span id="stamp"></span><span title="UI version">v1.0.9</span></footer>
+<script>
+const $=id=>document.getElementById(id), colors=['#64b7ff','#df92ff','#69dab5','#ffa75c','#fd7e91','#f4d362','#a6a2ff'];
+const make=(tag,text,cls)=>{let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+let repo=window.gitGraphRead?'':new URLSearchParams(location.search).get('repo')||'',data=null,byId=new Map(),refs=new Map(),shown=[],selected,focusIndex=0,hits=[],seq=0,activeParent;
+let branch='HEAD',query='',epoch=0,pageBusy=false,statusBusy=false,cursor=null,hasMore=false,layout=[],lanes=[],nextColor=0,maxLane=1,searchTimer,framePending=false,liveMetadata=null;
+let working=null,workingSeq=0,workingSelection=null,workingRefreshing=false;
+const ROW=32,OVERSCAN=5;
+// A scroll position can change when the scrollbar range grows. Only a bounded
+// demand captured from input may page; rendering never extends that demand.
+let demandEnd=0,scrollAnchor=0,growth=null,pointerY=null,touchY=null;
+function restoreGrowthPosition(){
+ const list=$('list'),max=Math.max(0,list.scrollHeight-viewport());
+ if(growth&&Math.abs(list.scrollTop-growth.ratio*max)<=2&&list.scrollTop>growth.top){list.scrollTop=growth.top;return true}
+ return false;
+}
+function wantMore(delta=0){
+ restoreGrowthPosition();
+ const list=$('list'),max=Math.max(0,list.scrollHeight-viewport());
+ demandEnd=Math.max(demandEnd,Math.min(max,list.scrollTop+Math.max(0,delta))+viewport()+ROW*3);
+ scheduleScroll();
+}
+function scheduleScroll(){if(!framePending){framePending=true;requestAnimationFrame(()=>{
+ framePending=false;render();if(demandEnd>=shown.length*ROW)page();
+})}}
+function scrolled(e){
+ const corrected=restoreGrowthPosition(),list=$('list'),top=list.scrollTop,max=Math.max(0,list.scrollHeight-viewport());
+ // Native accessibility/scrollbar scrolling can arrive without wheel events.
+ // Ignore a range-growth correction that preserves the previous thumb ratio.
+ const pinned=corrected||(growth&&(Math.abs(top-growth.ratio*max)<=2||Math.abs(top-growth.top)<=2));
+ if(!pinned)growth=null;
+ if(e.isTrusted&&top>scrollAnchor&&!pinned)wantMore();
+ const moved=top!==scrollAnchor;scrollAnchor=top;if(moved&&!corrected)scheduleScroll();
+}
+const short=id=>id.slice(0,8);
+async function read(api,params={}){if(window.gitGraphRead)return await window.gitGraphRead(api,{repo,...params});let r=await fetch('/'+api+'?'+new URLSearchParams({repo,...params}),{cache:'no-store'});let d=await r.json();if(!r.ok)throw Error(d.error||'Unable to read commits. Refresh and try again.');return d}
+function chip([id,kind,label]){let head=kind==='heads'&&label===data.current;let e=make('span',(head?'HEAD · ':kind==='tags'?'tag · ':'')+label,'chip '+(head?'current':kind==='remotes'?'remote':kind==='tags'?'tag':''));e.title=e.textContent;return e}
+function day(d){return d.slice(0,10)}
+function viewport(){return $('list').clientHeight||640}
+function pageSize(){return Math.max(12,Math.min(100,Math.ceil(viewport()/ROW)+OVERSCAN*2))}
+function jump(id){let i=shown.findIndex(r=>r[0]===id);if(i<0)return false;let top=i*ROW,list=$('list');if(top<list.scrollTop)list.scrollTop=top;else if(top+ROW>list.scrollTop+viewport())list.scrollTop=top+ROW-viewport();render();return true}
+function metadata(d){
+ data={...data,...d,rows:shown};repo=d.repo;
+ refs=new Map();for(let t of d.refs){if(!refs.has(t[0]))refs.set(t[0],[]);refs.get(t[0]).push(t)}
+ $('repo').replaceChildren(...d.repos.map(x=>new Option(x,x)));$('repo').value=repo;
+ $('branch').replaceChildren(new Option('Current branch · '+d.current,'HEAD'),new Option('All branches','ALL'));
+ for(let [id,kind,label] of [...d.refs].sort((a,b)=>a[1].localeCompare(b[1])||a[2].localeCompare(b[2])))$('branch').add(new Option((kind==='tags'?'Tag · ':'')+label,kind+'/'+label));
+ $('branch').value=branch;
+ if($('branch').selectedIndex<0){$('branch').add(new Option('Deleted · '+branch,branch));$('branch').value=branch}
+ $('current').textContent=d.current+'  ·  '+short(d.head);
+ $('stamp').textContent='Local read-only  ·  '+new Date().toLocaleTimeString('en-US',{hour12:false});
+ document.title='Git Graph · '+repo;
+ if(selected&&$('detail-refs'))$('detail-refs').replaceChildren(...(refs.get(selected)||[]).map(chip));
+}
+function appendLayout(rows){
+ const x=i=>18+i*15;
+ const lane=id=>({id,c:colors[nextColor++%colors.length]});
+ for(let [id,ps] of rows){let i=lanes.findIndex(l=>l.id===id);if(i<0){i=lanes.length;lanes.push(lane(id))}
+ const here=lanes[i],after=lanes.slice();after.splice(i,1);
+ for(let [z,p] of ps.entries())if(!after.some(l=>l.id===p))after.splice(Math.min(i+z,after.length),0,z?lane(p):{id:p,c:here.c});
+ const edges=[];lanes.forEach((l,j)=>{if(j!==i)edges.push([j,after.findIndex(o=>o.id===l.id),l.c])});ps.forEach((p,z)=>{let dest=after.findIndex(l=>l.id===p);edges.push([i,dest,z?after[dest].c:here.c])});
+ layout.push({i,c:here.c,edges});maxLane=Math.max(maxLane,lanes.length,after.length);lanes=after;
+ }
+}
+function emptyGraph(){
+ clearWorking();closeDetails();data=null;shown=[];byId=new Map();refs=new Map();layout=[];lanes=[];maxLane=1;liveMetadata=null;hasMore=false;cursor=null;
+ $('repo').replaceChildren();$('branch').replaceChildren(new Option('Current branch','HEAD'),new Option('All branches','ALL'));$('current').textContent='';render();
+}
+function refreshNotice(message=''){
+ const button=$('reload');
+ button.toggleAttribute('data-notice',!!message);
+ button.title=message?'Refresh — '+message:'Refresh';
+ if(message)$('stamp').textContent=message;
+}
+async function load(preserve=false){
+ refreshNotice();
+ const token=++epoch,oldScroll=$('list').scrollTop;
+ pageBusy=false;statusBusy=false;cursor=null;hasMore=false;liveMetadata=null;demandEnd=0;scrollAnchor=0;growth=null;
+ if(working&&working.repo!==repo)clearWorking();
+ if(!preserve){closeDetails();$('list').scrollTop=0;shown=[];byId=new Map();layout=[];lanes=[];nextColor=0;maxLane=1;render()}
+ $('message').textContent='Loading Git history…';
+ await page(true,token,preserve?oldScroll:null);
+}
+async function page(first=false,token=epoch,restore=null){
+ if(pageBusy||(!first&&!hasMore))return;pageBusy=true;
+ const requestBranch=branch,requestQuery=query,limit=pageSize();
+ try{let d=await read('history',{branch:requestBranch,query:requestQuery,limit,...(!first?{cursor}:{})});if(token!==epoch)return;
+ if(!Array.isArray(d.rows)||d.rows.length>limit||typeof d.snapshot!=='string'||!d.snapshot||typeof d.hasMore!=='boolean'||(d.hasMore?typeof d.nextCursor!=='string'||!d.nextCursor||!d.rows.length:d.nextCursor!==null))throw Error('The Git Graph service is incompatible with this paginated view. Restart the plugin and reopen the panel.');
+ const list=$('list'),oldMax=Math.max(0,list.scrollHeight-viewport());
+ growth={ratio:oldMax?list.scrollTop/oldMax:0,top:list.scrollTop};
+ if(!first&&d.snapshot!==data.snapshot)throw Error('History snapshot expired');
+ if(first){if(data&&d.repo!==data.repo)closeDetails();branch=d.branch||branch;query=d.query??query;shown=[];byId=new Map();layout=[];lanes=[];nextColor=0;maxLane=1}
+ appendLayout(d.rows);shown.push(...d.rows);for(let r of d.rows)byId.set(r[0],r);
+ metadata(!first&&liveMetadata?{...d,...liveMetadata,selectionVersion:data.selectionVersion}:d);cursor=d.nextCursor;hasMore=d.hasMore;
+ $('message').textContent=shown.length?'':query?'No matches in the full history of the selected branch.':'This branch has no commits yet.';
+ render();if(first&&(!working||working.repo!==repo||restore!==null))void refreshWorking(token);
+ if(restore!==null){$('list').scrollTop=Math.min(restore,Math.max(0,shown.length*ROW-viewport()));render()}
+ }catch(e){if(token===epoch){$('message').textContent=e.message+'. Click Refresh to reload.';if(!first){hasMore=false;refreshNotice('Snapshot expired')}else emptyGraph()}}
+ finally{if(token===epoch)pageBusy=false}
+}
+async function poll(){
+ if(statusBusy||pageBusy||searchTimer)return;const token=epoch;statusBusy=true;
+ try{let d=await read('status',{branch:data?branch:'HEAD'});if(token!==epoch)return;liveMetadata=d;
+ if(data&&d.repo===repo&&d.workingVersion!==working?.workingVersion)await refreshWorking(token);if(token!==epoch)return;
+ if(!data||d.repo!==repo){repo=d.repo;branch=d.branch||'HEAD';query='';$('search').value='';closeDetails();await load()}else if(d.selectionMissing){let frozen=data.selectionVersion;metadata(d);data.selectionVersion=frozen;refreshNotice('Branch deleted · Select another branch');render()}else if(d.selectionVersion!==data.selectionVersion){if($('list').scrollTop>0||selected){let frozen=data.selectionVersion;metadata(d);data.selectionVersion=frozen;refreshNotice('Branch updated');render()}else await load(true)}else if(d.version!==data.version){metadata(d);render()}
+ }catch(e){if(token===epoch){
+ if(/No Git repository found|No repository configured|not.*repository|repository root|directory does not exist/i.test(e.message)){emptyGraph();$('message').textContent=e.message;}
+ else if(/Selected branch or tag/.test(e.message)){refreshNotice('Branch unavailable · Select another branch');}
+ else {$('stamp').textContent='Update failed · '+e.message;if(!data)$('message').textContent=e.message;}
+ }}
+ finally{if(token===epoch)statusBusy=false}
+}
+function render(){
+ const list=$('list'),first=Math.max(0,Math.floor(list.scrollTop/ROW)-OVERSCAN),last=Math.min(shown.length,Math.ceil((list.scrollTop+viewport())/ROW)+OVERSCAN);
+ $('rows').style.height=shown.length*ROW+'px';
+ const total=$('total'),count=shown.length;
+ total.textContent=count+(hasMore?'+':'')+' '+(query?(count===1&&!hasMore?'match':'matches'):(count===1&&!hasMore?'commit':'commits'));
+ total.title=hasMore?'Scroll to load more':'';
+ $('next').hidden=true;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='graph';svg.style.top=Math.max(0,first-1)*ROW+'px';
+ let paths='',circles='',fragment=document.createDocumentFragment(),origin=Math.max(0,first-1)*ROW;
+ const x=i=>18+i*15;
+ if(!query)for(let n=Math.max(0,first-1);n<last;n++){
+ let [id,ps]=shown[n],l=layout[n],y=n*ROW+ROW/2-origin;
+ for(let [a,b,c] of l.edges)paths+='<path fill="none" d="M'+x(a)+' '+y+' C'+x(a)+' '+(y+ROW/2)+' '+x(b)+' '+(y+ROW/2)+' '+x(b)+' '+(y+ROW)+'" stroke="'+c+'" stroke-width="2.1"/>';
+ circles+='<circle cx="'+x(l.i)+'" cy="'+y+'" r="'+(id===data.head?6:ps.length>1?5:4)+'" fill="'+(ps.length>1?'#111822':l.c)+'" stroke="'+l.c+'" stroke-width="2.1"/>';
+ }
+ for(let n=first;n<last;n++){
+ let [id,ps,author,date,title]=shown[n];let row=make('div',undefined,'row'+(selected===id?' on':''));row.id='r'+id;row.style.cssText='position:absolute;left:0;right:0;top:'+n*ROW+'px';row.tabIndex=0;row.setAttribute('role','button');row.onclick=()=>toggleCommit(id);row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCommit(id)}};
+ let box=make('div',undefined,'info'),label=make('div',title||'(Untitled)','title'),meta=make('div',undefined,'meta');label.title=title;meta.append(make('span',short(id),'hash'));
+ let tags=refs.get(id)||[];if(tags.length){meta.append(chip(tags[0]));if(tags.length>1){let more=make('span','+'+(tags.length-1));more.title=tags.slice(1).map(t=>t[2]).join('\n');meta.append(more)}}
+ meta.append(make('span',author,'clip'),make('time',day(date)));box.append(label,meta);row.append(box);fragment.append(row)
+ }
+ let w=query?18:x(maxLane)+6;document.documentElement.style.setProperty('--rail',w+'px');svg.setAttribute('width',w);svg.setAttribute('height',(last-Math.max(0,first-1))*ROW+ROW);svg.innerHTML=paths+circles;
+ const focused=document.activeElement?.id;$('rows').replaceChildren(svg,fragment);if(focused?.startsWith('r'))$(focused)?.focus({preventScroll:true});scrollAnchor=list.scrollTop;
+}
+async function locateParent(id){
+ if(jump(id)){details(id);return}
+ let note=$('parent-location');if(!note){note=make('div',undefined,'soft');note.id='parent-location';$('content').append(note)}
+ if(query){note.textContent='The parent commit is outside the search results. Clear the search to locate it.';return}
+ if(!hasMore){note.textContent='The parent commit is outside the selected branch history.';return}
+ note.textContent='Loading the next page to locate the parent commit…';await page();
+ if(jump(id)){details(id);return}note.textContent=hasMore?'The parent commit is not loaded yet. Click Locate again to load the next page.':'The parent commit is outside the selected branch history.';
+}
+function toggleCommit(id){if(selected===id&&!$('details').hidden)closeDetails();else details(id)}
+function closeDetails(){seq++;workingSelection=null;document.querySelectorAll('#working button.on').forEach(e=>e.classList.remove('on'));if(selected)$('r'+selected)?.classList.remove('on');selected=null;$('details').hidden=true}
+async function details(id,parent){
+ let r=byId.get(id);if(!r)return;const request=++seq;
+ workingSelection=null;document.querySelectorAll('#working button.on').forEach(e=>e.classList.remove('on'));
+ if(selected)$('r'+selected)?.classList.remove('on');selected=id;
+ $('r'+id)?.classList.add('on');$('details').hidden=false;let body=$('content');body.replaceChildren();$('details').scrollTop=0;
+ $('headline').textContent=r[4];$('headline').title=r[4];$('copy').textContent=short(id);$('copy').onclick=async()=>{await navigator.clipboard.writeText(id);$('copy').textContent='Copied';setTimeout(()=>{if(selected===id)$('copy').textContent=short(id)},1100)};
+ body.append(make('div',r[4],'note'),make('div',r[2]+' · '+r[3].replace('T',' ').slice(0,19),'soft'));
+ let labels=make('div',undefined,'line');labels.id='detail-refs';for(let t of refs.get(id)||[])labels.append(chip(t));body.append(labels);
+ let base=parent||r[1][0]||'';activeParent=base;
+ if(r[1].length){let line=make('div',undefined,'line');line.append(make('span','Compare parent','soft'));for(let p of r[1]){let btn=make('button',short(p),p===base?'active':'');btn.title=byId.get(p)?.[4]||p;btn.onclick=()=>details(id,p);line.append(btn)}let go=make('button','Locate ↗');go.onclick=()=>locateParent(base);line.append(go);body.append(line)}
+ jump(id);let progress=make('div','Loading changes…','soft');body.append(progress);
+ try{let res=await read('files',{id,parent:base});if(request!==seq)return;progress.remove();
+ if(res.body)body.append(make('div',res.body,'note'));
+ body.append(make('p',res.files.length+' changed files','soft'));
+ res.files.forEach(([status,...paths],index)=>{let file=make('details'),summary=make('summary');summary.append(make('span',status,'status '+status[0]),document.createTextNode(paths.join(' → ')));file.append(summary);
+ file.ontoggle=async()=>{if(!file.open||file.children.length>1)return;let pre=make('pre','Loading…');file.append(pre);try{let d=await read('patch',{id,parent:base,file:index});if(request!==seq)return;pre.replaceChildren();for(let l of d.patch.split('\n'))pre.append(make('span',l||' ',l.startsWith('+')?'plus':l.startsWith('-')?'minus':l.startsWith('@@')?'hunk':''));if(d.truncated)pre.append(make('span','Content truncated','soft'))}catch(e){if(request===seq)pre.textContent=e.message}};
+ body.append(file)})
+ }catch(e){if(request===seq)progress.textContent=e.message}
+}
+
+const workingLabels={staged:'Staged changes',unstaged:'Unstaged changes'};
+function clearWorking(){workingSeq++;working=null;workingRefreshing=false;if(workingSelection)closeDetails();for(let group of ['staged','unstaged']){let el=$('working-'+group);el.open=false;el.querySelector('summary').textContent=workingLabels[group];el.querySelector('.working-files').replaceChildren()}$('working-note').textContent='Loading working tree…'}
+function renderWorkingGroup(group){
+ const el=$('working-'+group),files=working?.[group]||[];
+ el.querySelector('summary').textContent=workingLabels[group]+' · '+files.length+' files';
+ const body=el.querySelector('.working-files');body.replaceChildren();if(!el.open)return;
+ if(!files.length){body.append(make('div','No changes','soft'));return}
+ for(let f of files){let button=make('button');button.dataset.group=group;button.dataset.file=f.id;button.classList.toggle('on',workingSelection?.group===group&&workingSelection?.file===f.id);button.append(make('span',f.status,'status '+f.status[0]),document.createTextNode(f.paths.join(' → ')+(f.untracked?' · Untracked':'')));button.onclick=()=>{if(workingSelection?.group===group&&workingSelection?.file===f.id&&!$('details').hidden)closeDetails();else workingDetails(group,f.id)};body.append(button)}
+}
+async function refreshWorking(token=epoch){
+ if(working&&working.repo!==repo)clearWorking();
+ const request=++workingSeq,requestRepo=repo;workingRefreshing=true;document.querySelectorAll('#working button').forEach(e=>e.disabled=true);
+ // Invalidate an open patch immediately; the previous bytes no longer describe
+ // the current index/worktree. Keep the selected path visible for manual reload.
+ if(workingSelection){seq++;$('content').replaceChildren(make('div','Working tree changed. Click the file again to read the latest diff.','soft'));workingSelection=null;document.querySelectorAll('#working button.on').forEach(e=>e.classList.remove('on'))}
+ try{const d=await read('working');if(request!==workingSeq||requestRepo!==repo)return;
+ if(!d||!Array.isArray(d.staged)||!Array.isArray(d.unstaged)||typeof d.workingVersion!=='string')throw Error('Working tree API unavailable. Restart the plugin.');
+ if(d.repo!==repo)throw Error('Repository changed. Refresh to reload.');working=d;workingRefreshing=false;$('working-note').textContent='Local read-only · Includes untracked files';for(let group of ['staged','unstaged'])renderWorkingGroup(group);
+ }catch(e){if(request===workingSeq&&requestRepo===repo){workingRefreshing=false;$('working-note').textContent='Unable to read working tree · '+e.message;for(let group of ['staged','unstaged'])renderWorkingGroup(group)}}
+}
+async function workingDetails(group,file){
+ const f=working?.[group]?.find(x=>x.id===file);if(!f||workingRefreshing)return;closeDetails();const request=++seq,requestRepo=repo,version=working.workingVersion;
+ workingSelection={group,file};selected=null;for(let g of ['staged','unstaged'])renderWorkingGroup(g);
+ $('details').hidden=false;$('details').scrollTop=0;$('headline').textContent=f.paths.join(' → ');$('headline').title=$('headline').textContent;$('copy').textContent=workingLabels[group];$('copy').onclick=null;
+ const body=$('content'),comparison=group==='staged'?'HEAD → Index':'Index → Working tree';body.replaceChildren(make('div',comparison+' · '+(f.untracked?'Untracked file (compared with an empty file)':f.paths.join(' → ')),'soft'));const pre=make('pre','Loading…');body.append(pre);
+ try{const d=await read('working_patch',{group,file,workingVersion:version});if(request!==seq||requestRepo!==repo||version!==working?.workingVersion)return;
+ if(d.workingVersion!==version)throw Error('Working tree changed. Click the file again to read the latest diff');
+ pre.replaceChildren();for(let l of d.patch.split('\n'))pre.append(make('span',l||' ',l.startsWith('+')?'plus':l.startsWith('-')?'minus':l.startsWith('@@')?'hunk':''));if(d.binary)pre.append(make('span','Binary file','soft'));if(d.truncated)pre.append(make('span','Content truncated','soft'));if(!d.patch&&!d.binary)pre.append(make('span','No text diff','soft'));
+ }catch(e){if(request===seq&&requestRepo===repo){pre.textContent=e.message+'. Click the file again to read the latest diff.';workingSelection=null}}
+}
+for(let group of ['staged','unstaged'])$('working-'+group).ontoggle=()=>renderWorkingGroup(group);
+
+$('branch').onchange=()=>{clearTimeout(searchTimer);searchTimer=null;branch=$('branch').value;query=$('search').value.trim();load()};
+$('repo').onchange=()=>{clearTimeout(searchTimer);searchTimer=null;repo=$('repo').value;branch='HEAD';query='';$('search').value='';if(!window.gitGraphRead)history.replaceState(null,'','/?repo='+encodeURIComponent(repo));load()};
+$('reload').onclick=()=>{clearTimeout(searchTimer);searchTimer=null;query=$('search').value.trim();load(true)};$('close').onclick=closeDetails;
+$('search').oninput=()=>{clearTimeout(searchTimer);++epoch;pageBusy=false;statusBusy=false;hasMore=false;searchTimer=setTimeout(()=>{searchTimer=null;query=$('search').value.trim();load()},250)};
+$('search').placeholder='Search full history of selected branch';
+$('list').onscroll=scrolled;
+$('list').addEventListener('wheel',e=>{if(e.deltaY>0)wantMore(e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?viewport():1))},{passive:true});
+$('list').addEventListener('pointerdown',e=>{const box=$('list').getBoundingClientRect();pointerY=e.clientX>=box.right-20?e.clientY:null},{passive:true});
+window.addEventListener('pointermove',e=>{if(pointerY===null)return;const delta=e.clientY-pointerY;pointerY=e.clientY;if(delta>0)wantMore(delta*Math.max(1,$('list').scrollHeight/viewport()))},{passive:true});
+window.addEventListener('pointerup',()=>{pointerY=null});
+$('list').addEventListener('touchstart',e=>{touchY=e.touches[0]?.clientY??null},{passive:true});
+$('list').addEventListener('touchmove',e=>{let y=e.touches[0]?.clientY;if(touchY!==null&&y<touchY)wantMore(touchY-y);touchY=y??null},{passive:true});
+$('list').addEventListener('touchend',()=>{touchY=null});
+$('list').addEventListener('keydown',e=>{if(['PageDown','End',' '].includes(e.key))wantMore(viewport())});
+window.addEventListener('resize',render);
+document.onkeydown=e=>{if(e.key==='Escape')closeDetails();if(e.target===$('search')){if(e.key==='Enter'){clearTimeout(searchTimer);searchTimer=null;query=$('search').value.trim();load()}return}if(e.key==='/'){e.preventDefault();$('search').focus()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(['SELECT','INPUT','BUTTON','SUMMARY'].includes(e.target.tagName))return;e.preventDefault();let active=document.activeElement?.id?.slice(1),i=shown.findIndex(r=>r[0]===(active||selected));i=Math.max(0,Math.min(shown.length-1,i+(e.key==='ArrowDown'?1:-1)));if(shown[i]){jump(shown[i][0]);$('r'+shown[i][0])?.focus({preventScroll:true})}if(i>=shown.length-2)page()}};
+load();
+setInterval(()=>{if(!document.hidden)poll()},5000);
+window.addEventListener('focus',()=>poll());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+</script></html>
