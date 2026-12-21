@@ -15,7 +15,7 @@ Open a fresh session. Start with a public query that needs no personal data.
 
 > Busco trabajo de backend en remoto desde España. ¿Qué ofertas indican el salario?
 
-The agent should use `find_jobs`, flag location constraints and distinguish published pay from salary reports. Openings change daily. Zero matches is a valid result. If your client renders MCP Apps, you can review job cards in the conversation. Other clients can show links grouped by employer.
+The agent should use `find_jobs`, flag location constraints and distinguish published pay from salary reports. Openings change daily. Zero matches is a valid result. If your client renders MCP Apps, you can review job cards in the conversation. When inline cards are unavailable, a single link can open the same matches on the web.
 
 > What is the median annual base salary of a software engineer in Madrid with six years of experience?
 
