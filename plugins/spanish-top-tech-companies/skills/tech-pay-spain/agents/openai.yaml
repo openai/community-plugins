@@ -1,6 +1,0 @@
-interface:
-  display_name: "Spanish Top Tech Companies"
-  short_description: "Compare job openings and salaries in Spain"
-  default_prompt: "Use $spanish-top-tech-companies:tech-pay-spain to compare remote backend jobs open to Spain and flag advertised salary ranges."
-policy:
-  allow_implicit_invocation: true

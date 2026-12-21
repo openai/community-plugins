@@ -8,8 +8,8 @@ const folder = new URL("plugins/" + name + "/", root);
 const read = (file, base = folder) => readFileSync(new URL(file, base), "utf8");
 const manifest = JSON.parse(read(".codex-plugin/plugin.json"));
 const catalog = JSON.parse(read(".agents/plugins/marketplace.json", root));
-const skill = read("skills/tech-pay-spain/SKILL.md");
-const ui = read("skills/tech-pay-spain/agents/openai.yaml");
+const skill = read("skills/find-tech-jobs-and-salaries-in-spain/SKILL.md");
+const ui = read("skills/find-tech-jobs-and-salaries-in-spain/agents/openai.yaml");
 
 test("the public catalog resolves the installable skill and its master suite", () => {
   const entries = catalog.plugins.filter(entry => entry.name === name);
@@ -26,6 +26,9 @@ test("the public catalog resolves the installable skill and its master suite", (
 });
 
 test("discovery covers job and salary questions in both languages and scopes out unrelated work", () => {
+  // Codex can see only a skill's name and path before loading its description.
+  const slug = skill.match(/^name: (.+)$/m)?.[1];
+  assert.match(slug, /jobs.*salaries.*spain/);
   const description = skill.match(/^description: (.+)$/m)?.[1];
   for (const text of [manifest.description, description]) {
     assert.match(text, /jobs in Spain/i);
@@ -37,7 +40,7 @@ test("discovery covers job and salary questions in both languages and scopes out
   assert.match(description, /coding tasks/);
   assert.match(description, /other countries/);
   assert.match(ui, /allow_implicit_invocation: true$/m);
-  assert.ok(ui.includes("$" + name + ":tech-pay-spain"));
+  assert.ok(ui.includes("$" + name + ":" + slug));
 });
 
 test("the package has no executable, hook, file link or bundled job data", () => {
@@ -53,7 +56,7 @@ test("the package has no executable, hook, file link or bundled job data", () =>
   collect(folder);
   assert.deepEqual(files.sort(), [
     ".codex-plugin/plugin.json", ".mcp.json", "LICENSE", "README.md",
-    "skills/tech-pay-spain/SKILL.md", "skills/tech-pay-spain/agents/openai.yaml",
+    "skills/find-tech-jobs-and-salaries-in-spain/SKILL.md", "skills/find-tech-jobs-and-salaries-in-spain/agents/openai.yaml",
   ]);
   assert.equal(manifest.hooks, undefined);
   assert.equal(manifest.apps, undefined);

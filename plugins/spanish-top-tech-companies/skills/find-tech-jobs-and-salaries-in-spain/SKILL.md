@@ -1,5 +1,5 @@
 ---
-name: tech-pay-spain
+name: find-tech-jobs-and-salaries-in-spain
 description: Find tech jobs in Spain or remote roles open to Spain and compare pay by role, employer and region. Busca ofertas de empleo en España, trabajo remoto desde España y datos de sueldos o salarios. Skip generic coding tasks, CV rewrites and requests limited to other countries.
 ---
 
