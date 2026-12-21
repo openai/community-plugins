@@ -19,8 +19,8 @@ test('catalog, manifest and locked compiled release agree', async () => {
   const pkg = lock.packages['node_modules/boundaryxp-mcp'];
   assert.equal(pkg.version, spec.version);
   assert.deepEqual(pkg.os, [platform]);
-  if (platform === 'win32') assert.equal(pkg.integrity, 'sha512-HRm73v7ZBaouK3gM28IcIxZ4aZTwBieAULrML2BfeqmnBYzO8EzOVIplY7mngfh5BKVNWj5kvH/CZU7lLs1qMQ==');
-  if (platform === 'linux') assert.equal(pkg.integrity, 'sha512-kGX75ItryCVcLOElH3hScqZcM8Z1lM8OHrRIWIIj0VMoK2qCeWkMLyGNGyoGemqHE1LXsyXymlE45bnht/wS7g==');
+  if (platform === 'win32') assert.equal(pkg.integrity, 'sha512-k5DJRmptPiNdCsHTmxcUh/c8jmAhwJvYord753iuJgJHhwKYinyBascB1bn/5j4I7ZM4rVjeDccEJhqaoax0ag==');
+  if (platform === 'linux') assert.equal(pkg.integrity, 'sha512-KWp/kGZF9MvVMlpXEU65OGxwiJtydts/PvMo3jF6fO5NAD4+W8Icmj5Qkl/pzj0igkDleEk8ya2TbuoncLPBBQ==');
   assert.equal((await read(`${spec.directory}/package.json`)).dependencies['boundaryxp-mcp'], spec.version);
   for (const item of Object.values(lock.packages)) {
     if (item.resolved) { assert.equal(new URL(item.resolved).hostname, 'registry.npmjs.org'); assert.match(item.integrity, /^sha512-/); }

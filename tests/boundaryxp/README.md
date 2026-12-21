@@ -1,5 +1,11 @@
 # BoundaryXP plugin checks
 
+## rc.18 / B361 — December 21, 2026
+
+Plugin **0.9.0** pins Windows x64 **0.4.0-rc.18** and Linux x64 glibc **0.4.0-rc.18-linux.1**. On each platform, Node 22.19 and 24.19 passed all nine checks in `npm run test:boundaryxp` with zero skips. These include a clean install, stdio calls, dictionary imports and reconnect. Marketplace validation passed. Both production lockfile audits reported zero findings.
+
+Additional isolated Windows checks used synthetic fixtures. The launcher refused to copy active rc.15 data, then copied inactive data while preserving the original. A taskbook run with synthetic model output checked repeated DEV steps, batch substitution and original document retention. No customer data was used.
+
 ## rc.15 / B355 — December 16, 2026
 
 Plugin **0.8.0** pins published Windows x64 **0.4.0-rc.15** and Linux x64 **0.4.0-rc.15-linux.1**. Each Node 22.19 and 24.19 run of `npm run test:boundaryxp` passed 9/9 on both platforms with zero skips. Both runtime lockfile audits reported zero findings. `npm run validate:marketplace` passed.
