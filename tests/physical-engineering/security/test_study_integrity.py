@@ -16,7 +16,7 @@ class StudyIntegrity(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / 'study'
-        engineering.initialize(self.root)
+        engineering.initialize(self.root, profile='drone-module')
 
     def tearDown(self):
         self.temp.cleanup()
@@ -90,11 +90,11 @@ class StudyIntegrity(unittest.TestCase):
         with mock.patch.dict('sys.modules', {'cad_backend': types.SimpleNamespace(run_cad=timeout)}):
             stages = []
             with self.assertRaises(engineering.Refused):
-                engineering.run_checks(Path('/unused'), self.root / '.cad', run, stages)
+                engineering.run_checks(Path('/unused'), self.root / '.cad', run, stages, profile='drone-module')
             self.assertEqual(stages, [{'returncode': 124, 'stderr': 'timed out'}])
         with mock.patch.dict('sys.modules', {'cad_backend': types.SimpleNamespace(run_cad=mock.Mock())}):
             with self.assertRaises(engineering.Refused):
-                engineering.run_checks(Path('/unused'), self.root / '.cad', run)
+                engineering.run_checks(Path('/unused'), self.root / '.cad', run, profile='drone-module')
 
     def test_reproduced_revision_advances_without_collision(self):
         state = json.loads((self.root / 'study.json').read_text())

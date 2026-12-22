@@ -1,0 +1,8 @@
+# Require a current approval. Keep this roster aligned with CODEOWNERS.
+[block(require-head-approval)]
+/ @tonyloehr @harshpatel-oai @sagar-vemuri-oai @talaniz-oai @rachita-droid @ness-oai
+
+# Keep human approval mandatory until owner-only enforcement is verified.
+# See docs/maintainer-guide.md before activating any candidate paths.
+[tempest::evaluate-only]
+/

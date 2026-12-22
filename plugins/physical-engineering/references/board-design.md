@@ -27,8 +27,13 @@ local sources. It cannot freeze global libraries or repair broken references.
 
 ## Check a saved revision
 
+The examples use an assembly recipe named `design/`. Run both commands in
+the same shell from its parent directory. For a board on its own, substitute
+your project and output paths. Native checks and exports work without the CAD runtime.
+
 ```sh
-python3 "$PE_PLUGIN/scripts/board.py" verify design/boards/control/project/control.kicad_pro checks/rev-b
+project=design/boards/control/project/control.kicad_pro
+python3.14 "$PE_PLUGIN/scripts/board.py" verify "$project" checks/rev-b
 ```
 
 Choose a fresh destination outside the native project. Read the JSON summary,
@@ -43,7 +48,7 @@ Never remove a rule or mark a pin unused just to get a clean result.
 ## Export one consistent set
 
 ```sh
-python3 "$PE_PLUGIN/scripts/board.py" export design/boards/control/project/control.kicad_pro design/boards/control/export --step
+python3.14 "$PE_PLUGIN/scripts/board.py" export "$project" design/boards/control/export --step
 ```
 
 Export repeats the checks. It records commands and hashes, checks the plotted
@@ -51,14 +56,31 @@ layer inventory and withholds manufacturing files if the run fails.
 
 | Output | Review before using it |
 | --- | --- |
-| `fabrication.zip`, `gerbers/`, `drill/` | Inspect every copper layer, outline, masks, silkscreen, paste and metric drill registration in a Gerber viewer. The exporter expects a Gerber job file and drilled board. |
+| `fabrication.zip`, `gerbers/`, `drill/` | Inspect every copper layer, outline, masks, silkscreen, paste and metric drill registration in a Gerber viewer. Review paste openings for unpopulated positions separately. The exporter expects a Gerber job file and drilled board. |
 | `bom.csv` | One row per included reference. Set `--bom-fields Reference,Value,Footprint,Manufacturer,MPN,Datasheet` to the actual field names. Check blank values and excluded parts. |
 | `placements.csv` | Check both sides, pin one, rotation, millimeters and drill/place origin. Bottom X retains the KiCad convention. Confirm supplier-specific rotations and fiducials. |
 | Optional `board.step` | Uses the same origin, cuts via holes and omits parts marked do-not-populate. Check `step.log`, missing or substituted packages, heights, connectors and real overhangs against the placement list. |
 
 An electrically clean report covers the saved rules. It leaves power integrity,
 timing, thermal performance, firmware, model completeness and hardware tests
-open. Record those separately. Use the populated export for the [fit check](fit.md)
-and the exact saved revision for [purchasing and quote review](procurement.md).
-If you convert supplier files, retain both versions and check each transformation.
-No command here uploads a project, requests a quote or places an order.
+open. Record those separately. No command here uploads a project, requests a
+quote or places an order.
+
+## Follow the same board into the enclosure and BOM
+
+The exporter checks the CSV structure and the STEP file markers. A successful
+export can still omit a package model or leave its part number blank.
+
+1. Match the fitted references in `bom.csv` to `placements.csv` and any hand
+   placements. Compare the [STEP inventory](fit.md#inspect-each-export) and
+   `step.log` with that list. Some solids carry footprint names. Use position
+   and orientation to identify repeated packages. Flag uncertain matches.
+2. Measure `design/boards/control/export/board.step` against the enclosure.
+   Locate the board by its drill/place origin and mounting datums. Record the
+   transform. Include mating plugs and cable space when they affect the limit.
+3. For repeated checks, use `boards/control/export/board.step` in the recipe's
+   [fit check](fit.md#keep-the-requirement-in-the-handoff). Link the project
+   and `boards/control/export/manifest.json` in the [purchasing breakdown](procurement.md#bind-a-request-to-a-saved-kicad-export).
+   Keep supplier annotations outside the original export.
+
+[Build Pip’s two boards](pip/README.md). Trace the gyro connection on the routed controller, check its pin map against firmware and bring both populated boards into CAD. Check the insertion path and a full propeller turn.

@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "units": "mm",
+  "minimum_mm": 0.5,
+  "geometry": {
+    "frame": "Right handed. +X right, +Y into panel, +Z up. Exports are already placed.",
+    "panel_size_xyz_mm": [
+      48,
+      2,
+      20
+    ],
+    "panel_corner_radius_mm": 3,
+    "mounting_holes_xz_mm": [
+      [
+        -19,
+        0
+      ],
+      [
+        19,
+        0
+      ]
+    ],
+    "through_diameter_mm": 3.2,
+    "counterbore_diameter_mm": 5.6,
+    "counterbore_depth_mm": 0.6,
+    "datum_xz_mm": [
+      -12,
+      6
+    ],
+    "datum_diameter_mm": 2,
+    "aperture_height_mm": 8,
+    "connector_section_xz_mm": [
+      10,
+      4
+    ],
+    "connector_y_mm": [
+      -1.8,
+      12
+    ],
+    "pcb_size_xyz_mm": [
+      36,
+      24,
+      1.6
+    ],
+    "pcb_mounts_xy_mm": [
+      [
+        -15,
+        9
+      ],
+      [
+        -15,
+        27
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        27
+      ]
+    ],
+    "pcb_diameter_mm": 2.4
+  },
+  "provenance": {
+    "source": "Original synthetic enclosure and populated PCB. Nominal geometry only.",
+    "generator": "tests/siemens-nx/geometry/generate.py",
+    "build123d": "0.13.0",
+    "occt": "8.0.1.1",
+    "checker": "Physical Engineering inspect-step and assembly-fit geometry engine",
+    "checker_sha256": "cbb4edb3d90e8586a7e371450cd4a2360ad94830f78965c5c83dab4cb695f10b",
+    "native_nx": false
+  },
+  "files": {
+    "step/panel-a.step": {
+      "sha256": "6a39e898ef9493e4f22dbe881fb14574e0d2d54391c1f7df6c39d29267cc85a7",
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -24.0,
+          -0.0,
+          -10.0
+        ],
+        [
+          24.0,
+          2.0,
+          10.0
+        ]
+      ],
+      "volume_mm3": 1638.190443
+    },
+    "step/panel-b.step": {
+      "sha256": "34f3626c85ae7b223c143a1c215c06339f1a7590007071929a29d6b92a54b0ff",
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -24.0,
+          -0.0,
+          -10.0
+        ],
+        [
+          24.0,
+          2.0,
+          10.0
+        ]
+      ],
+      "volume_mm3": 1638.190443
+    },
+    "step/panel-wide.step": {
+      "sha256": "f1310bf9afa6825b21c438b1de99c992704822e7e5f358d81a64c4e4ac8fc500",
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -24.0,
+          -0.0,
+          -10.0
+        ],
+        [
+          24.0,
+          2.0,
+          10.0
+        ]
+      ],
+      "volume_mm3": 1590.190443
+    },
+    "step/panel-limit.step": {
+      "sha256": "b95ad76a973a32d79997c9e6079367ded2b270cd70d6be99287c5b96fdc94100",
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -24.0,
+          -0.0,
+          -10.0
+        ],
+        [
+          24.0,
+          2.0,
+          10.0
+        ]
+      ],
+      "volume_mm3": 1638.190443
+    },
+    "step/panel-contact.step": {
+      "sha256": "9650e6121ff7cd35ac184ea47e7b32277850835bc100cbc9d39d1237e8156963",
+      "solid_count": 1,
+      "bounds_mm": [
+        [
+          -24.0,
+          -0.0,
+          -10.0
+        ],
+        [
+          24.0,
+          2.0,
+          10.0
+        ]
+      ],
+      "volume_mm3": 1638.190443
+    },
+    "step/board-a.step": {
+      "sha256": "142408987ac2d10021387468160fd5bd33d9ef13028cb22efd2a5bb2d9c59540",
+      "solid_count": 17,
+      "bounds_mm": [
+        [
+          -18.0,
+          -1.8,
+          -3.6
+        ],
+        [
+          18.0,
+          30.0,
+          2.0
+        ]
+      ],
+      "volume_mm3": 1971.203078
+    },
+    "step/board-b.step": {
+      "sha256": "101974b42a5bb339c5ffc8324ed634e122a28df53c1332c35555c9673b5ae311",
+      "solid_count": 17,
+      "bounds_mm": [
+        [
+          -18.0,
+          -1.8,
+          -3.6
+        ],
+        [
+          18.0,
+          30.0,
+          2.0
+        ]
+      ],
+      "volume_mm3": 1971.203078
+    }
+  },
+  "cases": [
+    {
+      "id": "baseline",
+      "panel": "step/panel-a.step",
+      "board": "step/board-a.step",
+      "opening_width_mm": 13,
+      "opening_x_mm": 0,
+      "connector_x_mm": 0,
+      "signed_margin_mm": 1.5,
+      "measured_mm": 1.5,
+      "status": "pass",
+      "overlap_count": 0,
+      "overlap_mm3": 0,
+      "closest_mm": [
+        [
+          -6.5,
+          0.0,
+          -2.0
+        ],
+        [
+          -5.0,
+          0.0,
+          -2.0
+        ]
+      ],
+      "limiting_pair": [
+        "fixed",
+        "moving/J1[1]"
+      ]
+    },
+    {
+      "id": "shifted",
+      "panel": "step/panel-a.step",
+      "board": "step/board-b.step",
+      "opening_width_mm": 13,
+      "opening_x_mm": 0,
+      "connector_x_mm": 2,
+      "signed_margin_mm": -0.5,
+      "measured_mm": 0.0,
+      "status": "fail",
+      "overlap_count": 1,
+      "overlap_mm3": 4.0,
+      "closest_mm": [
+        [
+          6.5,
+          0.0,
+          2.0
+        ],
+        [
+          6.5,
+          0.0,
+          2.0
+        ]
+      ],
+      "limiting_pair": [
+        "fixed",
+        "moving/J1[1]"
+      ]
+    },
+    {
+      "id": "corrected",
+      "panel": "step/panel-b.step",
+      "board": "step/board-b.step",
+      "opening_width_mm": 13,
+      "opening_x_mm": 2,
+      "connector_x_mm": 2,
+      "signed_margin_mm": 1.5,
+      "measured_mm": 1.5,
+      "status": "pass",
+      "overlap_count": 0,
+      "overlap_mm3": 0,
+      "closest_mm": [
+        [
+          -4.5,
+          0.0,
+          -2.0
+        ],
+        [
+          -3.0,
+          0.0,
+          -2.0
+        ]
+      ],
+      "limiting_pair": [
+        "fixed",
+        "moving/J1[1]"
+      ]
+    },
+    {
+      "id": "wide",
+      "panel": "step/panel-wide.step",
+      "board": "step/board-b.step",
+      "opening_width_mm": 16,
+      "opening_x_mm": 0,
+      "connector_x_mm": 2,
+      "signed_margin_mm": 1.0,
+      "measured_mm": 1.0,
+      "status": "pass",
+      "overlap_count": 0,
+      "overlap_mm3": 0,
+      "closest_mm": [
+        [
+          8.0,
+          0.0,
+          2.0
+        ],
+        [
+          7.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "limiting_pair": [
+        "fixed",
+        "moving/J1[1]"
+      ]
+    },
+    {
+      "id": "limit",
+      "panel": "step/panel-limit.step",
+      "board": "step/board-b.step",
+      "opening_width_mm": 13,
+      "opening_x_mm": 1,
+      "connector_x_mm": 2,
+      "signed_margin_mm": 0.5,
+      "measured_mm": 0.5,
+      "status": "pass",
+      "overlap_count": 0,
+      "overlap_mm3": 0,
+      "closest_mm": [
+        [
+          7.5,
+          0.0,
+          2.0
+        ],
+        [
+          7.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "limiting_pair": [
+        "fixed",
+        "moving/J1[1]"
+      ]
+    },
+    {
+      "id": "contact",
+      "panel": "step/panel-contact.step",
+      "board": "step/board-b.step",
+      "opening_width_mm": 13,
+      "opening_x_mm": 0.5,
+      "connector_x_mm": 2,
+      "signed_margin_mm": 0.0,
+      "measured_mm": 0.0,
+      "status": "fail",
+      "overlap_count": 0,
+      "overlap_mm3": 0,
+      "closest_mm": [
+        [
+          7.0,
+          0.0,
+          2.0
+        ],
+        [
+          7.0,
+          0.0,
+          2.0
+        ]
+      ],
+      "limiting_pair": [
+        "fixed",
+        "moving/J1[1]"
+      ]
+    }
+  ]
+}

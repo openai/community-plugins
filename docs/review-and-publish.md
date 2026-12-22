@@ -92,24 +92,31 @@ licensed acceptance scenarios and independent engineering/security review need
 their own evidence. Do not enable real-provider managed writes or the disabled
 Automation recipe just to make a setup or test result appear complete.
 
+## Siemens NX verification
+
+Run `npm run test:siemens-nx` from the repository root. The [test guide](../tests/siemens-nx/README.md) covers package installation, protocol tests, the six solid checks, the Physical Engineering exchange and licensed qualification. The single Siemens NX job runs the suite sequentially on Node 22.19.0, 24 and 26. Keep the native provider labeled experimental until an interactive Windows NX 2512 run on the packaged build has passed. A skipped native test supplies no evidence of NX compatibility.
+
 ## Physical Engineering verification
 
-Run `npm run test:physical-engineering` with the pinned Python runtime. The
-single master covers the standalone package, both study profiles, real CAD
-readback, source rebuilds, security failures and companion presentation tests.
-The [release review](physical-engineering-release.md) describes the custom-part
-contract, optional drone demo and qualification boundaries. Review the committed
-[media and provenance](media/physical-engineering/README.md) separately from the
-new profile's automated evidence. A facilitator recording is not a prerequisite
-for using the plugin on another project.
+Use the [release review](physical-engineering-release.md) and
+[test setup](../tests/physical-engineering/README.md) to run
+`npm run test:physical-engineering`. Verify the installed skills, a measurement
+across exported models, a changed analysis input and a delivery rebuilt from
+its own source. Report native KiCad coverage and skipped cases explicitly.
+
+Check each integration claim against the [tool guide](../plugins/physical-engineering/references/tool-exchange.md).
+Reading a STEP export establishes file compatibility. Live editor operations,
+solver results and PLM writes need separate evidence. Review any distributed
+[recordings and their source revisions](media/physical-engineering/README.md)
+separately from current test results.
 
 ## Publish checklist
 
 1. Review the complete diff, source receipts, media, and test results.
 2. Confirm the GitHub Actions workflows cover the changed package paths and
    that all required test and security checks pass on the changes being merged.
-3. Verify the applicable CLA and obtain approval of the latest changes from a
-   CDE maintainer listed in `CODEOWNERS`. Merge through a pull request under the
+3. Verify the applicable CLA and [code-owner approval](../SECURITY.md#code-owner-approval)
+   on the latest revision. Merge through a pull request under the
    [maintainer policy](maintainer-guide.md). Missing CLA integration or required
    checks block merge until configured and verified. For the one-time CLA setup,
    follow the [reviewed bootstrap sequence](maintainer-guide.md#ci-and-cla-configuration)
@@ -117,12 +124,12 @@ for using the plugin on another project.
 4. From a clean checkout of `main`, install the GitHub-backed marketplace:
 
    ```sh
-   codex plugin marketplace add tonyloehr/community-plugins --ref main
+   codex plugin marketplace add openai/community-plugins --ref main
    codex plugin add grafana-observability@community-plugins
    ```
 
-5. Start a new Codex task and run the plugin's setup skill before sharing the
-   release.
+5. Start a new Codex task and follow the installed plugin’s first-run guide
+   before sharing the release.
 
 Publishing here and inclusion in OpenAI's official Plugins Directory are
 separate reviews. This checklist does not replace required release approvals.

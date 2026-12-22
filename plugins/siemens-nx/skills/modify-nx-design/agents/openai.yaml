@@ -1,0 +1,6 @@
+interface:
+  display_name: "Modify an NX Design"
+  short_description: "Preview one expression change on a new part"
+  default_prompt: "Use $modify-nx-design to plan a 2 mm cutout shift on a copy. Keep the mounts and datum fixed. Stop before applying it."
+policy:
+  allow_implicit_invocation: false

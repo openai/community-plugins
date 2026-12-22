@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1060" height="416" viewBox="0 0 1060 416" role="img" aria-labelledby="title desc">
+  <title id="title">Will the power plug reach J1?</title>
+  <desc id="desc">Section along the two pins. Raising the cover clears the bare pins by 0.865 mm but blocks insertion. A cutout at the original height leaves 0.55 mm on each side of the assumed plug path, including alignment allowance.</desc>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#fbd6c6"/>
+      <path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#b33713" stroke-width="2"/>
+    </pattern>
+    <!-- Section at X = 3. Scale 16 px/mm. Y = 8.73 at x = 245. Z = 0 at y = 304. -->
+    <g id="header">
+      <rect x="105.32" y="279.84" width="224" height="24.16" fill="#11675d"/>
+      <rect x="204.36" y="237.84" width="81.28" height="40.64" fill="#233849"/>
+      <g fill="#eba841" stroke="#77521a" stroke-width="1">
+        <path id="pin" d="M219.56 144.4l2.56 -2.56h5.12l2.56 2.56v179.52l-2.56 2.56h-5.12l-2.56 -2.56Z"/>
+        <use xlink:href="#pin" x="40.64"/>
+      </g>
+      <path d="M186.6 81V237.84H303.4V81" stroke="#246896" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+      <path d="M245 83v16m-6 -7l6 7 6 -7" fill="none" stroke="#246896" stroke-width="2.5"/>
+      <text x="117" y="298" fill="#fff" font-size="16">PCB</text>
+      <path d="M285.64 256H331" stroke="#526778"/>
+      <text x="340" y="262">J1</text>
+    </g>
+  </defs>
+  <rect width="1060" height="416" rx="12" fill="#f6f9fb"/>
+  <path d="M530 21V387" stroke="#cad7df"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#142c3d">
+    <g transform="translate(20 0)">
+      <text x="12" y="39" font-size="25" font-weight="bold">Raise the cover</text>
+      <text x="12" y="66">The pins clear. The plug cannot reach them.</text>
+      <rect x="186.6" y="81" width="116.8" height="156.84" fill="#d7eafb"/>
+      <use xlink:href="#header"/>
+      <rect x="41.32" y="112" width="352" height="16" fill="#8498a7" stroke="#526778"/>
+      <rect x="186.6" y="112" width="116.8" height="16" fill="url(#hatch)" stroke="#ab3712"/>
+      <path d="M290 120l32 52h15" fill="none" stroke="#ab3712" stroke-width="1.6"/>
+      <text x="342" y="179" fill="#a82e0f">Blocked</text>
+      <path d="M202 128H141M215 141.84H141M149 107v17m0 22v30" fill="none" stroke="#314c60"/>
+      <path d="M145 121h8l-4 7ZM145 148.84h8l-4 -7Z" fill="#314c60"/>
+      <text x="47" y="196" font-weight="bold">0.865 mm</text>
+      <text x="47" y="218">to pin tip</text>
+      <text x="12" y="365" font-size="21" font-weight="bold" fill="#a82e0f">Fail</text>
+      <text x="64" y="365">The cover crosses the insertion path.</text>
+    </g>
+    <g transform="translate(550 0)">
+      <text x="12" y="39" font-size="25" font-weight="bold">Open a port above J1</text>
+      <text x="12" y="66">Keep the original height. Allow for misalignment.</text>
+      <rect x="186.6" y="81" width="116.8" height="156.84" fill="#d7eafb"/>
+      <use xlink:href="#header"/>
+      <path d="M41.32 120H177.8V136H41.32ZM312.2 120H393.32V136H312.2Z" fill="#8498a7" stroke="#526778"/>
+      <path d="M177.8 136v32M186.6 136v32M129 158h42m22 0h15" stroke="#086050" fill="none"/>
+      <path d="M170 154v8l7.8 -4ZM194.4 154v8l-7.8 -4Z" fill="#086050"/>
+      <text x="43" y="181" font-weight="bold" fill="#086050">0.55 mm</text>
+      <text x="43" y="203">each side</text>
+      <path d="M303.4 191H331" stroke="#246896"/>
+      <text x="340" y="185" fill="#175685">Plug path</text>
+      <text x="340" y="207" fill="#175685">with allowance</text>
+      <text x="12" y="365" font-size="21" font-weight="bold" fill="#086050">Pass</text>
+      <text x="75" y="365">0.05 mm above the required clearance.</text>
+    </g>
+    <text x="32" y="398" font-size="15" fill="#425c70">Section through both pins. The blue region reserves space for straight insertion. Confirm its dimensions against the selected plug.</text>
+  </g>
+</svg>

@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 from urllib.parse import unquote
 
+from assembly_catalog.board_guide import board_guide
 from cad_backend import environment, executable, runtime_versions
 from engineering import (PACKAGE, Refused, digest, hashes, read_json, relative,
                          verify_hashes, write_json)
@@ -16,12 +17,12 @@ from engineering import (PACKAGE, Refused, digest, hashes, read_json, relative,
 
 RECEIPT = 'manifest.json'
 REQUIRED = {'assembly.step', 'assembly.glb', 'preview.png', 'viewer.html', 'bom.csv',
-            'bom.xlsx', 'boards.md', 'measurements.json', 'rebuild.sh', 'README.md',
+            'bom.xlsx', 'measurements.json', 'rebuild.sh', 'README.md',
             'source/design/assembly.json'}
 SCRIPTS = ('engineering.py', 'cad_backend.py', 'assembly.py', 'verify_assembly.py', 'verify_geometry.py',
-           'compare_assembly.py', 'assembly_fit.py', 'board.py', 'circuit.py',
+           'compare_assembly.py', 'assembly_fit.py', 'board.py', 'circuit.py', 'exchange.py',
            'rebuild_assembly.sh', 'requirements.txt')
-RECIPE_FILES = ('assembly.json', 'handoff.md', 'boards.md', 'catalog/parts.csv')
+RECIPE_FILES = ('assembly.json', 'handoff.md', 'catalog/parts.csv')
 GENERATED = {RECEIPT, 'boards', 'boards.md', 'bom.csv', 'bom.xlsx', 'viewer.html', 'procurement',
              'preview.png', 'measurements.json', 'README.md', 'rebuild.sh'}
 
@@ -39,6 +40,18 @@ def configuration(recipe):
     if method == 'whoop-65' and config['inspection'].get('fits', []) != []:
         raise Refused('The whoop-65 inspector does not support inspection.fits. '
                       'Use assembly-fit separately or define the checks in a declared assembly recipe.')
+    # Earlier versions ignored inputs/. Upgrading must never silently add
+    # private working files to a previously shareable handoff.
+    inputs = relative(recipe, 'inputs')
+    include = config.get('include_inputs', False)
+    if type(include) is not bool:
+        raise Refused('include_inputs must be a boolean')
+    if inputs.exists() and not include:
+        raise Refused('Review inputs/ and set "include_inputs": true in assembly.json to deliver its contents, '
+                      'or move private files outside the recipe.')
+    if include and not inputs.is_dir():
+        raise Refused('Expected a directory for assembly inputs')
+    board_guide(recipe, config)
     return config
 
 
@@ -51,11 +64,34 @@ def copy_sources(source, destination):
         shutil.copyfile(source / name, dest)
 
 
+def copy_inputs(source, destination):
+    """Carry selected external files without following links or bundling hidden project state."""
+    for path in source.iterdir():
+        target = destination / path.name
+        if path.is_symlink():
+            raise Refused(f'Symlink in assembly inputs: {path.name}')
+        if (path.name == '.DS_Store' and path.is_file()) or (path.name == '__pycache__' and path.is_dir()):
+            continue
+        if path.name == '__pycache__' or path.name.startswith('.') or '\\' in path.name:
+            raise Refused(f'Remove hidden or nonportable paths from assembly inputs: {path.name}')
+        if path.is_dir():
+            copy_inputs(path, target)
+        elif path.is_file():
+            destination.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
+        else:
+            raise Refused(f'Expected a regular file in assembly inputs: {path.name}')
+
+
 def copy_recipe(recipe, destination):
+    config = configuration(recipe)
     for name in RECIPE_FILES:
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(relative(recipe, name), target)
+    guide = relative(recipe, 'boards.md')
+    if guide.exists():
+        shutil.copyfile(guide, destination / 'boards.md')
     if not relative(recipe, 'geometry/build.py').is_file():
         raise Refused('The recipe requires geometry/build.py')
     procurement = relative(recipe, 'catalog/procurement.json')
@@ -64,6 +100,10 @@ def copy_recipe(recipe, destination):
     copy_sources(recipe / 'geometry', destination / 'geometry')
     if (recipe / 'boards').exists():
         copy_sources(relative(recipe, 'boards'), destination / 'boards')
+    if config.get('include_inputs'):
+        copy_inputs(relative(recipe, 'inputs'), destination / 'inputs')
+        if not (destination / 'inputs').is_dir():
+            raise Refused('No deliverable files in inputs/')
 
 
 def initialize(template, output):
@@ -112,6 +152,8 @@ def unmanaged_sidecars(root, managed, *, workbook=False):
 
 
 def inspect_receipt(output):
+    from exchange import check_records
+
     receipt = read_json(relative(output, RECEIPT))
     if (receipt.get('schema') != 2 or receipt.get('status') != 'pass'
             or not REQUIRED.issubset(receipt.get('sha256', {}))):
@@ -120,8 +162,12 @@ def inspect_receipt(output):
     # Validate every managed artifact even if a sidecar happens to share its name.
     sidecars = unmanaged_sidecars(output, receipt['sha256'], workbook=True)
     verify_hashes(output, receipt['sha256'], exact=True, exclude=sidecars | {RECEIPT})
-    if configuration(output / 'source/design')['id'] != receipt.get('design'):
+    recipe = output / 'source/design'
+    if configuration(recipe)['id'] != receipt.get('design'):
         raise Refused('The manifest and recipe refer to different designs')
+    records = [record['id'] for record in check_records(recipe)]
+    if receipt.get('exchange_records', []) != records:
+        raise Refused('The manifest and recipe refer to different exchange records')
     return receipt
 
 
@@ -138,6 +184,8 @@ def check_delivery_links(output):
     with (output / 'bom.csv').open(encoding='utf-8', newline='') as stream:
         links = [row['Source'] for row in csv.DictReader(stream)]
     for name in ('README.md', 'boards.md'):
+        if name == 'boards.md' and not (output / name).exists():
+            continue
         links.extend(re.findall(r'\[[^\]]*\]\(([^)]+)\)', (output / name).read_text()))
     for link in links:
         target = unquote(link.split('#', 1)[0].strip('<>'))
@@ -173,7 +221,7 @@ def matches_measurements(fresh, saved, method):
 
 
 def verify(output, runtime):
-    inspect_receipt(output)
+    receipt = inspect_receipt(output)
     runtime_versions(runtime)
     recipe = output / 'source/design'
     method = configuration(recipe)['inspection'].get('method', 'declared')
@@ -185,12 +233,25 @@ def verify(output, runtime):
         if not matches_measurements(fresh, check_report(output / 'measurements.json'), method):
             raise Refused('New measured result differs from the delivered report')
         check_delivery_links(output)
-    return {'status': 'pass', 'handoff': str(output), 'checks': len(fresh['checks'])}
+    return {'status': 'pass', 'handoff': str(output), 'checks': len(fresh['checks']),
+            'exchange_records': receipt.get('exchange_records', [])}
 
 
 def check_destination(output):
     if output.is_symlink() or (output.exists() and (not output.is_dir() or any(output.iterdir()))):
         raise Refused('Choose a new or empty output directory. The existing handoff is preserved.')
+
+
+def inspect_step(path, runtime):
+    if not path.is_file():
+        raise Refused(f'Expected a STEP file: {path}')
+    runtime_versions(runtime)
+    # Keep CAD kernel diagnostics out of the CLI's JSON stream.
+    with tempfile.TemporaryDirectory(prefix='inspect-step-') as tmp:
+        stage = Path(tmp)
+        run_stage(runtime, PACKAGE / 'scripts/assembly_fit.py', stage, environment(stage / 'state'),
+                  '--inspect-step', path)
+        return read_json(stage / 'inventory.json')
 
 
 def fit(fixed, moving, output, runtime, settings):
@@ -203,9 +264,20 @@ def fit(fixed, moving, output, runtime, settings):
         stage.mkdir()
         config = Path(tmp) / 'settings.json'
         write_json(config, settings)
+        # Import and hash private copies. An editor can swap an export during
+        # the kernel read and restore it before a final checksum comparison.
+        sources = {'fixed': fixed, 'moving': moving}
+        copies = {}
+        for role, source in sources.items():
+            folder = Path(tmp) / role
+            folder.mkdir()
+            copies[role] = shutil.copyfile(source, folder / source.name)
         run_stage(runtime, PACKAGE / 'scripts/assembly_fit.py', stage, environment(Path(tmp) / 'state'),
-                  fixed, moving, config)
+                  copies['fixed'], copies['moving'], config)
         report = read_json(stage / 'fit.json')
+        for role, source in sources.items():
+            if digest(source) != report['inputs'][role]['sha256']:
+                raise Refused(f'{role} STEP input changed during measurement. Rerun with the current exports.')
         check_destination(output)
         stage.rename(output)
     return {**report['summary'], 'report': str(output / 'fit.json'), 'preview': str(output / 'fit.step')}
@@ -255,10 +327,13 @@ def compare(baseline, rebuilt, runtime, env):
     return {'status': 'pass', 'baseline_manifest_sha256': digest(baseline / RECEIPT),
             'step_comparison': step_comparison,
             'compared': ['exported geometry checks', 'print meshes', 'colored assembly', 'interactive viewer',
-                         'rendered preview', 'BOM workbook and CSV', 'board reference', 'editable source']}
+                         'rendered preview', 'BOM workbook and CSV',
+                         *(['board reference'] if 'boards.md' in expected else []), 'editable source']}
 
 
 def build(recipe, output, runtime, baseline=None):
+    from exchange import check_records
+
     if output.is_relative_to(PACKAGE) or output.is_relative_to(recipe) or (baseline and output.is_relative_to(baseline)):
         raise Refused('Choose an output directory outside the plugin, recipe and baseline')
     config = configuration(recipe)
@@ -275,9 +350,23 @@ def build(recipe, output, runtime, baseline=None):
         src = stage / 'source/design'
         scripts = stage / 'source/scripts'
         env = environment(Path(tmp) / 'state')
+        # Reject stale results and missing dependencies in the portable copy
+        # before executing project code. Check again after generation below.
+        if configuration(src) != config:
+            raise Refused('Assembly configuration changed while copying the recipe')
+        if (recipe / 'inputs/records').exists() and not (src / 'inputs/records').is_dir():
+            raise Refused('No deliverable exchange records in inputs/records/')
+        check_records(src)
+        # Preserve supplied files exactly, even if the generator uses them.
+        inputs = hashes(src / 'inputs')
+        guide = board_guide(src, config)
+        guide_hash = digest(guide) if guide else None
         # A complete recipe can generate several intermediate solids and run
         # its own engineering checks before handing back the final geometry.
         run_stage(runtime, src / 'geometry/build.py', stage, env, minutes=20)
+        guide = board_guide(src, config)
+        if (digest(guide) if guide else None) != guide_hash:
+            raise Refused('boards.md changed during the build')
         for name in sorted(GENERATED):
             target = stage / name
             if target.is_symlink() or target.exists():
@@ -291,11 +380,18 @@ def build(recipe, output, runtime, baseline=None):
         shutil.copyfile(src / 'handoff.md', stage / 'README.md')
         shutil.copyfile(scripts / 'rebuild_assembly.sh', stage / 'rebuild.sh')
         check_delivery_links(stage)
+        records = [record['id'] for record in check_records(src)]
         files = hashes(stage)
+        delivered = {name.removeprefix('source/design/inputs/'): value for name, value in files.items()
+                     if name.startswith('source/design/inputs/')}
+        if delivered != inputs:
+            raise Refused('Assembly inputs changed during the build. Write generated results outside inputs/.')
         missing = REQUIRED.difference(files)
         if missing:
             raise Refused('Missing handoff files: ' + ', '.join(sorted(missing)))
         receipt = {'design': config['id'], 'schema': 2, 'status': 'pass', 'runtime': versions, 'sha256': files}
+        if records:
+            receipt['exchange_records'] = records
         if baseline:
             receipt['reproduction'] = compare(baseline, stage, runtime, env)
             if receipt['reproduction']['baseline_manifest_sha256'] != baseline_digest:
@@ -306,5 +402,6 @@ def build(recipe, output, runtime, baseline=None):
         check_destination(output)
         stage.rename(output)
     return {'status': 'pass', 'design': config['id'], 'handoff': str(output), 'checks': len(checks),
+            'exchange_records': records,
             'viewer': str(output / 'viewer.html'), 'bom': str(output / 'bom.xlsx'),
             **({'reproduction': receipt['reproduction']} if baseline else {})}

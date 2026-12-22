@@ -88,8 +88,9 @@ function start() {
     gl.uniformMatrix3fv(view,false,[cy,-sy*sp,sy*cp,0,cp,sp,-sy,-cy*sp,cy*cp]);
     const framing=Math.min(0.72,0.76*w/h)*zoom;
     gl.uniform2f(scale,framing*h/w,framing);
+    const only=mode==='focus'?asset.focus:asset.views[mode].group;
     for(const group of asset.groups){
-      if(mode==='focus' && group.name!==asset.focus) continue;
+      if(only && group.name!==only) continue;
       const center=asset.views[mode].center;
       const separation=mode==='exploded'?group.explode:0;
       gl.uniform3f(offset,-center[0],separation-center[1],-center[2]);
@@ -97,10 +98,18 @@ function start() {
     }
   }
   function setView(name){
-    mode=name;yaw=-2.64;pitch=name==='underside'?-0.69:0.58;
+    mode=name;yaw=asset.camera?.yaw ?? -2.64;
+    pitch=name==='underside'?-0.69:(asset.camera?.pitch ?? 0.58);
+    yaw=asset.views[name].yaw ?? yaw;pitch=asset.views[name].pitch ?? pitch;
     zoom=asset.views[name].zoom;
     document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
     draw();
+  }
+  for(const [name,v] of Object.entries(asset.views)){
+    if(!v.group)continue;
+    const button=document.createElement('button');
+    button.dataset.view=name;button.textContent=v.label;
+    document.querySelector('[data-view=underside]').before(button);
   }
   document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
   const pointers=new Map();

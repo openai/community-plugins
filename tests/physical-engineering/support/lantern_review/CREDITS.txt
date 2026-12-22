@@ -1,0 +1,17 @@
+Lantern 65 · Licenses and credits
+
+The three aero_frame.py revisions come from the Lantern 65 design kit.
+Aircraft/source/LICENSE contains the Apache 2.0 terms for the frame scripts.
+Aircraft/source/THIRD_PARTY_NOTICES.md preserves the kit's original credits,
+including the MIT notice for Text-to-CAD. The full kit also describes tools
+and runtime dependencies that this smaller download omits.
+
+Flight-controller/licenses/README.md identifies the KiCad library material
+and explains how the sensor model was drawn. The KiCad library terms and
+model credits are in the following files.
+
+    Flight-controller/licenses/kicad-library-exception.txt
+    Flight-controller/licenses/kicad-packages-3d.txt
+
+The JLCPCB cart screenshot records the November 2026 quote. Supplier names,
+marks and third-party materials remain with their respective owners.

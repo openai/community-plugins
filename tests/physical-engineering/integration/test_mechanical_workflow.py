@@ -44,7 +44,7 @@ class MechanicalWorkflow(unittest.TestCase):
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
                 return json.loads(result.stdout or result.stderr)
 
-            call('init', study, '--profile', 'mechanical-part', '--requirements', requirement_file,
+            call('init', study, '--requirements', requirement_file,
                  '--name', 'Instrument mounting part')
             baseline = call('build', study)
             self.assertEqual(baseline['status'], 'pass', baseline)

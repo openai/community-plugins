@@ -22,7 +22,7 @@ class Workflow(unittest.TestCase):
                 self.assertEqual(result.returncode, expected, result.stderr + result.stdout)
                 return json.loads(result.stdout or result.stderr)
 
-            call('init', study)
+            call('init', study, '--profile', 'drone-module')
             baseline = call('build', study)
             baseline_checks = json.loads((Path(baseline['run']) / 'checks.json').read_text())
             self.assertEqual(baseline_checks['status'], 'pass')

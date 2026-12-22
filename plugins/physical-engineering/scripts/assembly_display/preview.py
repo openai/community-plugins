@@ -1,8 +1,8 @@
 """Draw an orthographic studio view of the exported GLB on a headless CPU."""
 
 import numpy as np
-from PIL import Image, ImageFilter
 from display_mesh import primitive_groups
+from PIL import Image, ImageFilter
 
 
 def unit(vector):
@@ -73,11 +73,11 @@ class View:
         self.weights = weights.reshape(height, width, 3)
 
 
-def render(glb, destination):
+def render(glb, destination, eye=None):
     vertices, normals, colors = triangles(glb)
     width, height = 1440, 920
-    camera = View(vertices, [0.44, 0.76, -1], width, height)
-    light = unit(np.array([0.50, 1.3, -0.72]))
+    camera = View(vertices, eye if eye is not None else [0.44, 0.76, -1], width, height)
+    light = unit(np.array([0.50, 1.3, -0.72]) if eye is None else camera.eye + [0.25, 1, 0])
     shadow = View(vertices, light, 720, 720)
     fill = unit(np.array([-0.80, 0.85, 0.44]))
 

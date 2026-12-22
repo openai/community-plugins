@@ -20,7 +20,7 @@ In Codex, choose **Add plugin marketplace** and use a repository slug or clone
 URL, not a raw `marketplace.json` URL:
 
 ```text
-Source: tonyloehr/community-plugins
+Source: openai/community-plugins
 Git ref: main
 Sparse paths:
 .agents/plugins
@@ -59,7 +59,14 @@ To fetch only Autodesk Fusion interoperability, use:
 plugins/autodesk-fusion
 ```
 
-To fetch the Physical Engineering candidate, use:
+To fetch only Siemens NX, use:
+
+```text
+.agents/plugins
+plugins/siemens-nx
+```
+
+To fetch only Physical Engineering, use:
 
 ```text
 .agents/plugins
@@ -74,7 +81,7 @@ The same flow from the CLI:
 
 ```sh
 # Load the full catalog efficiently.
-codex plugin marketplace add tonyloehr/community-plugins \
+codex plugin marketplace add openai/community-plugins \
   --ref main \
   --sparse .agents/plugins \
   --sparse plugins
@@ -91,14 +98,17 @@ codex plugin add react-native-to-swiftui@community-plugins
 # Or install the Fusion interoperability preview (starts in synthetic fixture mode).
 codex plugin add autodesk-fusion@community-plugins
 
-# Or install the reusable mechanical CAD workflow and examples.
+# Or explore the offline NX connector study and local STEP checks.
+codex plugin add siemens-nx@community-plugins
+
+# Or connect mechanical, board, analysis and sourcing work in a local project.
 codex plugin add physical-engineering@community-plugins
 ```
 
 If you want a full checkout instead of a sparse one:
 
 ```sh
-codex plugin marketplace add tonyloehr/community-plugins --ref main
+codex plugin marketplace add openai/community-plugins --ref main
 ```
 
 The `@community-plugins` selector comes from the top-level `name` in
@@ -115,7 +125,8 @@ are picked up.
 | [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
-| [Physical Engineering](plugins/physical-engineering/README.md) | Build mechanical CAD from a brief, measure exports, preserve revisions and deliver a repeatable handoff. Custom parts plus a drone assembly example. Preview. | [Guide](plugins/physical-engineering/README.md) · [Two-minute demo](docs/media/physical-engineering/README.md) · [Session runbook](docs/physical-engineering-demo-runbook.md) |
+| [Siemens NX](plugins/siemens-nx/README.md) | Review an NX part change, compare material and verify fit. Native operations require licensed Windows qualification. | [The 2 mm shift](plugins/siemens-nx/examples/port-shift/README.md) |
+| [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and assemblies, check fit and motion, and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) · [Examples](docs/media/physical-engineering/README.md) |
 | [PCBA Engineering](plugins/pcba-engineering/README.md) | Reconcile assembly data, apply bounded revisions, and independently verify an offline PCBA handoff. | [Guide](plugins/pcba-engineering/README.md) · [2:27 demo](docs/media/pcba-engineering/README.md) |
 
 Grafana Observability requires Codex and Node.js 22.19 or newer. Its manifest
@@ -161,16 +172,21 @@ independent qualification; installation grants none of these.
 Use $setup-autodesk-fusion to check the synthetic fixture and explain the available connection modes. Do not connect to Autodesk or change a real model.
 ```
 
-Physical Engineering targets macOS arm64 with Python 3.14 and separately
-installed Text-to-CAD 0.10.3. It declares `Read` and `Write` for the selected
-local study, runtime and handoff. Custom single-solid parts use declared
-measurements; the drone assembly is an optional specialized example. Neither
-needs a CAD account. Setup downloads public dependencies, and Codex uses the
-user's configured model provider. Digital checks do not qualify fabrication.
+[Siemens NX](plugins/siemens-nx/README.md) includes a [six-case panel review](plugins/siemens-nx/examples/port-shift/README.md), a standalone STEP checker and a [licensed NXOpen exercise](plugins/siemens-nx/references/nxopen.md#run-the-licensed-test). In a fresh Codex session, try this with Node.js 22.19 or newer.
 
 ```text
-Use $engineer-subsystem to start a mechanical-part study from my brief in an empty directory. Record supported measurements and unresolved requirements, then build and check the CAD.
+Use $use-nx to review the 2 mm connector shift. Which panels can we keep, and can we recut existing stock? Keep Board B fixed.
 ```
+
+Physical Engineering connects mechanical design, electronics and simulation. In **[Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md)**, follow one flight controller from the first fit check to a four-ring course in NVIDIA Isaac Sim on Brev.
+
+| [1. CAD](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [2. PCB Design](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Simulation](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) |
+| --- | --- | --- |
+| [<img src="plugins/physical-engineering/assets/lantern-exploded.jpg" width="280" alt="Exploded view of the frame and electronics">](docs/media/physical-engineering/lantern-65-studio/fit/README.md) | [<img src="plugins/physical-engineering/assets/lantern-board.jpg" width="280" alt="Populated Rev A board">](plugins/physical-engineering/references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [<img src="plugins/physical-engineering/assets/lantern-takeoff.jpg" width="280" alt="Lantern 65 lifting off in Isaac Sim">](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) |
+
+All four screws line up, but the square board hits the frame in eight places. [Compare three outlines](docs/media/physical-engineering/lantern-65-studio/fit/README.md), trace M4 to the front-left motor and [watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll).
+
+At that motor, widening the guard caught a power lead. [See how Codex revised the assembly](plugins/physical-engineering/references/lantern-65-studio/revision/README.md) or [run the challenge](plugins/physical-engineering/README.md#revise-the-guard).
 
 ## Copy-paste Codex prompts
 
@@ -199,31 +215,37 @@ its data boundaries and manual evaluation steps.
 Browse before installing:
 
 ```text
-Add the Git-backed marketplace from tonyloehr/community-plugins at ref main. Use sparse paths .agents/plugins and plugins. List the available plugins and recommend the best fit for this repository, but do not install or authenticate anything yet.
+Add the Git-backed marketplace from openai/community-plugins at ref main. Use sparse paths .agents/plugins and plugins. List the available plugins and recommend the best fit for this repository, but do not install or authenticate anything yet.
 ```
 
 Install one plugin:
 
 ```text
-If community-plugins is not already configured, add it from tonyloehr/community-plugins at ref main using sparse paths .agents/plugins and plugins/grafana-observability. Install grafana-observability@community-plugins, explain its permissions and authentication policy, and give me the credential-free smoke-test prompt for a new Codex task.
+If community-plugins is not already configured, add it from openai/community-plugins at ref main using sparse paths .agents/plugins and plugins/grafana-observability. Install grafana-observability@community-plugins, explain its permissions and authentication policy, and give me the credential-free smoke-test prompt for a new Codex task.
 ```
 
 Install ReviewOps without private data:
 
 ```text
-If community-plugins is not already configured, add it from tonyloehr/community-plugins at ref main using sparse paths .agents/plugins and plugins/reviewops-auditor-benchmark. Install reviewops-auditor-benchmark@community-plugins, explain its read-only offline boundary, and give me the synthetic-fixture smoke-test prompt for a new Codex task.
+If community-plugins is not already configured, add it from openai/community-plugins at ref main using sparse paths .agents/plugins and plugins/reviewops-auditor-benchmark. Install reviewops-auditor-benchmark@community-plugins, explain its read-only offline boundary, and give me the synthetic-fixture smoke-test prompt for a new Codex task.
 ```
 
 Install React Native to SwiftUI with a read-only first run:
 
 ```text
-If community-plugins is not already configured, add it from tonyloehr/community-plugins at ref main using sparse paths .agents/plugins and plugins/react-native-to-swiftui. Install react-native-to-swiftui@community-plugins, explain its Read and Write boundaries and ON_USE authentication policy, and give me the read-only parity-planning prompt for a new Codex task.
+If community-plugins is not already configured, add it from openai/community-plugins at ref main using sparse paths .agents/plugins and plugins/react-native-to-swiftui. Install react-native-to-swiftui@community-plugins, explain its Read and Write boundaries and ON_USE authentication policy, and give me the read-only parity-planning prompt for a new Codex task.
+```
+
+Install Physical Engineering:
+
+```text
+Add openai/community-plugins at ref main with sparse paths .agents/plugins and plugins/physical-engineering if needed. Install physical-engineering@community-plugins. Show me how to check two STEP files in a fresh chat and which dependencies I still need.
 ```
 
 Review before adoption:
 
 ```text
-Review tonyloehr/community-plugins before I install it. Inspect .agents/plugins/marketplace.json, each plugin manifest, declared capabilities, authentication policy, external endpoints, licenses, and setup instructions. Flag anything that needs security or admin review.
+Review openai/community-plugins before I install it. Inspect .agents/plugins/marketplace.json, each plugin manifest, declared capabilities, authentication policy, external endpoints, licenses, and setup instructions. Flag anything that needs security or admin review.
 ```
 
 ## Update or remove
@@ -237,6 +259,8 @@ codex plugin add grafana-observability@community-plugins
 codex plugin add reviewops-auditor-benchmark@community-plugins
 codex plugin add react-native-to-swiftui@community-plugins
 codex plugin add autodesk-fusion@community-plugins
+codex plugin add siemens-nx@community-plugins
+codex plugin add physical-engineering@community-plugins
 
 # Remove the configured marketplace source.
 codex plugin marketplace remove community-plugins
@@ -286,7 +310,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to add or update a plugin,
 repository is Apache-2.0 licensed; individual plugins may carry their own
 license and third-party notices.
 
-External contributions use pull requests from forks. CDE code owners review
-the latest changes, and contributions must satisfy the CLA, test, and security
-requirements before merging. Maintainers follow the
+External contributors submit pull requests from forks. All non-owner PRs
+require [human code-owner approval](SECURITY.md#code-owner-approval) on
+the latest revision. CLA, test and security requirements apply to every PR.
+Maintainers follow the
 [repository access and merge policy](docs/maintainer-guide.md).
