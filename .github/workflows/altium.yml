@@ -1,0 +1,69 @@
+name: Altium
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: altium-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  altium-e2e:
+    name: Altium E2E
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22.19.0"
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+      - name: Catalog and complete master suite with KiCad / Node 22.19.0
+        run: |
+          npm run validate:marketplace
+          image="$RUNNER_TEMP/kicad.dmg"
+          mount="$RUNNER_TEMP/kicad"
+          curl --fail --location --retry 3 --output "$image" \
+            https://github.com/KiCad/kicad-source-mirror/releases/download/9.0.2/kicad-unified-universal-9.0.2.dmg
+          echo "4c5e28dd755c86a02f7934682d6ff1797c1c098079c599d5092dd285768c848e  $image" | shasum -a 256 -c -
+          mkdir "$mount"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$image"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/KiCad/KiCad.app/Contents"
+          export PE_KICAD_CLI="$app/MacOS/kicad-cli"
+          export PE_KICAD_PYTHON="$app/Frameworks/Python.framework/Versions/Current/bin/python3"
+          export KICAD_CONFIG_HOME="$RUNNER_TEMP/kicad-settings"
+          mkdir -p "$KICAD_CONFIG_HOME/9.0"
+          cp "$app/SharedSupport/template/sym-lib-table" "$KICAD_CONFIG_HOME/9.0/"
+          test "$("$PE_KICAD_CLI" version)" = 9.0.2
+          test -x "$PE_KICAD_PYTHON"
+          npm run test:altium
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Complete master suite / Node 24
+        run: npm run test:altium
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "26"
+          package-manager-cache: false
+      - name: Complete master suite / Node 26
+        run: npm run test:altium
+      - name: Verify tracked package remains unchanged
+        run: git diff --exit-code -- plugins/altium

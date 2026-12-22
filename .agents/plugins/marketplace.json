@@ -53,6 +53,18 @@
       "category": "Developer Tools"
     },
     {
+      "name": "altium",
+      "source": {
+        "source": "local",
+        "path": "./plugins/altium"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "autodesk-fusion",
       "source": {
         "source": "local",

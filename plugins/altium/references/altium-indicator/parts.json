@@ -1,0 +1,25 @@
+{
+  "board_mm": [24, 14],
+  "packages": {
+    "HEADER_2": {
+      "1": {"at_mm": [0, 0], "size_mm": [1.7, 1.7], "drill_mm": 1, "shape": "square"},
+      "2": {"at_mm": [0, -2.54], "size_mm": [1.7, 1.7], "drill_mm": 1}
+    },
+    "R_1206": {
+      "1": {"at_mm": [-1.4625, 0], "size_mm": [1.125, 1.75], "roundness": 44},
+      "2": {"at_mm": [1.4625, 0], "size_mm": [1.125, 1.75], "roundness": 44}
+    },
+    "LED_1206": {
+      "1": {"at_mm": [-1.4, 0], "size_mm": [1.25, 1.75], "roundness": 40},
+      "2": {"at_mm": [1.4, 0], "size_mm": [1.25, 1.75], "roundness": 40}
+    }
+  },
+  "components": {
+    "J1": {"value": "3V3 input", "package": "HEADER_2", "at_mm": [3, 10], "rotation": 0,
+           "symbol_mm": [139.7, 60.96, 147.32, 68.58], "pins": {"1": ["left", 2.54, "pas"], "2": ["left", 5.08, "pas"]}},
+    "R1": {"value": "680R", "package": "R_1206", "at_mm": [10, 10], "rotation": 0,
+           "symbol_mm": [95.25, 66.04, 102.87, 68.58], "pins": {"1": ["top", 3.81, "pas"], "2": ["bottom", 3.81, "pas"]}},
+    "D1": {"value": "RED", "package": "LED_1206", "at_mm": [18, 10], "rotation": 180,
+           "symbol_mm": [95.25, 80.01, 102.87, 82.55], "pins": {"1": ["bottom", 3.81, "pas"], "2": ["top", 3.81, "pas"]}}
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Board traces and through holes</title>
+  <rect width="128" height="128" rx="26" fill="#39271F"/>
+  <g fill="none" stroke="#FFC06B" stroke-width="9" stroke-linejoin="round">
+    <path d="M24 34h26l26 26h28M24 94h24l26-26m30 26H76M78 34h26"/>
+    <g fill="#39271F" stroke="#FFF0D1" stroke-width="7">
+      <circle cx="26" cy="34" r="9"/><circle cx="26" cy="94" r="9"/>
+      <circle cx="78" cy="34" r="7"/><circle cx="78" cy="94" r="7"/>
+      <circle cx="102" cy="60" r="9"/>
+    </g>
+  </g>
+</svg>

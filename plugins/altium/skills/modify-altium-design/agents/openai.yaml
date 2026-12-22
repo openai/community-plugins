@@ -1,0 +1,6 @@
+interface:
+  display_name: "Modify an Altium Design"
+  short_description: "Plan edits or stage PCB changes on a copy"
+  default_prompt: "Use $modify-altium-design to plan restoring LED_A on a copy. Stop before editing."
+policy:
+  allow_implicit_invocation: false

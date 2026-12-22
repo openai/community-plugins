@@ -69,6 +69,27 @@ including nested files. Name the exact archive if a shop needs a ZIP. Keep any
 private estimates outside those directories. Review which files are present
 before distributing a handoff, since it includes the entire `boards/` tree.
 
+## Bind a request to an Altium snapshot
+
+[Verify the capture](tool-exchange.md#receive-an-altium-snapshot) and keep it intact under `boards/`. For the subassembly above, replace the file paths and add the two Altium fields as shown. Use the original reviewed digest, the exact revision and the actual installed parent and lot.
+
+```json
+{
+  "parent_id": "PCB1",
+  "revision": "B",
+  "lot": 5,
+  "stack": "Two copper layers, 1.6 mm FR-4. Confirm finish and tolerances.",
+  "bom": "boards/rev-b/bom.csv",
+  "placements": "boards/rev-b/placements.csv",
+  "fabrication": ["boards/rev-b/fabrication"],
+  "altium": "boards/rev-b/manifest.json",
+  "altium_sha256": "<manifest_sha256 from the reviewed capture>",
+  "sourcing": "boards/sourcing.csv"
+}
+```
+
+Use the captured `components.manual` mapping as `manual` if present. Include every captured fabrication file, omitting the field when none were supplied. Keep sourcing supplements outside the capture. Reserve `native` for the KiCad path below. The build and archived rebuild check the reviewed digest and exact files without Designer or the Altium plugin. The quote fingerprint includes the full snapshot. The workbook labels it as supplied evidence. Review any native findings separately.
+
 ## Bind a request to a saved KiCad export
 
 When the shop can use the exact [native board export](board-design.md), keep

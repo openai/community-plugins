@@ -1,0 +1,6 @@
+interface:
+  display_name: "Use Altium"
+  short_description: "Inspect Designer projects and pin connections"
+  default_prompt: "Use $use-altium to review the indicator example. Which pins changed? Leave the files untouched."
+policy:
+  allow_implicit_invocation: true

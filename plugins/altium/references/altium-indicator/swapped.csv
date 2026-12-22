@@ -1,0 +1,7 @@
+Net,Designator,Pin
+LED_A,D1,1
+LED_A,R1,2
+RETURN,D1,2
+RETURN,J1,2
+VCC,J1,1
+VCC,R1,1
