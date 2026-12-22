@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "tech-pay-spain": {
+      "type": "http",
+      "url": "https://spanishtoptechcompanies.com/api/mcp/directory",
+      "enabled_tools": [
+        "list_filters",
+        "find_jobs",
+        "match_jobs",
+        "similar_jobs",
+        "get_jobs",
+        "compare_jobs",
+        "salary_stats",
+        "top_companies",
+        "company_salaries",
+        "salary_benchmark",
+        "job_questions"
+      ]
+    }
+  }
+}
