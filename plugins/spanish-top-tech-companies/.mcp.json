@@ -2,7 +2,7 @@
   "mcpServers": {
     "tech-pay-spain": {
       "type": "http",
-      "url": "https://spanishtoptechcompanies.com/mcp",
+      "url": "https://spanishtoptechcompanies.com/api/mcp/directory",
       "enabled_tools": [
         "list_filters",
         "find_jobs",

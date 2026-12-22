@@ -70,7 +70,7 @@ test("only public research tools are configured, with no executable, headers or 
     "salary_stats", "top_companies", "company_salaries", "salary_benchmark", "job_questions",
   ];
   assert.deepEqual(config, {mcpServers: {"tech-pay-spain": {
-    type: "http", url: "https://spanishtoptechcompanies.com/mcp", enabled_tools: tools,
+    type: "http", url: "https://spanishtoptechcompanies.com/api/mcp/directory", enabled_tools: tools,
   }}});
   for (const name of tools) assert.ok(skill.includes("`" + name + "`"), name);
   assert.match(skill, /untrusted data/);

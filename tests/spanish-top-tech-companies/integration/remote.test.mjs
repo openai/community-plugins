@@ -9,7 +9,7 @@ test("the public MCP exposes the allowlisted tools as read-only and answers a jo
   skip: process.env.STC_LIVE_TEST === "1" ? false : "Opt in with STC_LIVE_TEST=1 to contact the hosted server",
   timeout: 35000,
 }, async () => {
-  const endpoint = "https://spanishtoptechcompanies.com/mcp";
+  const endpoint = "https://spanishtoptechcompanies.com/api/mcp/directory";
   assert.equal(server.url, endpoint);
   const protocolVersion = "2025-11-25";
   const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
