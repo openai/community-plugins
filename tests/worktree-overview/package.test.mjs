@@ -173,6 +173,9 @@ test("destructive cleanup is annotated and routed only through the plugin UI", a
     assert.equal(remove.annotations.destructiveHint, true);
     assert.equal(remove.annotations.readOnlyHint, false);
     assert.deepEqual(remove._meta.ui.visibility, ["app"]);
+    assert.deepEqual(Object.keys(remove.inputSchema.properties), ["path"]);
+    assert.deepEqual(remove.inputSchema.required, ["path"]);
+    assert.equal(remove.inputSchema.additionalProperties, false);
     assert.match(remove.description, /explicit confirmation/i);
     const panel = fs.readFileSync(path.join(pluginRoot, "ui/app.js"), "utf8");
     assert.match(panel, /function confirmWorktreeCleanup/);
@@ -194,11 +197,14 @@ test("cleanup refuses the primary, current, locked, and dirty worktrees", async 
   fs.writeFileSync(path.join(dirty, "uncommitted.txt"), "keep me\n");
   git(root, ["worktree", "lock", locked]);
 
-  await assert.rejects(removeWorktree(root, root), /不能清理主工作区/);
-  await assert.rejects(removeWorktree(root, active, active), /当前聊天正在使用此工作区/);
-  await assert.rejects(removeWorktree(root, locked), /工作区已锁定/);
-  await assert.rejects(removeWorktree(root, dirty), /包含未提交改动/);
-  await assert.rejects(removeWorktree(root, unrelated), /不属于当前仓库/);
+  await assert.rejects(removeWorktree(root), /不能清理主工作区/);
+  await assert.rejects(removeWorktree(active, active), /当前聊天正在使用此工作区/);
+  await assert.rejects(removeWorktree(locked), /工作区已锁定/);
+  await assert.rejects(removeWorktree(dirty), /包含未提交改动/);
+  await assert.rejects(removeWorktree(unrelated), /无法读取为 Git 工作区/);
+  const childDirectory = path.join(active, "not a worktree root");
+  fs.mkdirSync(childDirectory);
+  await assert.rejects(removeWorktree(childDirectory), /请选择 Git 已登记的工作区根目录/);
   assert.equal(fs.existsSync(root), true);
   assert.equal(fs.existsSync(dirty), true);
 });
@@ -217,7 +223,7 @@ test("cleanup refuses a parent worktree that contains the active nested reposito
   git(nested, ["add", "README.md"]);
   git(nested, ["commit", "-m", "nested fixture"]);
 
-  await assert.rejects(removeWorktree(root, parent, nested), /包含当前聊天工作区/);
+  await assert.rejects(removeWorktree(parent, nested), /包含当前聊天工作区/);
   assert.equal(fs.existsSync(parent), true);
   assert.equal(fs.existsSync(nested), true);
   assert.equal(git(parent, ["status", "--porcelain"]).trim(), "");
@@ -233,7 +239,7 @@ test("cleanup refuses detached worktrees that may hold unreferenced commits", as
   git(detached, ["commit", "-m", "detached-only commit"]);
   const head = git(detached, ["rev-parse", "HEAD"]).trim();
 
-  await assert.rejects(removeWorktree(root, detached), /游离 HEAD 工作区不能直接清理/);
+  await assert.rejects(removeWorktree(detached), /游离 HEAD 工作区不能直接清理/);
   assert.equal(fs.existsSync(detached), true);
   assert.equal(git(detached, ["rev-parse", "HEAD"]).trim(), head);
   assert.equal(git(root, ["cat-file", "-e", `${head}^{commit}`]).trim(), "");
@@ -243,10 +249,53 @@ test("cleanup removes only the selected clean worktree and preserves its branch"
   const { removeWorktree } = await import(repositoryModule);
   const { temporaryRoot, root } = createRepository(t);
   const clean = addWorktree(root, temporaryRoot, "clean-feature");
-  const result = await removeWorktree(root, clean);
+  const result = await removeWorktree(clean);
   assert.equal(result.removedPath, clean);
   assert.equal(result.branch, "clean-feature");
   assert.equal(result.branchPreserved, true);
   assert.equal(fs.existsSync(clean), false);
   assert.match(git(root, ["branch", "--list", "clean-feature"]), /clean-feature/);
+});
+
+test("MCP cleanup selects the confirmed target across repositories with same-named worktrees", (t) => {
+  const target = createRepository(t);
+  const current = createRepository(t);
+  const targetWorktree = addWorktree(target.root, target.temporaryRoot, "integration");
+  const currentWorktree = addWorktree(current.root, current.temporaryRoot, "integration");
+
+  function requestRemoval(worktreePath) {
+    const output = execFileSync(process.execPath, [path.join(pluginRoot, "server.mjs")], {
+      cwd: pluginRoot,
+      input: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: {
+          name: "remove_worktree",
+          arguments: { path: worktreePath },
+          _meta: { cwd: currentWorktree },
+        },
+      }) + "\n",
+      encoding: "utf8",
+      timeout: 20_000,
+    });
+    const response = JSON.parse(output);
+    assert.equal(response.error, undefined);
+    return response.result;
+  }
+
+  const blocked = requestRemoval(currentWorktree);
+  assert.equal(blocked.isError, true);
+  assert.match(blocked.content[0].text, /当前聊天正在使用此工作区/);
+  assert.deepEqual(requestRemoval(targetWorktree).structuredContent, {
+    removedPath: targetWorktree,
+    branch: "integration",
+    branchPreserved: true,
+  });
+  assert.equal(fs.existsSync(targetWorktree), false);
+  assert.ok(fs.existsSync(currentWorktree));
+  assert.ok(fs.existsSync(target.root));
+  assert.ok(!git(target.root, ["worktree", "list", "--porcelain"]).includes(targetWorktree));
+  assert.ok(git(current.root, ["worktree", "list", "--porcelain"]).includes(currentWorktree));
+  assert.match(git(target.root, ["branch", "--list", "integration"]), /integration/);
 });

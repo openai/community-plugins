@@ -7,5 +7,6 @@ system's temporary directory. No user repository, Codex chat, network service,
 credential, or external provider is used.
 
 Coverage includes package metadata and local references, MCP tool visibility
-and destructive-action annotations, Git argument handling, and cleanup guards
-for primary, active, locked, dirty, unrelated, and clean worktrees.
+and destructive-action annotations, Git argument handling, and history pagination.
+Cleanup checks cover primary, active, nested active, locked, dirty, and detached
+worktrees, invalid targets, and same-named worktrees in different repositories.

@@ -4,7 +4,7 @@ import { homedir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
 
 const allowedId = /^[\w-]{1,128}$/;
-const APP_SERVER_VERSION = '0.9.15';
+const APP_SERVER_VERSION = '0.9.16';
 
 function turnMetadata(meta) {
   const value = meta?.['x-codex-turn-metadata'];

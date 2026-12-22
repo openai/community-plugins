@@ -984,7 +984,7 @@ function confirmWorktreeCleanup(tree, trigger) {
     button.disabled = true;
     button.textContent = i18n.text('正在清理…');
     try {
-      await read('remove_worktree', { directory: state.directory, path: tree.path });
+      await read('remove_worktree', { path: tree.path });
       if (state.locatedTreePath === tree.path) state.locatedTreePath = '';
       detailDialog.close();
       await refresh({ branchRef: state.branchRef, offset: 0 });
@@ -1193,7 +1193,7 @@ async function start() {
     }
     try {
   await rpc('ui/initialize', {
-        appInfo: { name: 'worktree-overview', version: '0.9.15' },
+        appInfo: { name: 'worktree-overview', version: '0.9.16' },
         appCapabilities: {}, protocolVersion: '2026-01-26'
       });
       transport = 'standard';

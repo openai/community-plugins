@@ -1,6 +1,6 @@
 {
   "name": "worktree-overview",
-  "version": "0.9.15",
+  "version": "0.9.16",
   "description": "A Codex desktop plugin for visualizing local Git commits, branches, worktrees, and linked chats.",
   "author": {
     "name": "Local Worktree Tools",

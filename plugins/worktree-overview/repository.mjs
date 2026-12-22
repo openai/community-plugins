@@ -45,12 +45,12 @@ export async function repositoryRoot(input) {
   }
 }
 
-export async function removeWorktree(directory, targetPath, activeDirectory = '') {
+export async function removeWorktree(targetPath, activeDirectory = '') {
   if (typeof targetPath !== 'string' || !isAbsolute(targetPath)) throw new Error('工作区路径无效。');
-  const repository = await repositoryRoot(directory);
   const target = resolve(targetPath);
+  const repository = await repositoryRoot(target);
   const registered = repository.worktrees.find(tree => resolve(tree.path) === target);
-  if (!registered) throw new Error('这个工作区不属于当前仓库，未执行清理。');
+  if (!registered) throw new Error('请选择 Git 已登记的工作区根目录。');
   if (registered.missing) throw new Error('此工作区目录已不存在；未清理 Git 元数据。');
   if (registered.locked) throw new Error('工作区已锁定，无法清理。');
 
@@ -78,7 +78,7 @@ export async function removeWorktree(directory, targetPath, activeDirectory = ''
   } catch {
     throw new Error('无法重新验证工作区归属，未执行清理。');
   }
-  if (common !== repository.common) throw new Error('工作区不再属于当前仓库，未执行清理。');
+  if (common !== repository.common) throw new Error('工作区的 Git 仓库归属已变化，清理已取消。');
 
   const changes = await git(realTarget, [
     'status', '--porcelain=v1', '-z', '--untracked-files=all', '--ignore-submodules=none'

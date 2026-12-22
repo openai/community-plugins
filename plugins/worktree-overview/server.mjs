@@ -52,8 +52,8 @@ const tools = [
     description: 'Remove one clean, non-primary, non-current local worktree after explicit confirmation in the Worktree Overview panel. Preserve its branch.',
     inputSchema: {
       type: 'object',
-      properties: { directory: directoryInput, path: worktreePathInput },
-      required: ['directory', 'path'],
+      properties: { path: worktreePathInput },
+      required: ['path'],
       additionalProperties: false
     },
     annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false },
@@ -155,12 +155,11 @@ async function call(name, args, meta) {
     return result({ ...files, merges });
   }
   if (name === 'remove_worktree') {
-    const fromHost = threadId ? context.get(threadId) || await currentThread(threadId) : null;
-    if (typeof args.directory !== 'string' || args.directory.length > 4096 ||
-        typeof args.path !== 'string' || args.path.length > 4096) {
+    if (typeof args.path !== 'string' || args.path.length > 4096) {
       throw new Error('工作区路径无效。');
     }
-    return result(await removeWorktree(args.directory, args.path, fromHost?.cwd || hostDirectory(meta) || ''));
+    const fromHost = threadId ? context.get(threadId) || await currentThread(threadId) : null;
+    return result(await removeWorktree(args.path, fromHost?.cwd || hostDirectory(meta) || ''));
   }
   throw new Error('未知工具。');
 }
@@ -173,7 +172,7 @@ async function dispatch(message) {
         protocolVersion: ['2025-03-26', '2025-06-18', '2025-11-25'].includes(params.protocolVersion)
           ? params.protocolVersion : '2025-11-25',
         capabilities: { tools: {}, resources: {}, extensions: { 'io.modelcontextprotocol/ui': {} } },
-        serverInfo: { name: 'worktree-overview', title: 'Worktree Overview', version: '0.9.15' }
+        serverInfo: { name: 'worktree-overview', title: 'Worktree Overview', version: '0.9.16' }
       };
     case 'ping': return {};
     case 'tools/list': return { tools };
