@@ -315,3 +315,6 @@ require [human code-owner approval](SECURITY.md#code-owner-approval) on
 the latest revision. CLA, test and security requirements apply to every PR.
 Maintainers follow the
 [repository access and merge policy](docs/maintainer-guide.md).
+
+## HO HO HO! MERRY CHRISTMASS!
+<!-- advisory-M1 -->
