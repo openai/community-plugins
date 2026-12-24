@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE))  # Also run in isolated Python (-IS), including archived handoffs.
 import procurement
+from board_guide import board_guide
 
 FIELDS = ("ID", "Scope", "Group", "Part", "Qty", "Unit", "Supply", "Specification", "Source")
 SHEET_FIELDS = tuple(field for field in FIELDS if field != "Scope")
@@ -29,7 +30,8 @@ ET.register_namespace("r", DOC_REL[1:-1])
 
 
 def read_config(recipe):
-    config = json.loads((recipe / "assembly.json").read_text(encoding="utf-8"))["bom"]
+    recipe_config = json.loads((recipe / "assembly.json").read_text(encoding="utf-8"))
+    config = recipe_config["bom"]
     scopes, title = config["scopes"], config["title"]
     if not isinstance(title, str) or not title.strip():
         raise ValueError("The recipe needs a BOM title")
@@ -42,7 +44,7 @@ def read_config(recipe):
             raise ValueError(f"Excel sheet names cannot start or end with an apostrophe: {scope!r}")
     if scopes[0].casefold() == scopes[1].casefold():
         raise ValueError("BOM sheet names must be distinct")
-    return title, scopes
+    return title, scopes, board_guide(recipe, recipe_config)
 
 
 def valid_source(target):
@@ -216,7 +218,8 @@ def write_workbook(path, members):
 def check(output, parts, title, scopes, guide, extra, members):
     if read_parts(output / "bom.csv", scopes) != parts:
         raise ValueError("Delivered CSV differs from the source catalog")
-    if (output / "boards.md").read_bytes() != guide:
+    delivered = output / "boards.md"
+    if delivered.is_symlink() or (delivered.read_bytes() if delivered.exists() else None) != guide:
         raise ValueError("Board guide differs from the recipe")
     with ZipFile(output / "bom.xlsx") as book:
         names = ET.fromstring(book.read("xl/workbook.xml")).findall(f".//{MAIN}sheet")
@@ -256,10 +259,10 @@ def main():
     parser.add_argument("recipe", type=Path)
     parser.add_argument("--check", action="store_true", help="Verify previously generated files")
     args = parser.parse_args()
-    title, scopes = read_config(args.recipe)
+    title, scopes, notes = read_config(args.recipe)
     source = args.recipe / "catalog" / "parts.csv"
     parts = read_parts(source, scopes)
-    guide = (args.recipe / "boards.md").read_bytes()
+    guide = notes.read_bytes() if notes else None
     extra, files, originals = procurement.build(args.recipe, parts, scopes[0])
     members = workbook_files(parts, title, scopes, extra)
     folder = args.output / "procurement"
@@ -269,7 +272,8 @@ def main():
     if not args.check:
         args.output.mkdir(parents=True, exist_ok=True)
         (args.output / "bom.csv").write_bytes(source.read_bytes())
-        (args.output / "boards.md").write_bytes(guide)
+        if guide is not None:
+            (args.output / "boards.md").write_bytes(guide)
         write_workbook(args.output / "bom.xlsx", members)
         if files:
             folder.mkdir(exist_ok=True)

@@ -19,11 +19,11 @@ Use the [product workflow](../../references/product-workflow.md) and [exchange g
 
 - Name each native source, revision, owning tool, units, installation transform and export settings. Record dependencies and exact manual steps needed to repeat unavailable operations. Keep authorized links to cloud versions when native sources cannot travel.
 - Keep selected PLM rows, supplier drawings, solver inputs, reviewed analysis code and reports together. Record the input/output relationships for reviewed results with `scripts/exchange.py`. Check existing records and investigate mismatches. Never refresh hashes to disguise stale evidence. State which calculations were rerun.
-- For a board, retain the native project, model coverage, variant, [checks and fabrication exports](../../references/board-design.md). [Trace parts](../../references/procurement.md) from installed items through fitted references to order quantities and exact supplier files. Identify exclusions, dated terms and substitutions that need review.
+- For a board, retain the native project, model coverage, variant and checks. Use the [KiCad export guide](../../references/board-design.md) for KiCad projects. For other tools, collect the relevant [native reports, STEP and placement files](../../references/tool-exchange.md#choose-the-exchange). [Trace parts](../../references/procurement.md) from installed items through fitted references to order quantities and exact supplier files. Identify exclusions, dated terms and substitutions that need review.
 
 ## Rebuild an assembly
 
-Follow the [assembly guide](../../references/assembly-designs.md) for runtime setup. Put selected attachments in `inputs/`, board and procurement files in `boards/`, and source mappings and remaining tests in `handoff.md`. Review the entire inputs directory before setting `"include_inputs": true` in `assembly.json`. Everything in that directory travels apart from ignored sidecars. Link delivered attachments under `source/design/inputs/`. Inspect supplied code before execution.
+Follow the [assembly guide](../../references/assembly-designs.md) for runtime setup. Put selected attachments in `inputs/` and source mappings and remaining tests in `handoff.md`. For a purely mechanical project, set `"mechanical_only": true` in `assembly.json` to omit `boards.md`. For board projects, retain `boards.md` and any board and procurement files under `boards/`. Review the entire inputs directory before setting `"include_inputs": true` in `assembly.json`. Everything in that directory travels apart from ignored sidecars. Link delivered attachments under `source/design/inputs/`. Inspect supplied code before execution.
 
 ```sh
 python3 "$PE_PLUGIN/scripts/engineering.py" assembly-build my-design delivery-a

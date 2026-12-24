@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 from urllib.parse import unquote
 
+from assembly_catalog.board_guide import board_guide
 from cad_backend import environment, executable, runtime_versions
 from engineering import (PACKAGE, Refused, digest, hashes, read_json, relative,
                          verify_hashes, write_json)
@@ -16,12 +17,12 @@ from engineering import (PACKAGE, Refused, digest, hashes, read_json, relative,
 
 RECEIPT = 'manifest.json'
 REQUIRED = {'assembly.step', 'assembly.glb', 'preview.png', 'viewer.html', 'bom.csv',
-            'bom.xlsx', 'boards.md', 'measurements.json', 'rebuild.sh', 'README.md',
+            'bom.xlsx', 'measurements.json', 'rebuild.sh', 'README.md',
             'source/design/assembly.json'}
 SCRIPTS = ('engineering.py', 'cad_backend.py', 'assembly.py', 'verify_assembly.py', 'verify_geometry.py',
            'compare_assembly.py', 'assembly_fit.py', 'board.py', 'circuit.py', 'exchange.py',
            'rebuild_assembly.sh', 'requirements.txt')
-RECIPE_FILES = ('assembly.json', 'handoff.md', 'boards.md', 'catalog/parts.csv')
+RECIPE_FILES = ('assembly.json', 'handoff.md', 'catalog/parts.csv')
 GENERATED = {RECEIPT, 'boards', 'boards.md', 'bom.csv', 'bom.xlsx', 'viewer.html', 'procurement',
              'preview.png', 'measurements.json', 'README.md', 'rebuild.sh'}
 
@@ -50,6 +51,7 @@ def configuration(recipe):
                       'or move private files outside the recipe.')
     if include and not inputs.is_dir():
         raise Refused('Expected a directory for assembly inputs')
+    board_guide(recipe, config)
     return config
 
 
@@ -87,6 +89,9 @@ def copy_recipe(recipe, destination):
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(relative(recipe, name), target)
+    guide = relative(recipe, 'boards.md')
+    if guide.exists():
+        shutil.copyfile(guide, destination / 'boards.md')
     if not relative(recipe, 'geometry/build.py').is_file():
         raise Refused('The recipe requires geometry/build.py')
     procurement = relative(recipe, 'catalog/procurement.json')
@@ -179,6 +184,8 @@ def check_delivery_links(output):
     with (output / 'bom.csv').open(encoding='utf-8', newline='') as stream:
         links = [row['Source'] for row in csv.DictReader(stream)]
     for name in ('README.md', 'boards.md'):
+        if name == 'boards.md' and not (output / name).exists():
+            continue
         links.extend(re.findall(r'\[[^\]]*\]\(([^)]+)\)', (output / name).read_text()))
     for link in links:
         target = unquote(link.split('#', 1)[0].strip('<>'))
@@ -320,7 +327,8 @@ def compare(baseline, rebuilt, runtime, env):
     return {'status': 'pass', 'baseline_manifest_sha256': digest(baseline / RECEIPT),
             'step_comparison': step_comparison,
             'compared': ['exported geometry checks', 'print meshes', 'colored assembly', 'interactive viewer',
-                         'rendered preview', 'BOM workbook and CSV', 'board reference', 'editable source']}
+                         'rendered preview', 'BOM workbook and CSV',
+                         *(['board reference'] if 'boards.md' in expected else []), 'editable source']}
 
 
 def build(recipe, output, runtime, baseline=None):
@@ -351,9 +359,14 @@ def build(recipe, output, runtime, baseline=None):
         check_records(src)
         # Preserve supplied files exactly, even if the generator uses them.
         inputs = hashes(src / 'inputs')
+        guide = board_guide(src, config)
+        guide_hash = digest(guide) if guide else None
         # A complete recipe can generate several intermediate solids and run
         # its own engineering checks before handing back the final geometry.
         run_stage(runtime, src / 'geometry/build.py', stage, env, minutes=20)
+        guide = board_guide(src, config)
+        if (digest(guide) if guide else None) != guide_hash:
+            raise Refused('boards.md changed during the build')
         for name in sorted(GENERATED):
             target = stage / name
             if target.is_symlink() or target.exists():

@@ -8,7 +8,7 @@ Prepare the runtime and set `PE_PLUGIN` and `PE_RUNTIME` as described in the [as
 mkdir -p "$PWD/my-design/geometry" "$PWD/my-design/catalog"
 ```
 
-Save the following five files under `my-design/`. Set the acceptance limits before writing the model. The part IDs connect the inspection records, the print files and the parts list.
+Save the following four files under `my-design/`. The gauge is purely mechanical, so set `"mechanical_only": true` and omit `boards.md`. Set the acceptance limits before writing the model. The part IDs connect the inspection records, the print files and the parts list.
 
 ## assembly.json
 
@@ -16,8 +16,10 @@ Save the following five files under `my-design/`. Set the acceptance limits befo
 {
   "schema": 1,
   "id": "slot-gauge",
+  "mechanical_only": true,
   "display": {
     "title": "Slot gauge", "subtitle": "Two removable jaws",
+    "camera": {"yaw_deg": -167, "elevation_deg": 34, "zoom": 1},
     "focus": "right", "focus_label": "Right jaw", "explode": {"right": 0.5}
   },
   "bom": {"title": "Slot gauge", "scopes": ["Fitted", "Tools"]},
@@ -61,12 +63,6 @@ ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
 J1,Fitted,Jaws,Left jaw,1,ea,Print,8 x 20 x 4 mm,print/left.stl
 J2,Fitted,Jaws,Right jaw,1,ea,Print,8 x 20 x 4 mm,print/right.stl
 G1,Tools,Inspection,Gauge block,1,ea,Borrow,4 mm,
-```
-
-## boards.md
-
-```text
-This passive mechanical gauge contains no circuit board.
 ```
 
 ## handoff.md

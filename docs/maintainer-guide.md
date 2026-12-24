@@ -9,10 +9,10 @@ OpenAI's official Plugins Directory requires a separate review.
 - External contributors submit pull requests from forks and receive no direct
   write access. Grant write access only to verified OpenAI full-time employees
   responsible for maintaining this repository.
-- Keep `CODEOWNERS` assigned to the responsible CDE maintainers. Protect the
-  default branch with required pull requests and code-owner review, dismiss
-  stale approvals after new changes, and require approval of the latest push
-  by someone other than its author.
+- Require pull requests on `main` and enforce the [review policy](../SECURITY.md#code-owner-approval)
+  on the latest revision. Keep the verified write-access roster in [OWNERS](../OWNERS)
+  aligned with the protected paths in [CODEOWNERS](../.github/CODEOWNERS).
+  Recheck access when membership changes. Never bypass a required review.
 - Require the applicable OpenAI CLA, test, and security checks before merge.
   Verify the CLA integration and branch rules are configured and that each
   required check runs for relevant pull requests. A documented requirement or
@@ -22,10 +22,28 @@ OpenAI's official Plugins Directory requires a separate review.
   merges blocked throughout that bootstrap.
 - Apply the [review checklist](review-and-publish.md) to code, skills, setup,
   dependencies, file access, off-machine data flows, and secrets. Protect
-  `CODEOWNERS`, workflows, and this policy with the same review requirements.
+  ownership, review rules and workflows with human review.
 - Enable GitHub private vulnerability reporting and verify the
   [reporting link](../SECURITY.md) works. Keep vulnerability details private
   during triage and remediation.
+
+## Enable Tempest review
+
+[OWNERS](../OWNERS) sets the entire repository to evaluation only. Keep
+native code-owner review on every path. Dismiss stale reviews and require
+a reviewer other than the last pusher to approve the current revision.
+
+1. Confirm app access. After the app reports on internal and fork PRs, have
+   an admin require the [app status and native review](../.github/rulesets/tempest.json).
+   Committing this file alone changes no GitHub settings.
+2. For future automation, check the PR author and latest pusher against
+   the owner list on the base. If either is a non-owner or unverified,
+   require a human owner even when Tempest approves or an owner reruns the
+   check. Review instructions alone cannot enforce this.
+3. Test identical edits by an owner and a non-owner in staging, including
+   changes to the roster, dismissed reviews and new commits. Preserve human
+   review for protected files. Activate only after security approval and
+   a separate human-reviewed policy change.
 
 ## CI and CLA configuration
 

@@ -1,6 +1,6 @@
 # Physical Engineering examples and recordings
 
-Use Codex to design a board in KiCad, fit it into a mechanical assembly and check revisions against the same dimensions. The [plugin guide](../../../plugins/physical-engineering/README.md) covers setup. The [exchange guide](../../../plugins/physical-engineering/references/tool-exchange.md) explains what to bring from another editor.
+Use Codex to design parts and assemblies, check fit and compare simulation results across revisions. The [plugin guide](../../../plugins/physical-engineering/README.md) covers setup. The [exchange guide](../../../plugins/physical-engineering/references/tool-exchange.md) explains what to bring from another editor.
 
 ## Lantern 65 Studio
 

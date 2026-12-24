@@ -1,6 +1,6 @@
 # Physical Engineering for Codex - Preview
 
-Design parts and KiCad boards in Codex. Check how they fit and move, revise the source and measure again.
+Design parts and assemblies in Codex. Check how they fit and move, then see which tests to repeat when a design changes.
 
 **[Install](#install)** · **[Try Lantern 65 Studio](references/lantern-65-studio/README.md)** · **[Watch the flight](references/simulation.md#flight-test-in-isaac-sim-on-brev)** · **[Run a revision](#revise-the-guard)** · **[Bring your own files](references/tool-exchange.md)**
 
@@ -9,6 +9,8 @@ Design parts and KiCad boards in Codex. Check how they fit and move, revise the 
 [![Lantern 65 Studio with the four guards, populated controller and orange camera canopy](assets/lantern-65-studio.jpg)](references/lantern-65-studio/README.md)
 
 **All four mounting holes line up. Will the board fit?** The square board hits the frame in eight places. Follow the trimmed board from KiCad to a four-ring course in Isaac Sim on Brev.
+
+[Reproduce the eight collisions](https://github.com/openai/community-plugins/tree/main/docs/media/physical-engineering/lantern-65-studio/fit) with the frame, three board outlines and comparison script. Download these files separately and prepare the [CAD runtime](references/assembly-designs.md#prepare-the-runtime-once).
 
 | [1. CAD](references/lantern-65-studio/README.md#1-choose-an-outline) | [2. PCB Design](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) | [3. Simulation](references/simulation.md) |
 | --- | --- | --- |
@@ -19,6 +21,8 @@ At the front-left motor, a wider guard cleared the blades but caught a power lea
 
 ## What you can do today
 
+**Working on your own design?** [Check two STEP files](references/fit.md), [build a mechanical gauge from scratch](references/new-assembly.md) or [trace a change through a project](references/tool-exchange.md#trace-a-change-through-the-project).
+
 | Task | What you get |
 | --- | --- |
 | [Design a part](references/custom-part.md) or [build an assembly](references/new-assembly.md) | Editable Python CAD, STEP solids, printable meshes and measurements against your requirements. |
@@ -28,18 +32,31 @@ At the front-left motor, a wider guard cleared the blades but caught a power lea
 | [Trace a change](references/tool-exchange.md#trace-a-change-through-the-project) | Find downstream checks that need review, even before an export changes. |
 | [Prepare a handoff](references/assembly-designs.md) | Rebuild a design with its sources, exploded viewer, bill of materials (BOM) and checks. |
 
-The plugin works directly with Python CAD and KiCad. For FreeCAD, Onshape, Altium Designer and similar editors, bring [STEP exports](references/step-examples.md) and keep native edits in the original project. You can attach existing reports, parts tables and revision records as local files. The [tool guide](references/tool-exchange.md) explains those handoffs. Keep PLM and supplier work in the owning systems.
+You can build editable Python CAD, measure fit and review simulation results without KiCad. Native PCB edits and electrical checks use a separate [KiCad installation](references/board-design.md). For FreeCAD, Onshape, Altium Designer and other editors, bring [STEP solids](references/step-examples.md), parts tables and reports. Keep native edits in the original project. The [tool guide](references/tool-exchange.md) lists what to export. Keep PLM and supplier work in the owning systems.
 
 ## Install
 
 1. In Codex Desktop, choose **Add plugin marketplace** if you need the community catalog. Enter `openai/community-plugins` and Git ref `main` for the published version. To fetch only this plugin, enter `.agents/plugins` and `plugins/physical-engineering` on separate lines under **Sparse paths**.
 2. Install **Physical Engineering** from that catalog. Start a new chat in a writable project folder.
 
-**Trying a preview?** [Install the commit under review in a temporary profile](references/compatibility.md#try-a-commit-without-replacing-your-catalog). Check for `references/lantern-65-studio/motion.csv` in the installed folder before starting. For a local checkout or shell commands, see [CLI installation and updates](references/compatibility.md#install-from-the-command-line).
+[CLI installation and updates](references/compatibility.md#install-from-the-command-line) · [Requirements by task](references/compatibility.md)
+
+### Try it with just the plugin
+
+How quickly does Lantern 65 settle after a disturbance? The plugin includes [recorded hover data](references/lantern-65-studio/README.md#3-compare-two-simulations) from MuJoCo and Isaac Sim. You can check both runs without installing CAD software, KiCad or a simulator. No GPU is required.
+
+```text
+Use $verify-engineering-design. Read the bundled Lantern 65 Studio
+motion.csv. When does each run first stay within all three recovery
+limits after the disturbance ends? Does either meet a 0.90 s deadline?
+Show the samples that decide it.
+```
+
+To [run a new simulation](references/simulation.md#use-simulation-to-answer-a-design-question), bring your own project and solver. The full Studio aircraft and flight scripts are separate from this preview.
 
 ### Revise the guard
 
-Start in a new workspace. The [guard challenge](references/lantern-65-studio/revision/brief.md) includes editable dimensions and a STEP checker for the front-left corner.
+This exercise needs the [CAD runtime](references/assembly-designs.md#prepare-the-runtime-once), tested on Apple silicon Macs with Python 3.14 and uv. Start in a new workspace. The [guard challenge](references/lantern-65-studio/revision/brief.md) includes editable dimensions and a STEP checker for the front-left corner.
 
 ```text
 Use $engineer-subsystem for the Lantern 65 guard challenge.
@@ -48,7 +65,7 @@ after allowances and keep the power lead clear. Revise and recheck
 until both pass. Show me the failed exports and the final fit.
 ```
 
-For a review without CAD setup, [trace the board](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) and [score both hover tests](references/lantern-65-studio/README.md#3-compare-two-simulations) from the included data.
+Prefer to follow the board from the video? [Trace the gyro into a five-board parts list](references/lantern-65-studio/README.md#2-trace-a-signal-to-a-physical-location) using the included placements.
 
 ## Other exercises
 
@@ -78,6 +95,15 @@ The [MuJoCo diagnostic](references/simulation/mujoco.md) was exercised with 3.8.
 ## Try it on your project
 
 Open the project folder in Codex. Pick the skill that matches the work. Name the revision and the decision you need to make.
+
+**Check two mechanical parts** using [STEP exports](references/fit.md).
+
+```text
+Use $verify-engineering-design. Compare both sleeve revisions with
+the same pin in their installed positions. We need at least 0.20 mm
+between the parts. Show the closest points and how much margin
+each revision has. Flag any assumptions about alignment or tolerances.
+```
 
 **Design a handheld** from a [brief](references/brief-template.md).
 
@@ -133,6 +159,8 @@ If an assembly recipe contains `inputs/`, review that directory and set `"includ
 A passing check covers the specified files, models and limits. Physical fit, electrical performance, environmental tests and any regulated product approvals need their own evidence.
 
 ## Development
+
+[Try a commit under review in a temporary profile](references/compatibility.md#try-a-commit-without-replacing-your-catalog).
 
 From the repository root, set `PE_RUNTIME` to the prepared runtime, export `PE_PYTHON="$PE_RUNTIME/bin/python"`, and run `npm run test:physical-engineering`. See the [test guide](https://github.com/openai/community-plugins/tree/main/tests/physical-engineering) for native prerequisites and skips.
 

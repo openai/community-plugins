@@ -1,6 +1,6 @@
 # Compatibility and qualification
 
-Physical Engineering `0.5.0-preview.2` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
+Physical Engineering `0.5.0-preview.3` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
 
 | Task | Requirements | What the checks establish |
 | --- | --- | --- |
@@ -58,6 +58,7 @@ Use the printed installation path in this shell. The temporary profile has separ
 
 ## Upgrading
 
+- For a [purely mechanical assembly](new-assembly.md), set `"mechanical_only": true` in `assembly.json` to omit `boards.md`. Existing recipes still require their board notes. Rebuild mechanical-only deliveries with the scripts they include.
 - Bare `init` and the Python `initialize()` helper now select [mechanical-part](custom-part.md). For the two-part tray example use `init STUDY --profile drone-module`. Saved studies retain their selected profile. Studies pin their tools. Keep the matching package to resume one, or start a separate study after upgrading.
 - [Assembly recipes](assembly-designs.md) use the general inspector unless they select a specialized example. Before upgrading, check whether a recipe already has a directory called `inputs/`. Move unrelated files out. Set `"include_inputs": true` in `assembly.json` to deliver the remaining contents. The build stops if the directory is present without this setting. Reserve `inputs/records/` for [exchange records](tool-exchange.md).
 - Recheck earlier clearances if a STEP export included any surfaces or edges outside solid bodies. Older fit reports could ignore loose geometry in a compound. Use `inspect-step` to locate it and the [fit guide](fit.md) to repeat the measurement.
