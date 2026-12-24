@@ -92,6 +92,11 @@ for (const scriptName of testScripts) {
     process.exit(1);
   }
 
+  if (result.signal) {
+    console.error(`ERROR ${scriptName} was terminated by ${result.signal}`);
+    process.exit(1);
+  }
+
   if (result.status !== 0) {
     console.error(`ERROR ${scriptName} failed with exit code ${result.status}`);
     process.exit(result.status ?? 1);
