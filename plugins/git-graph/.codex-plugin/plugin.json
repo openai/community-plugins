@@ -1,6 +1,6 @@
 {
   "name": "git-graph",
-  "version": "1.0.9",
+  "version": "1.0.11",
   "description": "Browse local Git history, merges and file diffs in a Codex desktop plugin panel.",
   "keywords": [
     "git",

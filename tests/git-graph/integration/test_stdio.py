@@ -48,7 +48,7 @@ for line in sys.stdin:
             self.assertEqual(message['id'], ident)
             return message
         initialized = request('initialize', {'protocolVersion':'2025-06-18'})['result']
-        self.assertEqual(initialized['serverInfo']['version'], '1.0.9')
+        self.assertEqual(initialized['serverInfo']['version'], '1.0.11')
         tools = request('tools/list')['result']['tools']
         self.assertEqual({t['name'] for t in tools}, {'open_graph','open_configured_graph','read_graph'})
         for tool in tools:
@@ -59,7 +59,7 @@ for line in sys.stdin:
         for resource in resources:
             content = request('resources/read', {'uri':resource['uri']})['result']['contents'][0]
             self.assertEqual(content['_meta']['ui']['csp']['connectDomains'], [])
-            self.assertIn('v1.0.9', content['text'])
+            self.assertIn('v1.0.11', content['text'])
             self.assertIn('workingLabels', content['text'])
             self.assertIn('ui/notifications', content['text'])
         def read(route, **args):

@@ -13,7 +13,8 @@ Codex configuration writes are needed. No tests are excluded from the master.
 
 - `unit/`: cold canonical/compatibility manifests, assets/license, public package
   privacy hygiene, English controls with multilingual data preserved; recursive
-  discovery/cache/budgets/linked worktrees; paging/search, working changes,
+  discovery/cache/budgets/linked worktrees; multi-branch paging and search, tracking
+  status, working changes,
   commit patches, parent validation, cursor binding and read-only snapshots.
 - `integration/`: a real isolated stdio MCP process, fake local metadata CLI,
   protocol initialization/tools/resources/error behavior, HTML/bridge rendering

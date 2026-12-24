@@ -4,7 +4,7 @@ Browse local commits, merges, staged and unstaged changes in a native Codex side
 panel. Select branches, search history, load older pages, choose merge parents,
 and inspect file patches. Selecting a branch only changes the displayed history.
 The plugin provides Read and Interactive capabilities; it has no repository
-write tools. Version 1.0.9, by [yuyu5333](https://github.com/yuyu5333).
+write tools. Version 1.0.11, by [yuyu5333](https://github.com/yuyu5333).
 
 ![Illustrative Git Graph preview](assets/preview.svg)
 
@@ -56,15 +56,23 @@ names defined in `panel/repositories.py`. Its complete-scan cache covers up to
 directory budget. Access errors or exhausted budgets report errors instead of
 silently showing partial results. Empty workspaces never use saved repositories.
 
-The default view follows HEAD. Search covers the selected branch snapshot,
-including unloaded history. Pages contain 12–100 commits; cursors expire after
+The default view follows HEAD. Click branch names to include or remove them.
+A green dot marks each selection. Choose **All branches** to reset the filter,
+then click a branch to see it alone. Shared commits appear once. Upstream
+badges compare local refs without fetching. A missing upstream does not rule
+out a remote branch.
+
+The graph shows up to 12 lanes. Use the footer arrows or scroll horizontally
+over the graph to reveal more. Drag the top edge of the details panel to resize it.
+Search includes unloaded history across the selected branches.
+Pages contain 12–100 commits. Cursors expire after
 30 minutes. The visible panel checks metadata about every five seconds and on
 focus. Updates preserve the history currently being read and offer refresh.
 
 Working changes separate HEAD-to-index and index-to-worktree patches, including
 untracked files. Commit and tracked patches show up to 450,000 decoded characters;
 untracked text reads up to 450,001 bytes. Oversized patches show truncation.
-Binary files have no text diff. Large searches may time out. Version 1.0.9 appears
+Binary files have no text diff. Large searches may time out. Version 1.0.11 appears
 in the footer. Repository content stays in its original language; controls use English.
 
 The separate `open_configured_graph` global entrypoint reads an existing selection
@@ -124,6 +132,6 @@ Synthetic tests do not qualify native desktop rendering or other operating syste
 
 [MIT](LICENSE), copyright 2026 yuyu5333. Runtime code, icon and illustrative
 preview originate from the author's public
-[codex-git-graph](https://github.com/yuyu5333/codex-git-graph) v1.0.9 release.
+[codex-git-graph v1.0.11](https://github.com/yuyu5333/codex-git-graph/tree/20fb7024455af928d453bf3efc9807d5b445a306).
 No third-party dependencies or vendored assets are bundled. Git, Python and
 Codex are external dependencies under their own licenses.

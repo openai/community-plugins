@@ -35,7 +35,7 @@
 
   const ready = call("ui/initialize", {
     protocolVersion: "2026-01-26",
-    appInfo: {name: "Git Graph", version: "1.0.9"},
+    appInfo: {name: "Git Graph", version: "1.0.11"},
     appCapabilities: {availableDisplayModes: ["inline", "fullscreen"]}
   }).then(({hostContext}) => {
     notify({method: "ui/notifications/initialized", params: {}});

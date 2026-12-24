@@ -109,7 +109,7 @@ def dispatch(method, params):
         version = params.get("protocolVersion")
         return {"protocolVersion": version if version in versions else versions[0],
                 "capabilities": {"tools": {}, "resources": {}},
-                "serverInfo": {"name": "git-graph", "version": "1.0.9"}}
+                "serverInfo": {"name": "git-graph", "version": "1.0.11"}}
     if method == "ping":
         return {}
     if method == "tools/list":

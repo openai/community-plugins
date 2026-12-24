@@ -13,7 +13,7 @@ class PackageTests(unittest.TestCase):
         legacy = json.loads((PLUGIN/'plugin.json').read_text())
         self.assertEqual(native['name'],'git-graph')
         self.assertEqual(native['version'],legacy['version'])
-        self.assertEqual(native['version'],'1.0.9')
+        self.assertEqual(native['version'],'1.0.11')
         self.assertEqual(native['author']['name'],'yuyu5333')
         self.assertEqual(native['license'],'MIT')
         self.assertEqual(native['skills'],'./skills/')

@@ -65,6 +65,75 @@ _SNAPSHOT_TTL = 1800
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
+@functools.lru_cache(maxsize=16)
+def tracking_counts(repo, pairs):
+    """Batch only mismatched upstream tips. Reuse the result across status polls."""
+    if not pairs or git(repo, 'rev-parse', '--is-shallow-repository', timeout=1).strip() == 'true':
+        return {}
+    # The second read must describe the same refs as the metadata snapshot.
+    fmt = '%(refname)%09%(objectname)%09%(upstream)%09%(upstream:track,nobracket)'
+    names = {'refs/heads/' + label for label, _, _, _ in pairs}
+    names.update(upstream for _, _, upstream, _ in pairs)
+    raw = git(repo, 'for-each-ref', '--format=' + fmt, *sorted(names), timeout=1)
+    rows = [line.split('\t') for line in raw.splitlines()]
+    objects = {ref: oid for ref, oid, _, _ in rows}
+    counts = {}
+    for ref, oid, upstream, track in rows:
+        ahead = re.search(r'ahead ([0-9]+)', track)
+        behind = re.search(r'behind ([0-9]+)', track)
+        if ahead or behind:
+            counts[(ref, oid, upstream, objects.get(upstream))] = (int(ahead[1]) if ahead else 0, int(behind[1]) if behind else 0)
+    return counts
+
+def branch_tracking(repo, upstreams, tips):
+    result, pairs = {}, []
+    for label, (upstream, remote) in upstreams.items():
+        if not upstream:
+            result[label] = dict(state='untracked')
+        elif remote == '.' or not upstream.startswith('refs/remotes/'):
+            result[label] = dict(state='local' if remote == '.' else 'unknown',
+                                 upstream=upstream.removeprefix('refs/heads/'))
+        else:
+            other = tips.get(upstream.removeprefix('refs/'))
+            oid = tips.get('heads/' + label)
+            state = 'missing' if not other else 'synced' if oid == other else 'different'
+            result[label] = dict(state=state, upstream=upstream[len('refs/remotes/'):])
+            if state == 'different':
+                pairs.append((label, oid, upstream, other))
+    try:
+        counts = tracking_counts(repo, tuple(pairs))
+    except (OSError, subprocess.SubprocessError):
+        # A slow comparison should never prevent opening the graph.
+        return result
+    for label, oid, upstream, other in pairs:
+        key = ('refs/heads/' + label, oid, upstream, other)
+        if key in counts:
+            ahead, behind = counts[key]
+            result[label].update(ahead=ahead, behind=behind,
+                                 state='diverged' if ahead and behind else 'ahead' if ahead else 'behind')
+    return result
+
+def selected_branches(branch):
+    """Keep the string transport for MCP and HTTP. Resolve names to OIDs before Git."""
+    if not isinstance(branch, str):
+        raise ValueError('Invalid branch selection')
+    if branch in ('HEAD', 'ALL'):
+        return []
+    if branch.startswith('MULTI:'):
+        try:
+            names = json.loads(branch[6:])
+        except (ValueError, RecursionError):
+            raise ValueError('Invalid branch selection') from None
+        if (not isinstance(names, list) or len(names) < 2 or
+                any(not isinstance(n, str) or not n.startswith(('heads/', 'remotes/')) for n in names) or
+                len(set(names)) != len(names)):
+            raise ValueError('Invalid branch selection')
+    else:
+        names = [branch]
+    if any(not re.fullmatch(r'(?:heads|remotes|tags)/[^\x00-\x20~^:?*\[\\]+', name) for name in names):
+        raise ValueError('Invalid branch selection')
+    return names
+
 def metadata(repo, repos, branch='HEAD', deadline=None, allow_missing=False):
     deadline = deadline or time.monotonic() + 12
     def read(*args):
@@ -72,26 +141,28 @@ def metadata(repo, repos, branch='HEAD', deadline=None, allow_missing=False):
         if remaining <= 0:
             raise ValueError('History metadata timed out; retry this selection')
         return git(repo, *args, timeout=remaining)
-    if branch not in ('HEAD', 'ALL') and not re.fullmatch(r'(?:heads|remotes|tags)/[^\x00-\x20~^:?*\[\\]+', branch):
-        raise ValueError('Invalid branch selection')
+    selected = selected_branches(branch)
     try:
         head = read('rev-parse', '--verify', 'HEAD^{commit}').strip()
     except subprocess.CalledProcessError:
         head = ''
     try:
-        current = read('symbolic-ref', '--short', 'HEAD').strip()
+        current = read('symbolic-ref', 'HEAD').strip().removeprefix('refs/heads/')
     except subprocess.CalledProcessError:
         current = 'HEAD'
     refs = []
     commit_tips = {}
-    raw = read('for-each-ref', '--format=%(objectname)%09%(*objectname)%09%(refname)%09%(symref)%09%(objecttype)%09%(*objecttype)',
+    upstreams = {}
+    raw = read('for-each-ref', '--format=%(objectname)%09%(*objectname)%09%(refname)%09%(symref)%09%(objecttype)%09%(*objecttype)%09%(upstream)%09%(upstream:remotename)',
               'refs/heads', 'refs/remotes', 'refs/tags')
     for line in raw.splitlines():
-        oid, deref, name, sym, kind_type, peeled_type = line.split('\t')
+        oid, deref, name, sym, kind_type, peeled_type, upstream, remote = line.split('\t')
         if sym:
             continue
         _, kind, label = name.split('/', 2)
         refs.append([deref or oid, kind, label])
+        if kind == 'heads':
+            upstreams[label] = (upstream, remote)
         if (peeled_type or kind_type) == 'commit':
             commit_tips[kind + '/' + label] = deref or oid
         elif kind_type == 'tag':
@@ -101,20 +172,25 @@ def metadata(repo, repos, branch='HEAD', deadline=None, allow_missing=False):
                 commit_tips[kind + '/' + label] = read('rev-parse', '--verify', name + '^{commit}').strip()
             except subprocess.CalledProcessError:
                 pass
+    missing = [name for name in selected if name not in commit_tips]
     if branch == 'HEAD':
         tips = [head] if head else []
     elif branch == 'ALL':
         tips = sorted(set(commit_tips.values()) | ({head} if head else set()))
-    elif branch in commit_tips:
-        tips = [commit_tips[branch]]
-    elif allow_missing:
+    elif missing:
+        if not allow_missing:
+            if len(selected) > 1:
+                raise ValueError('Selected branches unavailable. Edit the selection and retry.')
+            raise ValueError('Selected branch or tag has no readable commit')
         tips = []
     else:
-        raise ValueError('Selected branch or tag has no readable commit')
+        tips = sorted({commit_tips[name] for name in selected})
     label = next(name for name, path in repos.items() if Path(path) == Path(repo))
     data = dict(repos=list(repos), repo=label, head=head, current=current, refs=refs, branch=branch)
-    data['selectionMissing'] = branch not in ('HEAD', 'ALL') and branch not in commit_tips
-    data['version'] = fingerprint([list(repos), label, head, current, refs])
+    data['selectionMissing'] = bool(missing)
+    data['missingBranches'] = missing
+    data['tracking'] = branch_tracking(repo, upstreams, commit_tips)
+    data['version'] = fingerprint([list(repos), label, head, current, refs, data['tracking']])
     data['selectionVersion'] = fingerprint(tips)
     return data, tips
 
@@ -131,7 +207,7 @@ def decode_cursor(token):
         if not hmac.compare_digest(hmac.digest(_CURSOR_KEY, body, 'sha256'), signature):
             raise ValueError()
         payload = json.loads(body)
-        if set(payload) != {'snapshot', 'repo', 'branch', 'query', 'offset', 'start'}:
+        if set(payload) != {'snapshot', 'repo', 'scope', 'offset', 'start'}:
             raise ValueError()
         if any(type(payload[k]) is not int or payload[k] < 0 for k in ('offset', 'start')):
             raise ValueError()
@@ -201,11 +277,13 @@ def history(repo, repos, branch='HEAD', cursor='', limit='50', query=''):
         raise ValueError('Invalid history search')
     limit = int(limit)
     repo_key = str(Path(repo).resolve())
+    # A large selection and a long search must not overflow the bounded cursor.
+    scope = fingerprint([branch, query])
     now = time.monotonic()
     deadline = now + 12
     if cursor:
         position = decode_cursor(cursor)
-        if any(position[k] != v for k, v in [('repo', repo_key), ('branch', branch), ('query', query)]):
+        if position['repo'] != repo_key or position['scope'] != scope:
             raise ValueError('Cursor does not match repository, branch or search')
         snapshot_id = position['snapshot']
         with _SNAPSHOT_LOCK:
@@ -237,8 +315,8 @@ def history(repo, repos, branch='HEAD', cursor='', limit='50', query=''):
         next_offset = offset + limit if len(batch) > limit else None
     next_cursor = None
     if next_offset is not None:
-        next_cursor = encode_cursor(dict(snapshot=snapshot_id, repo=repo_key, branch=branch,
-                                         query=query, offset=next_offset, start=start + len(rows)))
+        next_cursor = encode_cursor(dict(snapshot=snapshot_id, repo=repo_key, scope=scope,
+                                         offset=next_offset, start=start + len(rows)))
     return dict(snapshot['data'], repos=list(repos), rows=rows, query=query,
                 snapshot=snapshot_id, nextCursor=next_cursor, hasMore=next_cursor is not None, start=start)
 
