@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">Codex Git Graph — illustrative preview</title>
+<desc id="desc">Illustration of a commit graph with branch labels, staged and unstaged groups, and a selected file diff. All repository names, people and commits are fictional. This is not a screenshot.</desc>
+<defs><clipPath id="panel"><rect x="30" y="30" width="1140" height="620" rx="14"/></clipPath></defs>
+<rect width="1200" height="680" fill="#0b1018"/>
+<g clip-path="url(#panel)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" fill="#e1e8f2">
+<rect x="30" y="30" width="1140" height="620" fill="#12161d"/>
+<rect x="30" y="30" width="1140" height="98" fill="#1b212b"/>
+<text x="54" y="65" font-size="20" font-weight="600">Git Graph</text>
+<rect x="198" y="44" width="190" height="32" rx="6" fill="#263344"/><text x="213" y="65">demo-workspace ▾</text>
+<rect x="1112" y="44" width="32" height="32" rx="6" fill="#263344"/><g transform="translate(1116 48)" fill="none" stroke="#b9c8db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 4M20 4v6h-6"/></g>
+<rect x="54" y="87" width="240" height="28" rx="5" fill="#111820"/><text x="66" y="106">HEAD · main ▾</text>
+<rect x="306" y="87" width="838" height="28" rx="5" fill="#111820"/><text x="321" y="106" fill="#8495aa">Search commits, authors or hashes</text>
+<rect x="30" y="128" width="1140" height="66" fill="#161c25"/>
+<text x="54" y="153" fill="#b9c8db">▸ Staged changes · 1 file</text>
+<text x="54" y="180" fill="#b9c8db">▸ Unstaged changes · 2 files</text>
+<rect x="30" y="194" width="1140" height="40" fill="#1d3551"/>
+<path d="M68 214 V414 M68 254 C68 274 94 274 94 294 V334 C94 354 68 354 68 374" fill="none" stroke="#81bcff" stroke-width="2.5"/>
+<path d="M68 254 C68 274 94 274 94 294 V334 C94 354 68 354 68 374" fill="none" stroke="#d48bfa" stroke-width="2.5"/>
+
+<path d="M30 234 H1170" stroke="#2a323f"/><circle cx="68" cy="214" r="5" fill="#81bcff"/><text x="124" y="219" font-weight="500">Improve keyboard navigation</text><text x="690" y="219" fill="#81bcff" font-family="monospace">a1b2c3d</text><text x="970" y="219" fill="#9aaabd">Demo Author</text>
+<rect x="785" y="203" width="70" height="23" rx="4" fill="#205187"/><text x="795" y="219" fill="#cdebff">main</text>
+<path d="M30 274 H1170" stroke="#2a323f"/><circle cx="68" cy="254" r="5" fill="#81bcff"/><text x="124" y="259" font-weight="500">Merge search improvements</text><text x="690" y="259" fill="#81bcff" font-family="monospace">b2c3d4e</text><text x="970" y="259" fill="#9aaabd">Demo Author</text>
+<path d="M30 314 H1170" stroke="#2a323f"/><circle cx="94" cy="294" r="5" fill="#d48bfa"/><text x="124" y="299" font-weight="500">Add history search</text><text x="690" y="299" fill="#81bcff" font-family="monospace">c3d4e5f</text><text x="970" y="299" fill="#9aaabd">Demo Author</text>
+<rect x="785" y="283" width="150" height="23" rx="4" fill="#302847"/><text x="795" y="299" fill="#cdebff">feature/search</text>
+<path d="M30 354 H1170" stroke="#2a323f"/><circle cx="94" cy="334" r="5" fill="#d48bfa"/><text x="124" y="339" font-weight="500">Handle empty search results</text><text x="690" y="339" fill="#81bcff" font-family="monospace">d4e5f6a</text><text x="970" y="339" fill="#9aaabd">Demo Author</text>
+<path d="M30 394 H1170" stroke="#2a323f"/><circle cx="68" cy="374" r="5" fill="#81bcff"/><text x="124" y="379" font-weight="500">Add repository selector</text><text x="690" y="379" fill="#81bcff" font-family="monospace">e5f6a7b</text><text x="970" y="379" fill="#9aaabd">Demo Author</text>
+<path d="M30 434 H1170" stroke="#2a323f"/><circle cx="68" cy="414" r="5" fill="#81bcff"/><text x="124" y="419" font-weight="500">Create demo project</text><text x="690" y="419" fill="#81bcff" font-family="monospace">f6a7b8c</text><text x="970" y="419" fill="#9aaabd">Demo Author</text>
+<rect x="30" y="436" width="1140" height="34" fill="#202837"/>
+<text x="54" y="459" fill="#81bcff" font-family="monospace">a1b2c3d</text><text x="150" y="459" font-weight="600">Improve keyboard navigation</text><text x="1130" y="459">×</text>
+<text x="54" y="497" fill="#83c4ff">M</text><text x="80" y="497" font-family="monospace">src/navigation.js</text>
+<rect x="48" y="512" width="1104" height="25" fill="#182c43"/><text x="63" y="530" font-family="monospace" fill="#88bfff">@@ -12,1 +12,2 @@</text>
+<rect x="48" y="537" width="1104" height="25" fill="#3a2027"/><text x="63" y="555" font-family="monospace" fill="#fea7b4">- selectRow(next);</text>
+<rect x="48" y="562" width="1104" height="25" fill="#143327"/><text x="63" y="580" font-family="monospace" fill="#91e1ba">+ selectRow(next);</text>
+<rect x="48" y="587" width="1104" height="25" fill="#143327"/><text x="63" y="605" font-family="monospace" fill="#91e1ba">+ focusRow(next);</text>
+<rect x="30" y="624" width="1140" height="26" fill="#1b212b"/><circle cx="52" cy="637" r="4" fill="#71dab3"/><text x="66" y="642" font-size="12" fill="#a9b6c7">main</text><text x="750" y="642" font-size="12" fill="#a9b6c7">Illustrative preview · fictional data · not a screenshot</text>
+</g><rect x="30" y="30" width="1140" height="620" rx="14" fill="none" stroke="#364252"/>
+</svg>
