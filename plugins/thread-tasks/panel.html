@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Thread Tasks</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#1d1e20); --fg:light-dark(#1e2228,#f1f2f4); --secondary:light-dark(#424952,#d6d8dc);
+  --muted:light-dark(#636c77,#a4a9b1); --line:light-dark(#e9ebee,#323438); --soft:light-dark(#f4f5f6,#282a2e);
+  --selected:light-dark(#fff,#414349); --ring:light-dark(#9098a3,#898e97); --ok:light-dark(#06775c,#5ed8b6);
+  --fill:light-dark(#119977,#56ccab); --active:light-dark(#2762ca,#8ab5ff); --later:light-dark(#ad670d,#edb665);
+}
+* { box-sizing:border-box }
+html { scroll-padding-top:112px }
+body { margin:0 auto; max-width:40rem; padding:0 clamp(12px,4.5vw,22px) 24px; background:var(--bg); color:var(--fg);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased }
+header { position:sticky; top:0; background:var(--bg); padding:17px 0 12px; z-index:1 }
+h1 { display:flex; align-items:center; margin:0; gap:9px; font-size:18px; font-weight:650; letter-spacing:-.45px }
+h1 span,.subtotal,time,h2 span { color:var(--muted); font-size:12px; font-weight:450; letter-spacing:0; font-variant-numeric:tabular-nums }
+h1 span { margin-left:auto; font-size:13px; font-weight:500 }
+progress { display:block; appearance:none; width:100%; height:5px; margin:10px 0 15px; accent-color:var(--fill); background:var(--line); border:none; border-radius:6px; overflow:hidden }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:var(--fill); border-radius:6px }
+progress::-moz-progress-bar { background:var(--fill) }
+nav { display:flex; align-items:center; gap:8px }
+.filters { flex:1; min-width:0; padding:3px; display:grid; gap:2px; grid-template-columns:.75fr 1fr 1fr; border-radius:10px; background:var(--soft) }
+label { position:relative; color:var(--muted); border-radius:7px; font-size:12px; font-weight:550; padding:5px 1px; text-align:center; cursor:pointer }
+label:hover { color:var(--fg) }
+label:has(:checked) { color:var(--fg); background:var(--selected); box-shadow:0 1px 3px #0001,0 0 0 1px #00000006 }
+input[type=radio] { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+button { display:grid; place-items:center; padding:0; border:0; border-radius:8px; background:transparent; color:var(--muted); cursor:pointer }
+button[hidden],[hidden] { display:none }
+#find { width:32px; height:32px }
+#find:hover,#find[aria-expanded=true] { background:var(--soft); color:var(--fg) }
+#query { width:100%; margin-top:9px; padding:7px 10px; color:inherit; background:var(--soft); border:1px solid var(--line); border-radius:8px; font:inherit }
+:focus-visible,label:has(:focus-visible) { outline:2px solid var(--active); outline-offset:2px }
+[role=status],.empty { color:var(--muted); font-size:13px; text-align:center }
+.connection:has([role=status]:not(:empty)),aside:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:10px }
+.connection { flex-wrap:wrap }
+.connection button,aside button { padding:5px; font:inherit; font-size:12px; font-weight:600; color:var(--active) }
+aside { position:fixed; bottom:12px; left:50%; transform:translateX(-50%); z-index:2; max-width:calc(100% - 20px);
+  width:max-content; font-size:13px; padding:5px 10px 5px 15px; background:var(--fg); color:var(--bg); border-radius:12px;
+  box-shadow:0 3px 16px #0002 }
+aside button { color:inherit; text-decoration:underline; text-underline-offset:3px }
+body:has(aside:not([hidden])) { padding-bottom:64px }
+.empty { display:none; margin:30px 0 }
+body:not(:has(.task)):not(:has([role=status]:not(:empty))) .new,
+body:has(#pending:checked):has(.task):not(:has(.task:not(.done,.dropped))) .clear,
+body:has(#closed:checked):has(.task):not(:has(.done,.dropped)) .none { display:block }
+body:has(#no-match.visible) .empty { display:none }
+#no-match.visible { display:block }
+body:not(:has(.task)) h1 span,body:not(:has(.task)) nav,body:not(:has(.task)) progress,
+body:has(#pending:checked) :is(.done,.dropped,.group:not(:has(.task:not(.done,.dropped)))),
+body:has(#closed:checked) :is(.task:not(.done,.dropped),.group:not(:has(.done,.dropped))),
+body:has(#pending:checked) h3:not(:has(~.group .task:not(.done,.dropped))),
+body:has(#closed:checked) h3:not(:has(~.group :is(.done,.dropped))) { display:none }
+summary { cursor:pointer; list-style:none; border-radius:8px }
+summary::-webkit-details-marker { display:none }
+summary:hover { background:var(--soft) }
+.group>summary,.task>summary { display:grid; gap:10px; align-items:center; margin-inline:-6px; padding:9px 6px }
+.group>summary { grid-template-columns:17px minmax(0,1fr) auto; color:var(--muted); font-size:12px; font-weight:550 }
+.group:not([open])>summary { padding-block:11px }
+.group>summary::before,.task>summary::after { content:""; justify-self:center; width:6px; height:6px; color:var(--muted);
+  border:solid currentColor; border-width:1.45px 1.45px 0 0; transform:rotate(45deg); border-radius:0 1px 0 0 }
+.group[open]>summary::before,.task[open]>summary::after { transform:rotate(135deg) translate(-1px,1px) }
+.group[open] .topic,.group:not([open]) .stamp { display:none }
+.stamp time { margin-left:5px; font-size:12px }
+.topic { color:var(--secondary); font-size:13px; font-weight:500 }
+.group:not(:has(.task:not(.done,.dropped))) .subtotal { color:var(--ok) }
+.group+.group { border-top:1px solid var(--line) }
+.group[open] { padding-bottom:5px }
+h3 { margin:12px 0 2px; color:var(--muted); font-size:12px; font-weight:550; display:flex; align-items:center; gap:10px }
+h3::after { content:""; flex:1; height:1px; background:var(--line) }
+.task { --tone:var(--ring); margin:1px 0 }
+.task>summary { grid-template-columns:17px minmax(0,1fr) 12px; align-items:start; padding-block:10px }
+.task>summary::after { margin-top:6px; opacity:.76 }
+.task[open]>summary::after,.task>summary:hover::after { opacity:1 }
+b,.topic { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+b { font-weight:500; letter-spacing:-.08px }
+.task[open] b { white-space:normal }
+.task button { width:30px; height:30px; margin:-5px -6.5px; border-radius:50% }
+.task button:hover i { outline:4px solid color-mix(in srgb,var(--tone) 17%,transparent) }
+i { align-self:start; justify-self:center; display:grid; place-content:center; width:16px; height:16px; margin-top:2px;
+  border:1.5px solid currentColor; border-radius:50%; color:var(--tone) }
+button i { align-self:center; margin:0 }
+.done { --tone:var(--ok) }
+.done i { background:var(--tone); border-color:var(--tone); color:var(--bg) }
+.done i::before { content:""; height:7px; width:3px; border:solid currentColor; border-width:0 1.65px 1.65px 0; transform:translateY(-.6px) rotate(45deg) }
+.done b { color:var(--secondary) }
+.doing { --tone:var(--active) }
+.doing i::before { content:""; border-radius:50%; width:8px; height:8px; background:currentColor }
+.doing b { font-weight:600 }
+.doing:not([open])>summary { background:color-mix(in srgb,var(--tone) 8%,var(--bg)) }
+.later { --tone:var(--later) }
+.later i::before { content:""; height:6px; width:2px; border-inline:2px solid currentColor }
+.dropped b { text-decoration:line-through; color:var(--muted) }
+.dropped i::before { content:"×"; font:600 13px/1 sans-serif }
+.task[open] { margin:2px -6px; padding:0 6px; background:var(--soft); border-radius:10px }
+section { padding:0 10px 13px 27px }
+section p { margin:0 0 12px; font-size:13px; line-height:1.5; color:var(--secondary) }
+h2 { display:flex; align-items:baseline; justify-content:space-between; gap:5px; margin:1px 0 8px; font-size:12px; font-weight:600 }
+h2 span { font-size:11px }
+ol { list-style:none; margin:0 0 0 4px; padding:0; font-size:12px; color:var(--secondary) }
+li { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:2px 5px; padding-left:13px }
+li:not(:last-child) { padding-bottom:7px }
+li:not(:last-child)::before { content:""; position:absolute; left:0; top:9px; height:100%; border-left:1px solid color-mix(in srgb,var(--muted) 35%,transparent) }
+li::after { content:""; position:absolute; top:6px; left:-2.5px; width:6px; height:6px; border-radius:50%; background:var(--ring) }
+li:last-child::after { background:var(--tone) }
+li time { font-size:12px }
+small { grid-column:1/-1; font-size:12px; color:var(--muted) }
+@media(max-width:300px) {
+  .group>summary,.task>summary { gap:7px }
+  section { padding-left:14px; padding-right:3px }
+  .filters { grid-template-columns:.6fr 1fr 1fr }
+  label { font-size:11px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  progress::-webkit-progress-value { transition:width .25s }
+  summary,button,label { transition:background-color .14s }
+  summary::after,summary::before { transition:transform .14s }
+}
+</style>
+<header>
+  <h1>Thread Tasks <span></span></h1>
+  <progress aria-label="Closed" value="0"></progress>
+  <nav aria-label="Task filters">
+    <div class="filters" role="radiogroup" aria-label="Status">
+      <label><input type="radio" name="filter" id="all" checked>All</label>
+      <label><input type="radio" name="filter" id="pending">Open</label>
+      <label><input type="radio" name="filter" id="closed">Closed</label>
+    </div>
+    <button hidden id="find" aria-label="Search" aria-controls="query" aria-expanded="false" title="Search">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.8"/><path d="m13 13 4 4"/></svg>
+    </button>
+  </nav>
+  <input hidden id="query" type="search" aria-label="Search tasks" placeholder="Search tasks and notes" autocomplete="off">
+</header>
+<main></main>
+<p class="empty new">Ask Codex to track a task in this chat.</p>
+<p class="empty clear">All tasks are closed.</p>
+<p class="empty none">No closed tasks yet.</p>
+<p class="empty" id="no-match">No matching tasks.</p>
+</html>

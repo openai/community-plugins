@@ -1,0 +1,4 @@
+interface:
+  display_name: "Track tasks"
+  short_description: "Track requests and check progress in this chat"
+  default_prompt: "Use $track-tasks to keep a checklist for this chat and check it before replying."
