@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test:local-review-workbench": "node --test tests/local-review-workbench/*.test.mjs",
+    "test:taisly-video-publisher": "node --test tests/taisly-video-publisher/unit/*.test.mjs tests/taisly-video-publisher/integration/*.test.mjs tests/taisly-video-publisher/security/*.test.mjs",
     "validate": "npm run validate:marketplace && node scripts/validate-grafana.mjs && npm run validate:reviewops-auditor-benchmark && npm run validate:react-native-to-swiftui && npm run validate:autodesk-fusion && npm run validate:pcba-engineering",
     "validate:marketplace": "node scripts/validate-marketplace.mjs",
     "validate:grafana": "node scripts/validate-grafana.mjs",
