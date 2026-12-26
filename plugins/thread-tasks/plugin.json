@@ -1,0 +1,42 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "thread-tasks",
+  "version": "0.1.1",
+  "description": "Track requests in a per-chat checklist, keep a history of changes, and review unfinished work before replying.",
+  "author": {
+    "name": "Fuze5k",
+    "url": "https://github.com/Fuze5k"
+  },
+  "homepage": "https://github.com/Fuze5k/thread-tasks",
+  "repository": "https://github.com/Fuze5k/thread-tasks",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "checklist",
+    "tasks"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Thread Tasks",
+        "shortDescription": "Track tasks and history in each chat",
+        "longDescription": "Keep a compact checklist beside a conversation. Review open items, update progress and undo a click. Requires Python 3.10+ and a local Codex session.",
+        "developerName": "Fuze5k",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/Fuze5k/thread-tasks",
+        "privacyPolicyURL": "https://github.com/Fuze5k/thread-tasks/blob/main/plugins/thread-tasks/PRIVACY.md",
+        "defaultPrompt": [
+          "Track the requests in this chat and show the task panel.",
+          "Show my remaining tasks in this chat."
+        ],
+        "brandColor": "#0B806B",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
