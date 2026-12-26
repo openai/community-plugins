@@ -1,0 +1,27 @@
+{
+  "name": "agent-task-hub",
+  "version": "0.1.0",
+  "description": "Track work across conversations or a Markdown board, hand off tasks, and see what needs your attention today.",
+  "author": {
+    "name": "mchades",
+    "url": "https://github.com/mchades"
+  },
+  "homepage": "https://github.com/openai/community-plugins/tree/main/plugins/agent-task-hub",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["task-management", "handoffs", "standup", "productivity"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Task Hub",
+    "shortDescription": "Organize work across chats",
+    "longDescription": "Use one conversation to track work across Codex threads or a Markdown board. Get a read-only briefing with one next step per task. Ask explicitly to update status or hand work to a new thread. Sidebar operations depend on the tools available in your session.",
+    "developerName": "mchades",
+    "category": "Productivity",
+    "websiteURL": "https://github.com/mchades/agent-task-hub",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Use $agent-task-hub:manage-tasks to brief me on the bundled example board. Make no changes.",
+      "Use $agent-task-hub:manage-tasks to prioritize the list I paste here. Suggest next steps without changing anything."
+    ]
+  }
+}

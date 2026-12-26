@@ -1,0 +1,7 @@
+interface:
+  display_name: "Manage Tasks"
+  short_description: "Organize tasks and prepare read-only briefings"
+  default_prompt: "Use $agent-task-hub:manage-tasks to brief me on the bundled example board. Make no changes."
+
+policy:
+  allow_implicit_invocation: false
