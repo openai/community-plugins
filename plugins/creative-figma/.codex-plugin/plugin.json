@@ -1,0 +1,44 @@
+{
+  "name": "creative-figma",
+  "version": "0.1.5",
+  "description": "Revise editable Figma layers, add alternatives to the same page and verify each change. Requires the separate Creative Figma CLI and a local terminal.",
+  "author": {
+    "name": "Rafael Caferati",
+    "email": "Rafael@caferati.dev",
+    "url": "https://caferati.dev"
+  },
+  "homepage": "https://github.com/rcaferati/creative-figma-cli#readme",
+  "repository": "https://github.com/rcaferati/creative-figma-cli",
+  "license": "MIT",
+  "keywords": [
+    "figma",
+    "design",
+    "cli",
+    "cape"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Creative Figma CLI",
+    "shortDescription": "Edit and verify Figma designs",
+    "longDescription": "Creative Agency, Predictable Execution (CAPE) in Figma. Give the agent room to explore with JavaScript recipes, then check exactly which editable layers changed. Revise a frame in place, add alternatives on the same page or promote a chosen design while preserving the originals. A separate read verifies each write. Inspect interrupted operations without replaying them.\n\nThis desktop skill requires a local terminal, Node.js 22.13 or later and a separate installation of creative-figma@0.1.5 from npm. The guide works offline. Live work requires a permitted Figma Design file and a local Desktop bridge on macOS or a dedicated Chrome profile on macOS or Windows. Use disposable files for Chrome. The default Autonomous mode allows requested changes without a second approval. Local checks do not guarantee cloud persistence. This project is independent of Figma.",
+    "developerName": "Rafael Caferati",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/rcaferati/creative-figma-cli",
+    "supportURL": "https://github.com/rcaferati/creative-figma-cli/issues",
+    "privacyPolicyURL": "https://github.com/rcaferati/creative-figma-cli/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "Explain the Last Light example with the offline guide. Keep Figma closed and install nothing.",
+      "Propose two alternatives on the existing Drafts page in my paired test file. Stop before applying.",
+      "Change just the event time on my verified poster to 20:00 and check the other layers."
+    ],
+    "brandColor": "#10142C",
+    "brandColorDark": "#D0FE63",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}
