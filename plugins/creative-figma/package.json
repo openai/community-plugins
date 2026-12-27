@@ -1,0 +1,10 @@
+{
+  "name": "@community-plugins/creative-figma",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Pinned CLI for offline marketplace tests of the Creative Figma CLI skill",
+  "license": "MIT",
+  "devDependencies": {
+    "creative-figma": "0.1.5"
+  }
+}
