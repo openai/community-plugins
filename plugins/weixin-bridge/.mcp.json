@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "weixin_bridge_mcp": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--ignore-scripts",
+        "--package=weixin-bridge-mcp@0.3.3",
+        "weixin-bridge-mcp"
+      ],
+      "startup_timeout_sec": 120
+    }
+  }
+}

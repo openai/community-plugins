@@ -1,0 +1,39 @@
+{
+  "name": "weixin-bridge",
+  "version": "0.1.0",
+  "description": "Connect a desktop Codex conversation to personal WeChat through Weixin Bridge MCP.",
+  "author": {
+    "name": "joinwell52-AI",
+    "url": "https://github.com/joinwell52-AI"
+  },
+  "homepage": "https://github.com/joinwell52-AI/weixin-bridge",
+  "repository": "https://github.com/joinwell52-AI/weixin-bridge",
+  "license": "MIT",
+  "keywords": [
+    "wechat",
+    "weixin",
+    "mcp",
+    "微信桥"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "微信桥 · Weixin Bridge",
+    "shortDescription": "Continue a Codex chat from WeChat.",
+    "longDescription": "Pair on your computer and continue a selected conversation on your phone. Requires Node.js 22.13+, npm and a running desktop host. Existing profiles may reconnect automatically.",
+    "category": "Productivity",
+    "developerName": "joinwell52-AI",
+    "websiteURL": "https://github.com/joinwell52-AI/weixin-bridge",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "介绍微信桥的连接步骤，先不要连接或发消息。",
+      "Explain how to connect this chat to WeChat without pairing or sending anything."
+    ]
+  }
+}
