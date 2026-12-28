@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cross-post a short video"
+  short_description: "Check destinations, preview a video and verify delivery"
+  default_prompt: "Use $taisly-video-publisher:cross-post-video to list my connected accounts. Do not publish or connect any accounts."
+policy:
+  allow_implicit_invocation: false

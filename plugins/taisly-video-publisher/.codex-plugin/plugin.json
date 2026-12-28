@@ -1,0 +1,33 @@
+{
+  "name": "taisly-video-publisher",
+  "version": "0.2.0",
+  "description": "Preview and cross-post a short video from an attachment, upload or public link to TikTok, Instagram Reels, YouTube Shorts, Facebook and X. Check delivery for each destination.",
+  "author": {
+    "name": "Taisly Group",
+    "url": "https://taisly.com"
+  },
+  "homepage": "https://docs.taisly.com/docs/mcp",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "MIT",
+  "keywords": ["short-video", "cross-posting", "social-media", "taisly"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Taisly Video Publisher",
+    "shortDescription": "Check and cross-post short videos.",
+    "longDescription": "Attach a video in a supported client, upload it through Taisly or share a public video link. Check the caption and settings for each account, review the publishing time and confirm the preview. Track delivery on each platform. Requires Taisly OAuth and connected social accounts.",
+    "developerName": "Taisly Group",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "MCP", "Skills"],
+    "websiteURL": "https://taisly.com",
+    "privacyPolicyURL": "https://taisly.com/privacy-policy",
+    "termsOfServiceURL": "https://taisly.com/terms-and-conditions",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "defaultPrompt": [
+      "Use $taisly-video-publisher:cross-post-video to list my connected accounts. Do not publish or connect any accounts.",
+      "Preview my attached video for Instagram Reels and TikTok. Stop before publishing.",
+      "Check which accounts received my last video and which are still pending."
+    ]
+  }
+}
