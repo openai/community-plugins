@@ -4,6 +4,9 @@ plugins/grafana-observability/native/*.node binary
 vendor/grafana-observability-source/qualification.patch whitespace=-blank-at-eol
 # These source/runtime bytes are verified against committed build receipts on
 # every host. Do not turn LF into CRLF during a Windows checkout.
+plugins/cape/** text eol=lf
+# Retain the upstream license's final blank line.
+plugins/cape/LICENSES/CC-BY-4.0.txt whitespace=-blank-at-eof
 plugins/autodesk-fusion/** text eol=lf
 plugins/autodesk-fusion/native/*.node binary
 # Preserve exact collected upstream license bytes, including original line
