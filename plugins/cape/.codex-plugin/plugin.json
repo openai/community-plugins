@@ -1,0 +1,35 @@
+{
+  "name": "cape",
+  "version": "1.0.0",
+  "description": "Apply the CAPE Principle to agent architectures, interfaces and workflows. Use seven recipes and fifteen conclusions offline.",
+  "author": {
+    "name": "Rafael Caferati",
+    "url": "https://github.com/rcaferati"
+  },
+  "homepage": "https://github.com/rcaferati/cape-principle#readme",
+  "repository": "https://github.com/rcaferati/cape-principle",
+  "license": "CC-BY-4.0 AND CC0-1.0",
+  "keywords": [
+    "cape",
+    "agents",
+    "architecture",
+    "workflows"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": false,
+  "interface": {
+    "displayName": "The CAPE Principle",
+    "shortDescription": "Design agent environments and diagnose lost choices",
+    "longDescription": "Compare agent designs under the same constraints, diagnose a failed action or draft project guidance. Seven recipes and fifteen conclusions are bundled with the skill. No additional service or executable is required.",
+    "developerName": "Rafael Caferati",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/rcaferati/cape-principle",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Use $cape:cape to compare two agent workflows for the same goal and budget.",
+      "Use $cape:cape to assess whether to retry an order update after a timeout. Work on paper only."
+    ]
+  }
+}
