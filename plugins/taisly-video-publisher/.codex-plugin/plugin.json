@@ -1,7 +1,7 @@
 {
   "name": "taisly-video-publisher",
-  "version": "0.1.0",
-  "description": "Validate and cross-post a public short video to connected TikTok, Instagram Reels, YouTube Shorts, Facebook and X accounts through Taisly. Check delivery for each destination.",
+  "version": "0.2.0",
+  "description": "Preview and cross-post a short video from an attachment, upload or public link to TikTok, Instagram Reels, YouTube Shorts, Facebook and X. Check delivery for each destination.",
   "author": {
     "name": "Taisly Group",
     "url": "https://taisly.com"
@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "Taisly Video Publisher",
     "shortDescription": "Check and cross-post short videos.",
-    "longDescription": "Check a public video URL and caption against each destination's requirements. Preview the accounts, timing and settings before publishing. Verify delivery on each platform with the returned history ID. Requires Taisly OAuth and connected social accounts.",
+    "longDescription": "Attach a video in a supported client, upload it through Taisly or share a public video link. Check the caption and settings for each account, review the publishing time and confirm the preview. Track delivery on each platform. Requires Taisly OAuth and connected social accounts.",
     "developerName": "Taisly Group",
     "category": "Productivity",
     "capabilities": ["Read", "Write", "MCP", "Skills"],
@@ -26,7 +26,7 @@
     "composerIcon": "./assets/icon.png",
     "defaultPrompt": [
       "Use $taisly-video-publisher:cross-post-video to list my connected accounts. Do not publish or connect any accounts.",
-      "Preview my short video for Instagram Reels and TikTok. Stop before publishing.",
+      "Preview my attached video for Instagram Reels and TikTok. Stop before publishing.",
       "Check which accounts received my last video and which are still pending."
     ]
   }

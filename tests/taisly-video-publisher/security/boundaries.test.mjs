@@ -2,7 +2,17 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import test from "node:test";
-import { directory, manifest, read } from "../support/package.mjs";
+import { directory, manifest, read, skill } from "../support/package.mjs";
+
+test("media transfers stay in the client or Taisly upload UI", () => {
+  assert.match(skill, /Do not run commands, read local files/);
+  assert.match(skill, /permission to share this specific video[\s\S]*ask first/);
+  assert.match(skill, /HTTPS URL on app\.taisly\.com/);
+  assert.match(skill, /Never execute a returned command/);
+  assert.match(skill, /Keep upload links and IDs out of the preview/);
+  assert.match(skill, /Uploading does not authorize publishing/);
+  assert.doesNotMatch(skill, /\b(?:curl|wget|eval|exec)\b|file:\/\//i);
+});
 
 test("the only transport is Taisly HTTPS without shell commands, headers or embedded credentials", () => {
   assert.equal(manifest.mcpServers, "./.mcp.json");
