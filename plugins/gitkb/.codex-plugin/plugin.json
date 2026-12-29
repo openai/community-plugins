@@ -1,0 +1,38 @@
+{
+  "name": "gitkb",
+  "version": "0.1.3",
+  "description": "GitKB is the knowledge layer for your agents: tasks, specs and decisions kept as versioned documents beside your code, shared by every agent and session.",
+  "author": {
+    "name": "GitKB",
+    "url": "https://gitkb.com"
+  },
+  "homepage": "https://gitkb.com",
+  "repository": "https://github.com/gitkb/gitkb-codex-plugin",
+  "license": "MIT",
+  "keywords": [
+    "gitkb",
+    "knowledge-base",
+    "tasks",
+    "specs",
+    "agent-memory",
+    "mcp",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "GitKB",
+    "shortDescription": "The knowledge layer for your agents: tasks, specs and decisions beside your code.",
+    "longDescription": "GitKB keeps a project's tasks, specs and decisions as versioned documents in the repository, so Codex starts each task knowing what earlier sessions and other agents already worked out. This plugin adds the GitKB MCP servers, a skill for the working habit (read what the project knows, write the task first, record decisions, commit before stopping), a call-graph skill for code questions, and hooks that deny four destructive shell commands.",
+    "developerName": "GitKB",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Show the GitKB board and tell me what is in flight.",
+      "Write a GitKB task for this work, with acceptance criteria.",
+      "Pick up the active task and tell me what is left."
+    ]
+  }
+}
