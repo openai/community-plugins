@@ -29,6 +29,8 @@ absence of generated/private files, runs every Node `*.test.mjs` file under
 Python `test_*.py` cases. It requires Python 3.14 and the actual Text-to-CAD CAD
 kernel dependencies; a missing runtime is an error with setup guidance.
 
+The [Altium handoff regression](integration/test_altium_handoff.py) creates a capture using an isolated copy of the [standalone Altium plugin](../../plugins/altium/README.md). It removes that copy before replaying the purchasing workbook, checks a supplied STEP against a lid and traces changed inputs through explicit exchange records. The fixture uses opaque board files, a generated STEP and prescribed motion. It exercises no live Designer operations.
+
 The copied-package check runs `--help`; it verifies that the package can start
 without repository-relative imports. The functional suite separately builds
 real BRep geometry, exports and re-reads STEP/STL, and runs the delivered

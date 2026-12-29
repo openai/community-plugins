@@ -1,0 +1,31 @@
+{
+  "name": "altium",
+  "version": "0.1.0-preview.1",
+  "description": "Review Altium Designer projects, compare schematic and PCB pins, stage edits on copies and check supplied manufacturing exports.",
+  "author": {
+    "name": "Tony Loehr",
+    "url": "https://github.com/tonyloehr"
+  },
+  "homepage": "https://github.com/openai/community-plugins/tree/main/plugins/altium",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["altium", "designer", "pcb", "schematic", "electronics", "gerber", "netlist"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Altium",
+    "shortDescription": "Review Altium board changes",
+    "longDescription": "Find reversed pins, stage a layout change on a copy and check a saved board revision against its BOM, placements and fabrication files. The examples and export checks run offline. Native imports, edits and rule checks require licensed Altium Designer on Windows. Live schematic access uses the optional Designer MCP extension.",
+    "developerName": "Tony Loehr",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/openai/community-plugins/tree/main/plugins/altium",
+    "capabilities": ["Read", "Write"],
+    "brandColor": "#924A15",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Use $use-altium to review the indicator example. Which pins changed? Leave the files untouched.",
+      "Use $modify-altium-design to plan restoring LED_A on a copy. Stop before editing.",
+      "Use $verify-altium-design to compare the two example pin tables. Show missing and extra pins."
+    ]
+  }
+}

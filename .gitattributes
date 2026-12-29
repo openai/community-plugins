@@ -21,6 +21,8 @@ plugins/autodesk-fusion/docs/native-dependencies.json linguist-generated=true
 plugins/autodesk-fusion/docs/support-matrix.md linguist-generated=true
 plugins/autodesk-fusion/docs/autodesk-fusion-*.md linguist-generated=true
 docs/autodesk-fusion-*.md text eol=lf
+# Preserve the Designer script and example bytes across qualification hosts.
+plugins/altium/** text eol=lf
 # PCBA runtime and hash-bound public fixtures/evidence keep exact checkout bytes.
 plugins/pcba-engineering/** text eol=lf
 tests/pcba-engineering/fixtures/** -text

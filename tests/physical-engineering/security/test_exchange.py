@@ -2,11 +2,12 @@
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
 import unittest
+
+from support.tool_exchange import shell_examples
 
 
 PLUGIN = Path(__file__).resolve().parents[3] / 'plugins/physical-engineering'
@@ -41,8 +42,7 @@ class ExchangeTest(unittest.TestCase):
                         '--input', source, '--output', output, error=error)
 
     def test_documented_calculation_detects_stale_input_and_preserves_baseline(self):
-        guide = (PLUGIN / 'references/tool-exchange.md').read_text()
-        initial, changed, revised = re.findall(r'^```sh\n(.*?)^```$', guide, re.M | re.S)
+        initial, changed, revised = shell_examples(PLUGIN, 'Keep an export or analysis tied to its inputs')
         def run(block, cwd, expected):
             proc = subprocess.run(['sh', '-ec', block], cwd=cwd, capture_output=True, text=True,
                                   env={**os.environ, 'PE_PLUGIN': str(PLUGIN)})

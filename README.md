@@ -52,6 +52,13 @@ To fetch only React Native to SwiftUI, use:
 plugins/react-native-to-swiftui
 ```
 
+To fetch only Altium, use these paths.
+
+```text
+.agents/plugins
+plugins/altium
+```
+
 To fetch only Autodesk Fusion interoperability, use:
 
 ```text
@@ -95,6 +102,9 @@ codex plugin add reviewops-auditor-benchmark@community-plugins
 # Or install the bounded native-migration workflow.
 codex plugin add react-native-to-swiftui@community-plugins
 
+# Or compare Altium pin lists and check supplied board exports.
+codex plugin add altium@community-plugins
+
 # Or install the Fusion interoperability preview (starts in synthetic fixture mode).
 codex plugin add autodesk-fusion@community-plugins
 
@@ -124,6 +134,7 @@ are picked up.
 | [ReviewOps Auditor + Benchmark](plugins/reviewops-auditor-benchmark/README.md) | Normalize sanitized review-run exports, audit evaluation validity, benchmark lanes, and emit shadow-only guidance offline. | [Guide](plugins/reviewops-auditor-benchmark/README.md)                                                                    |
 | [Local Review Workbench](plugins/local-review-workbench/README.md) | Explain a change, guide human review, and validate findings from bounded local review passes. Skills-only preview. | [Guide](plugins/local-review-workbench/README.md) |
 | [React Native to SwiftUI](plugins/react-native-to-swiftui/README.md)           | Plan a bounded React Native/Expo feature migration, then port one explicitly approved slice with deterministic SwiftUI parity checks. | [Guide](plugins/react-native-to-swiftui/README.md) |
+| [Altium](plugins/altium/README.md) | Compare schematic and PCB pins, stage changes on copies and check manufacturing exports. | [Find the reversed LED](plugins/altium/README.md#safe-first-run) |
 | [Autodesk Fusion](plugins/autodesk-fusion/README.md) | Connect typed CAD/CAM operations, scoped Autodesk data, reviewed cloud recipes and engineering evidence; live qualification required. | [Guide](plugins/autodesk-fusion/README.md) |
 | [Siemens NX](plugins/siemens-nx/README.md) | Review an NX part change, compare material and verify fit. Native operations require licensed Windows qualification. | [The 2 mm shift](plugins/siemens-nx/examples/port-shift/README.md) |
 | [Physical Engineering](plugins/physical-engineering/README.md) | Design parts and assemblies, check fit and motion, and trace which results a revision affects. | [Lantern 65 Studio](docs/media/physical-engineering/lantern-65-studio/README.md) · [Watch the flight](docs/media/physical-engineering/lantern-65-studio/README.md#four-rings-and-a-roll) · [Examples](docs/media/physical-engineering/README.md) |
@@ -159,6 +170,12 @@ read-only parity-planning prompt:
 
 ```text
 Use $plan-react-native-port to inspect only the declared React Native feature and propose a SwiftUI parity contract. Do not edit files yet.
+```
+
+[Altium](plugins/altium/README.md) includes an offline three-net example. Try it with Python 3.14 and no Designer installation. Live schematic access requires a separate Designer MCP connection. Native imports, edits and checks still need [licensed Windows testing](plugins/altium/references/altium-qualification.md).
+
+```text
+Use $use-altium to review the indicator example. Which pins changed? Leave the files untouched.
 ```
 
 Autodesk Fusion requires Codex and Node.js 22.19 or newer. It declares `Read`
@@ -257,6 +274,7 @@ codex plugin marketplace upgrade community-plugins
 # Reinstall a plugin after a new version is published.
 codex plugin add grafana-observability@community-plugins
 codex plugin add reviewops-auditor-benchmark@community-plugins
+codex plugin add altium@community-plugins
 codex plugin add react-native-to-swiftui@community-plugins
 codex plugin add autodesk-fusion@community-plugins
 codex plugin add siemens-nx@community-plugins

@@ -1,6 +1,6 @@
 # Compatibility and qualification
 
-Physical Engineering `0.5.0-preview.3` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
+Physical Engineering `0.5.0-preview.4` ships three Codex skills and local command-line tools. Choose dependencies by task. The [exchange guide](tool-exchange.md) lists the files to bring from each editor.
 
 | Task | Requirements | What the checks establish |
 | --- | --- | --- |
@@ -26,6 +26,8 @@ codex plugin marketplace add openai/community-plugins --ref main \
   --sparse .agents/plugins --sparse plugins/physical-engineering
 ```
 
+To also prepare Altium snapshots in the same checkout, include `--sparse plugins/altium` in the command above and install `altium@community-plugins` separately. Receiving a [reviewed snapshot](tool-exchange.md#receive-an-altium-snapshot) needs only Physical Engineering, starting with `0.5.0-preview.4`.
+
 For a local checkout, use `codex plugin marketplace add /absolute/path/to/community-plugins` in place of that command. Then install or reinstall the plugin.
 
 ```sh
@@ -40,7 +42,7 @@ export PE_PLUGIN="/replace/with/the/installed/plugin/root"
 python3 "$PE_PLUGIN/scripts/engineering.py" --help
 ```
 
-Run examples in a separate writable project folder. For CAD work, [prepare the runtime](assembly-designs.md#prepare-the-runtime-once).
+Run examples in a separate writable project folder. For CAD work, [prepare the runtime](assembly-designs.md#prepare-the-runtime-once). The pins changed in `0.5.0-preview.4`. If upgrading, run setup again with a new `PE_RUNTIME` directory and use its `bin/python` for `PE_PYTHON`. Keep the earlier runtime for reproducing older studies.
 
 ### Try a commit without replacing your catalog
 

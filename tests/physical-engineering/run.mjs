@@ -66,6 +66,7 @@ try {
   for (const required of [
     "README.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "assets/icon.svg",
     "scripts/engineering.py", "scripts/requirements.txt",
+    "scripts/assembly_catalog/altium_handoff.py",
     "scripts/board.py", "scripts/circuit.py", "scripts/assembly_fit.py", "scripts/exchange.py",
     "references/tool-exchange.md", "references/imported-assembly.md", "references/step-examples.md",
     "references/lantern-65-studio/README.md", "references/lantern-65-studio/motion.csv",

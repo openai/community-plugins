@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verify an Altium Design"
+  short_description: "Compare pins and check Designer outputs"
+  default_prompt: "Use $verify-altium-design to compare the two example pin tables. Show missing and extra pins."
+policy:
+  allow_implicit_invocation: true

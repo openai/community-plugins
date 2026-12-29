@@ -1,6 +1,6 @@
 {
   "name": "physical-engineering",
-  "version": "0.5.0-preview.3",
+  "version": "0.5.0-preview.4",
   "description": "Design parts and assemblies, check fit and motion, and trace changes across CAD, electronics, simulations and test results.",
   "author": {
     "name": "Tony Loehr",
