@@ -1,0 +1,36 @@
+{
+  "name": "crowdians",
+  "version": "1.0.0",
+  "description": "Find project decisions and send drafts to Crowdians for human review.",
+  "author": {
+    "name": "Crowdians",
+    "url": "https://crowdians.com"
+  },
+  "homepage": "https://crowdians.com/docs/mcp",
+  "keywords": [
+    "decisions",
+    "documentation",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Crowdians",
+    "shortDescription": "Find and record project decisions",
+    "longDescription": "Search and read registered decisions. On request, send summaries to a repository inbox for manual review. Requires a Crowdians account and OAuth. Tool access depends on repository permissions.",
+    "developerName": "Crowdians",
+    "category": "Productivity",
+    "websiteURL": "https://crowdians.com",
+    "privacyPolicyURL": "https://crowdians.com/privacy",
+    "termsOfServiceURL": "https://crowdians.com/terms",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Find registered decisions about scheduling in Crowdians.",
+      "Save this decision to my Crowdians review inbox."
+    ]
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Sang0424/crowdians-oss"
+}
