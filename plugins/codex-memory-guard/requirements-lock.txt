@@ -1,0 +1,2 @@
+# Codex RAM Guard runtime and unit tests use only the Python 3.11+ standard library.
+# No third-party Python distributions to pin.

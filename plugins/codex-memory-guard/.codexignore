@@ -1,0 +1,10 @@
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+.env.*
+.git/
+.venv/
+*.cmg-backup-*
+memory-guard/

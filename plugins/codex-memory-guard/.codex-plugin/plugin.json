@@ -1,0 +1,53 @@
+{
+  "name": "codex-memory-guard",
+  "version": "2.3.13",
+  "requires_local_executor": true,
+  "description": "Find duplicate MCP servers in Codex Desktop. On Windows, trim idle RAM without closing chats.",
+  "author": {
+    "name": "Codex RAM Guard contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "memory",
+    "ram",
+    "codex-desktop",
+    "memory-usage",
+    "mcp",
+    "reaper",
+    "multiplexer",
+    "performance",
+    "diagnostics",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "skills": "./skills/",
+  "scripts": "./scripts/",
+  "interface": {
+    "displayName": "Codex RAM Guard",
+    "shortDescription": "Trim idle MCP RAM on Windows",
+    "longDescription": "See how much RAM your Codex tools use. Start with a read-only report, then optionally let Windows trim idle duplicate MCP servers when memory runs low. Auto Clean keeps tools connected.",
+    "developerName": "Codex RAM Guard contributors",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "logo": "./assets/icon.svg",
+    "screenshots": ["./assets/auto-clean-cli.png"],
+    "composerIcon": "./assets/icon.svg",
+    "brandColor": "#10A37F",
+    "defaultPrompt": [
+      "Audit Codex memory and preview duplicate tool processes.",
+      "Prepare an aggregate memory report I can share.",
+      "Inspect my local tool launchers for unnecessary wrappers."
+    ],
+    "websiteURL": "https://github.com/DZRWorks/codex-memory-guard",
+    "supportURL": "https://github.com/DZRWorks/codex-memory-guard/blob/main/SUPPORT.md",
+    "privacyPolicyURL": "https://github.com/DZRWorks/codex-memory-guard/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/DZRWorks/codex-memory-guard/blob/main/TERMS.md"
+  },
+  "homepage": "https://github.com/DZRWorks/codex-memory-guard",
+  "repository": "https://github.com/DZRWorks/codex-memory-guard"
+}
