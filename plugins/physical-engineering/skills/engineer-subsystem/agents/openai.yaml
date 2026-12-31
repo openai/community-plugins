@@ -1,0 +1,6 @@
+interface:
+  display_name: "Engineer a Subsystem"
+  short_description: "Design and revise parts, assemblies and electronics"
+  default_prompt: "Use $engineer-subsystem to build the two-jaw slot gauge. Measure the 4.0 ± 0.1 mm opening and show the assembly."
+policy:
+  allow_implicit_invocation: true

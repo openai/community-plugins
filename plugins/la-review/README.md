@@ -2,22 +2,30 @@
 
 Loupe is the `la-review` Codex plugin. Invoke `$la-review:loupe` to run independent specialist reviewers, verify their candidate findings, and consolidate the evidence for a selected Git scope.
 
-Loupe requires stable Codex CLI 0.137.0+, Python 3.6+, Bash, Git, `jq`, and at least one authenticated `codex` or `claude` reviewer executable. It supports Ubuntu 18.04+ and macOS 14+; native Windows and WSL are not supported.
+Loupe requires stable Codex CLI 0.137.0+, Python 3.6+, Bash, Git, and at least one authenticated `codex` or `claude` reviewer executable. It supports Ubuntu 18.04+ and macOS 14+; native Windows and WSL are not supported.
 
-## Data and permissions
+## First prompt
 
-Loupe has no hosted service, plugin-owned account, telemetry collector, or external data store. The active Codex session resolves the requested Git scope and saves a verification diff in a private temporary directory. The bundled Python runner then launches the locally installed `codex` and, when available, `claude` CLIs. Each child reviewer can inspect repository files and command output beyond that diff; material it reads may enter the context sent to the user's configured OpenAI or Anthropic provider. Authentication, quota, and provider-side retention follow the user's CLI and provider configuration. Review only material that the user is authorized to send to those providers.
+Start in a disposable Git repository with one small uncommitted change. Choose a repository whose files and history you can share with your configured reviewer providers.
 
-The child Codex reviewers use a `workspace-write` sandbox, and Claude uses automatic permission mode. Loupe instructs them to review without editing source files, staging, committing, or installing dependencies, while allowing local validation and manual tests. That instruction is a behavioral contract, not a filesystem barrier: tests and reviewer tools may create caches or temporary files, and a child process has the permissions of its configured mode. The outer runner also needs access to the CLIs' normal user-level state under locations such as `~/.codex/` and `~/.claude/` for authentication, configuration, and session operation. No plugin-owned credential store is created.
+`$la-review:loupe`
 
-## Local artifacts and retention
+Loupe reviews staged, unstaged, and untracked changes and reports its findings. Reviewers can inspect the rest of the checkout and run tests.
 
-The active session keeps `review.diff` and `reviewers.json` in a private temporary directory. The JSON contains each reviewer's full captured output, errors, status, and any session metadata; the runner also prints that JSON to the active session. The runner's intermediate output files are closed after execution. Claude records a persistent session transcript in its normal configuration tree, which Loupe may read to recover truncated findings. Codex is invoked with `--ephemeral`, but both CLIs may still write their own normal runtime files. Loupe does not control CLI or provider retention, or copies of output retained by the active Codex session.
+## Reviewer access and provider data
 
-After a completed review with no timeout or unexpected blocker, the skill deletes its two named artifacts and removes the now-empty directory. On a timeout, malformed result, verification blocker, or other unexpected issue, it keeps the directory and reports its path for diagnosis. CLI session data is governed by each CLI's own settings and is not removed by this cleanup.
+Loupe launches the installed Codex CLI and, when available, Claude Code with the user's provider accounts and normal CLI state. Reviewers receive the requested Git scope and can inspect the working tree, full files, Git history, and local validation output. Their context may include material beyond the verification diff and can be sent to OpenAI or Anthropic. Provider and CLI retention follow the user's settings and policies. Loupe has no hosted service, plugin-owned credential store, telemetry collector, or external data store.
 
-- [Complete Loupe guide](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/loupe.md)
-- [Installation](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/installation.md)
+Codex reviewers use `workspace-write` with on-request approvals routed to Auto-review. Claude uses automatic permission mode. The reviewers are instructed to review without editing source, staging, committing, or installing dependencies. Tests can write caches and temporary files. File and tool access depends on the CLI permission controls. If disclosure is limited to a particular export, follow the skill's verified isolation procedure for the entire reviewer run.
+
+## Local review artifacts
+
+The active Codex session keeps `review.diff` and `reviewers.json` in a private temporary directory. The runner writes its captured results to the JSON artifact, and the session reads summaries and evidence in bounded pages. If the primary result write fails, Loupe tries a new private artifact and can fall back to stdout if both writes fail.
+
+Loupe removes its named artifacts after all eligible reviews, evidence reads, and consolidation succeed. When a reviewer fails, evidence is unavailable, or consolidation is blocked, Loupe retains the available artifacts and reports their location. Claude's normal local session transcript can help recover truncated findings. Codex reviewers run in ephemeral sessions. CLI and provider storage follow their own retention policies.
+
+- [Complete Loupe guide](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/skills/loupe.md)
+- [Installation](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/plugins/installation.md)
 - [Privacy](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/PRIVACY.md)
 - [Terms](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/TERMS.md)
 - [Security](https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/SECURITY.md)

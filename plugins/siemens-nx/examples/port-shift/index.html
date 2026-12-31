@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>The 2 mm shift · Siemens NX panel review</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="mast wrap">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M1 7 14 0l13 7v14l-13 7L1 21zm4 2v10l7 3.75v-10zm11 3.75v10L23 19V9zM8.6 6.8 14 9.7l5.4-2.9L14 4z"/>
+        </svg>
+        <span>Siemens NX</span><span class="slash">/</span><span class="muted">STEP study</span>
+      </div>
+      <a class="source-link" href="#evidence">Source files <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>The 2 mm shift</h1>
+      <p>Board B moves J1 to the right. Can we keep the existing panel and still give the connector <b>0.50 mm</b> of clearance?</p>
+    </div>
+    <noscript>Enable JavaScript to review the six cases, or open the <a href="cases.json">measurement data</a>.</noscript>
+    <nav id="cases" aria-label="Measured fit cases"></nav>
+    <div class="workspace">
+      <section class="viewer" aria-label="Illustrated assembly">
+        <div class="toolbar">
+          <div class="caption" id="pair"></div>
+          <div class="mode" role="group" aria-label="Projection">
+            <button id="assembly" aria-pressed="true">Assembly</button>
+            <button id="front" aria-pressed="false">Front</button>
+          </div>
+        </div>
+        <svg id="model" viewBox="0 0 800 470" role="img" aria-labelledby="model-title model-desc"></svg>
+        <div id="legend">
+          <span><i class="key teal"></i>Board</span>
+          <span><i class="key metal"></i>Panel</span>
+          <span id="zone"></span>
+        </div>
+      </section>
+      <section class="findings" aria-label="Fit report">
+        <div aria-live="polite" aria-atomic="true">
+          <div id="verdict"></div>
+          <div class="number"><span id="amount"></span> <span class="units">mm</span></div>
+          <div id="measure"></div>
+        </div>
+        <svg id="section" viewBox="0 0 332 134" role="img" aria-label="Opening and connector dimensions in millimeters"></svg>
+        <p id="decision"></p>
+        <button id="next"><span></span><span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+    <div class="experiment">
+      <section aria-labelledby="experiment-title">
+        <div class="control-title">
+          <h2 id="experiment-title">Move the cutout</h2>
+          <button id="reset">Reset case</button>
+        </div>
+        <p id="plot-note">Preview only. The board, cutout size and mounts stay fixed.</p>
+        <div class="range-label"><label for="offset" id="dimension"></label><output id="value" for="offset"></output></div>
+        <input type="range" id="offset" min="0" max="2" step="0.05" value="0" aria-describedby="plot-note">
+        <div class="ticks" aria-hidden="true"><span>0</span><span>+1</span><span>+2 mm</span></div>
+      </section>
+      <section class="stock" aria-labelledby="stock-title">
+        <h2 id="stock-title">Can we recut Panel A?</h2>
+        <p id="stock-note"></p>
+        <div class="stock-detail">
+          <svg id="difference" viewBox="0 0 216 90" role="img" aria-label="Cutout comparison with Panel A"></svg>
+          <dl class="volumes">
+            <dt><i class="key add"></i>Added</dt><dd id="added"></dd>
+            <dt><i class="key remove"></i>Removed</dt><dd id="removed"></dd>
+          </dl>
+        </div>
+        <p class="method"><i></i>Panel A opening · Calculated material change</p>
+      </section>
+    </div>
+    <section id="evidence" aria-labelledby="evidence-title">
+      <div class="evidence-head">
+        <div>
+          <h2 id="evidence-title">Measurement record</h2>
+          <p id="record-note"></p>
+        </div>
+        <div class="sources">
+          <a id="panel-file" download></a>
+          <a id="board-file" download></a>
+          <a href="cases.json">All cases <small>JSON</small></a>
+        </div>
+      </div>
+      <div class="facts" id="facts"></div>
+      <p class="footnote">These six records use synthetic STEP solids in the installed position. The illustrations, slider and material comparison use the fixture dimensions. This viewer never runs NX, changes a part or remeasures STEP. A nominal fit leaves tolerances, assembly access and manufacturing approval open.</p>
+    </section>
+  </main>
+</body>
+</html>

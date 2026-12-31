@@ -1,0 +1,158 @@
+name: Verify contributor signatures
+
+on:
+  pull_request:
+    branches: [main]
+
+# Keep the entire verifier in the workflow pinned by the organization ruleset.
+# No checkout, external actions, PR artifacts or write token.
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  verify:
+    name: Verify CLA signatures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the register and original signature comments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY_ID: ${{ github.repository_id }}
+          PR_NUMBER: ${{ github.event.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: python
+        run: |
+          import base64
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+
+          REPO = "openai/community-plugins"
+          REPO_ID = 1342175101
+          REGISTER = "contents/signatures/cla.json?ref=cla-signatures"
+          SIGN = "I have read the CLA Document and I hereby sign the CLA"
+          BOTS = {49699333: "dependabot[bot]", 41898282: "github-actions[bot]"}
+
+
+          class Invalid(Exception):
+              pass
+
+
+          def require(ok, message):
+              if not ok:
+                  raise Invalid(message)
+
+
+          def read(path):
+              # Never echo API errors or contributor-supplied values as runner commands.
+              for attempt in range(3):
+                  try:
+                      result = subprocess.run(
+                          ["gh", "api", "--method", "GET", f"repos/{REPO}/{path}"],
+                          capture_output=True, check=True, timeout=30,
+                      )
+                      return json.loads(result.stdout)
+                  except (subprocess.SubprocessError, ValueError):
+                      if attempt == 2:
+                          raise Invalid("GitHub metadata was unavailable. Retry the check.") from None
+                      time.sleep(attempt + 1)
+
+
+          def positive(value):
+              return type(value) is int and value > 0
+
+
+          def actor(user):
+              require(user and positive(user.get("id")), "Every author needs a linked GitHub account.")
+              return user["id"]
+
+
+          def event(env):
+              require(env["REPOSITORY_ID"] == str(REPO_ID), "Unexpected repository.")
+              match = re.fullmatch(r"refs/pull/([1-9][0-9]*)/merge", env["GITHUB_REF"])
+              number = int(env["PR_NUMBER"] or (match and match[1]) or 0)
+              require(number > 0 and (not match or int(match[1]) == number), "Cannot identify the PR.")
+              head = env["PR_HEAD"]
+              if not head:
+                  # Some fork events omit the payload. Bind to the event's merge commit,
+                  # never to whatever happens to be the latest head when this job starts.
+                  merge = env["GITHUB_SHA"]
+                  require(match and re.fullmatch("[0-9a-f]{40}", merge), "Missing PR revision.")
+                  parents = read(f"commits/{merge}")["parents"]
+                  require(len(parents) == 2, "Expected a GitHub PR merge commit.")
+                  head = parents[1]["sha"]
+              require(re.fullmatch("[0-9a-f]{40}", head), "Invalid PR revision.")
+              return number, head
+
+
+          def snapshot(pr):
+              return (pr["number"], pr["state"], pr["base"]["repo"]["id"], pr["base"]["ref"],
+                      pr["base"]["sha"], pr["head"]["sha"], actor(pr["user"]), pr["commits"])
+
+
+          def signed(uid, rows):
+              # A newer signature can supersede a deleted or edited historical comment.
+              for row in reversed(rows):
+                  if row.get("repoId") != REPO_ID or row.get("id") != uid:
+                      continue
+                  cid, number = row.get("comment_id"), row.get("pullRequestNo")
+                  if not positive(cid) or not positive(number):
+                      continue
+                  try:
+                      comment = read(f"issues/comments/{cid}")
+                      if (comment["id"] == cid and actor(comment["user"]) == uid
+                              and comment["issue_url"] == f"https://api.github.com/repos/{REPO}/issues/{number}"
+                              and comment["body"].strip() == SIGN
+                              and read(f"pulls/{number}")["number"] == number):
+                          return True
+                  except Invalid:
+                      continue
+              return False
+
+
+          def verify(number, head):
+              route = f"pulls/{number}"
+              before = snapshot(read(route))
+              n, state, repo, branch, base, current, opener, count = before
+              require((n, state, repo, branch, current) == (number, "open", REPO_ID, "main", head),
+                      "The PR or its revision changed. Check the latest revision.")
+              require(1 <= count <= 100, "Split changes larger than 100 commits before review.")
+              agreement = read(f"contents/CLA.md?ref={base}")
+              require(agreement["type"] == "file" and agreement["size"] > 0, "Missing CLA.")
+              registry = read(REGISTER)
+              rows = json.loads(base64.b64decode(registry["content"]))["signedContributors"]
+              require(isinstance(rows, list), "Invalid signature register.")
+              commits = read(f"{route}/commits?per_page=100")
+              shas = {c["sha"] for c in commits}
+              require(len(commits) == len(shas) == count and head in shas, "Incomplete PR history.")
+              authors = {actor(c["author"]): c["author"] for c in commits}
+              require(opener in authors, "The PR opener must also have an authored commit.")
+              for uid, user in authors.items():
+                  if user["type"] == "Bot" and BOTS.get(uid) == user["login"]:
+                      continue
+                  require(signed(uid, rows),
+                          f"No verified signature for GitHub account ID {uid}. "
+                          f"Read https://github.com/{REPO}/blob/main/CLA.md and, if you agree, "
+                          f"comment on this PR with exactly this line:\n{SIGN}\n"
+                          "If already signed, comment recheck or ask a maintainer to rerun verification.")
+              require(read(REGISTER)["sha"] == registry["sha"], "Signatures changed. Retry the check.")
+              require(snapshot(read(route)) == before, "The PR changed. Check the latest revision.")
+              trailers = sum(bool(re.search(r"^Co-authored-by:", c["commit"]["message"], re.I | re.M))
+                             for c in commits)
+              print(f"Verified primary authors for PR #{number} at {head} ({count} commits).")
+              print(f"Review coauthors and third-party submissions manually. "
+                    f"Commits with coauthor trailers: {trailers}.")
+
+
+          if __name__ == "__main__":
+              try:
+                  verify(*event(os.environ))
+              except Invalid as error:
+                  raise SystemExit(str(error)) from None
+              except (KeyError, TypeError, ValueError, AttributeError):
+                  raise SystemExit("Incomplete or invalid GitHub metadata. Retry or ask a maintainer.") from None

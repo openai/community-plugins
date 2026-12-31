@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern 65 · Flight controller</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;
+  padding:8px;color:#182b32;background:#f8f8f4;font:15px/1.35 system-ui,sans-serif}
+[hidden]{display:none!important}
+nav{display:flex;justify-content:center;gap:4px}
+button{border:1px solid #b7c9c4;background:white;color:#182b32;padding:8px 15px;
+  min-height:38px;font:inherit;font-weight:600;border-radius:1.5rem;cursor:pointer}
+button[aria-pressed=true]{background:#11665f;color:white;border-color:#11665f}
+button:focus-visible{outline:3px solid #1462be;outline-offset:1px}
+main{position:relative;min-height:0;overflow:hidden;border-radius:10px}
+img,svg{display:block;height:100%;width:100%;object-fit:contain}
+svg{background:#f8f8f4;fill:#193d3c;stroke-linecap:round}
+.track{stroke:#35635e}
+.pad{fill:#62847a}
+#active{fill:#ffc455}
+.front,.back{stroke:#ffc455;stroke-width:.19}
+.back{stroke-dasharray:.39 .25}
+.via{fill:#193d3c;stroke:#ffc455;stroke-width:.22}
+text{font-size:.89px;font-weight:650;fill:#182b32}
+#zoom{position:absolute;top:7px;right:7px;font-size:12px;min-height:30px;padding:4px 11px}
+footer{text-align:center;font-variant-numeric:tabular-nums;min-height:44px;align-content:center}
+small{display:block;font-size:13px;color:#395651;margin-top:3px}
+.key{display:inline-block;width:16px;border-top:2px solid #92600d;vertical-align:middle;margin:0 4px 0 8px}
+.key.back{border-top-style:dashed}
+@media(max-width:480px){body{font-size:13px;padding:5px}button{padding:6px 8px}small{font-size:12px}}
+@media(max-width:340px){button{padding:5px 4px}}
+</style>
+<nav aria-label="Board view"><button aria-pressed="true">Populated</button></nav>
+<main>
+<img src="board.png" alt="Top of the populated Lantern flight controller, with the F405 in the center and the gyro to its right">
+<svg viewBox="-21 -21 42 42" role="img" hidden>
+<!-- copper -->
+<g id="active"></g>
+</svg>
+<button id="zoom" hidden>Whole board</button>
+</main>
+<footer aria-live="polite" aria-atomic="true">
+<strong>Whoop F405 Rev A</strong>
+<small>26 fitted parts · 4 copper layers · Top view</small>
+</footer>
+<script>
+const signals=/* signals */;
+const find=s=>document.querySelector(s);
+const board=find('svg'), zoom=find('#zoom'), nav=find('nav'), photo=find('img');
+const original=find('footer').innerHTML;
+let signal=null,whole=false;
+function frame(){
+  board.setAttribute('viewBox',whole?'-21 -21 42 42':signal.crop);
+  zoom.textContent=whole?'Zoom to signal':'Whole board';
+}
+zoom.onclick=()=>{whole=!whole;frame()};
+function show(button,data){
+  for(const item of nav.children)item.setAttribute('aria-pressed',String(item===button));
+  signal=data;
+  photo.hidden=!!data;
+  board.toggleAttribute('hidden',!data);
+  zoom.hidden=!data;
+  if(!data){find('footer').innerHTML=original;return}
+  whole=false;frame();
+  board.setAttribute('aria-label',data.title+' from '+data.direction);
+  find('#active').innerHTML=data.drawing;
+  find('footer').innerHTML='<strong>'+data.direction+'</strong><small>'+data.length.toFixed(2)+' mm of track · '+data.vias+' vias <i class="key"></i>Front'+
+    (data.vias?'<i class="key back"></i>Back':'')+'</small>';
+}
+nav.firstElementChild.onclick=e=>show(e.currentTarget,null);
+for(const data of Object.values(signals)){
+  const button=document.createElement('button');
+  button.textContent=data.title;
+  button.setAttribute('aria-pressed','false');
+  button.onclick=()=>show(button,data);
+  nav.append(button);
+}
+</script>
+</html>

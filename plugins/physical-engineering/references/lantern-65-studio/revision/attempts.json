@@ -1,0 +1,84 @@
+{
+  "scope": "Front-left guard and lead only. The rest of the frame is excluded.",
+  "checker_sha256": "43691a75dad24075bd54b6807bb3186eb55481d45bb4faccbfaa8bc96bbf1a89",
+  "attempts": [
+    {
+      "attempt": 1,
+      "design": {
+        "guard_inner_radius_mm": 17.6,
+        "lead_bend_z_mm": 3.42
+      },
+      "sweep": {
+        "status": "fail",
+        "minimum_mm": 0.8,
+        "measured_mm": 0.6799999999999911,
+        "overlap_count": 0,
+        "pairwise_overlap_mm3": 0
+      },
+      "lead": {
+        "status": "pass",
+        "minimum_mm": 0.0,
+        "measured_mm": 0.009431378876366308,
+        "overlap_count": 0,
+        "pairwise_overlap_mm3": 0
+      },
+      "step_sha256": {
+        "guard.step": "0963d40fed27df2670695713467065fe4bf553fbd601945af6e7866dae2bda7c",
+        "lead.step": "1463e5ed91ddc3b5be2292d7f449d65eeb281c02146de6dbde945012f79b0060",
+        "sweep.step": "f6fed2bfa84d2fcffe72bd6ad649224794552c2c67a0332be66ac6194b194d60"
+      }
+    },
+    {
+      "attempt": 2,
+      "design": {
+        "guard_inner_radius_mm": 17.8,
+        "lead_bend_z_mm": 3.42
+      },
+      "sweep": {
+        "status": "pass",
+        "minimum_mm": 0.8,
+        "measured_mm": 0.879999999999992,
+        "overlap_count": 0,
+        "pairwise_overlap_mm3": 0
+      },
+      "lead": {
+        "status": "fail",
+        "minimum_mm": 0.0,
+        "measured_mm": 0.0,
+        "overlap_count": 1,
+        "pairwise_overlap_mm3": 0.001344805309423512
+      },
+      "step_sha256": {
+        "guard.step": "db3457809a658292a75b86fd0cf216e69d1bbeef23e5a457fc9d2a8716ff710b",
+        "lead.step": "bade1a6bd644a86a2e609b4961e614505dcd61816036861381955fb6ac2ce9a5",
+        "sweep.step": "a8a036b60f2ac28c3a83d65a22f9edc9360b7a256bf1cf8a8a00f7ae312f0ba9"
+      }
+    },
+    {
+      "attempt": 3,
+      "design": {
+        "guard_inner_radius_mm": 17.8,
+        "lead_bend_z_mm": 3.0
+      },
+      "sweep": {
+        "status": "pass",
+        "minimum_mm": 0.8,
+        "measured_mm": 0.879999999999992,
+        "overlap_count": 0,
+        "pairwise_overlap_mm3": 0
+      },
+      "lead": {
+        "status": "pass",
+        "minimum_mm": 0.0,
+        "measured_mm": 0.24547940261639078,
+        "overlap_count": 0,
+        "pairwise_overlap_mm3": 0
+      },
+      "step_sha256": {
+        "guard.step": "ef69deb1bda6ec29a8ecc404765725e926f4f900e0405a50cf19a9a1bfefaf4c",
+        "lead.step": "7569e70cf01a9f37ad1ae536e9cf6e076c4c82a8bd0cffcedf55efe0edbdddfa",
+        "sweep.step": "83e12936c8864f79ac82ab390684964ca9af2135303f0b52246577378734d1bb"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "siemens-nx",
+  "version": "0.1.0-preview.3",
+  "description": "Inspect an NX part, revise a named dimension on a copy and compare what changed. Check enclosure clearance and material differences with local STEP files.",
+  "author": {
+    "name": "Tony Loehr",
+    "url": "https://github.com/tonyloehr"
+  },
+  "homepage": "https://github.com/openai/community-plugins/tree/main/plugins/siemens-nx",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "siemens",
+    "nx",
+    "nxopen",
+    "cad",
+    "step",
+    "clearance",
+    "engineering"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Siemens NX",
+    "shortDescription": "Review NX part changes and check fit.",
+    "longDescription": "Find which component collides, compare cutout revisions and see where material must be added or removed. Measure STEP solids locally without a second plugin. The experimental NXOpen provider targets licensed Windows NX 2512 and saves reviewed expression edits on separate copies. Run the included native example before relying on that workflow.",
+    "developerName": "Tony Loehr",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/openai/community-plugins",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#146B63",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Use $use-nx to review the 2 mm connector shift. Which panels can we keep, and can we recut existing stock?",
+      "Use $modify-nx-design to plan a 2 mm cutout shift on a copy. Keep the mounts and datum fixed. Stop before applying it.",
+      "Use $verify-nx-design to compare the +1 mm and +2 mm cutouts with Board B fixed. Show clearance and material added or removed."
+    ]
+  }
+}

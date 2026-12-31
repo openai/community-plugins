@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verify an NX Design"
+  short_description: "Measure interference and reconcile STEP evidence"
+  default_prompt: "Use $verify-nx-design to compare the +1 mm and +2 mm cutouts with Board B fixed. Show clearance and material added or removed."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Verify an Engineering Design"
+  short_description: "Check simulations, fit and revision impact"
+  default_prompt: "Use $verify-engineering-design to check my two STEP files for 0.5 mm clearance. Show the closest points or any overlap."
+policy:
+  allow_implicit_invocation: true

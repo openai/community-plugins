@@ -24,7 +24,7 @@ test("manifest and marketplace agree on the public package", () => {
   assert.equal(entry.category, "Developer Tools");
 
   assert.equal(manifest.name, pluginName);
-  assert.equal(manifest.version, "0.2.6");
+  assert.equal(manifest.version, "0.2.8");
   assert.equal(manifest.skills, "./skills/");
   assert.equal(manifest.interface.category, "Developer Tools");
   assert.equal(manifest.mcpServers, undefined);
@@ -50,7 +50,7 @@ test("Loupe has explicit invocation metadata and a bounded review contract", () 
   assert.match(skill, /^---\nname: loupe\n/m);
   assert.match(skill, /^description: .+$/m);
   assert.match(skill, /Do not modify repository files/);
-  assert.match(skill, /A timeout or failure of one reviewer must not block/);
+  assert.match(skill, /read_review_results\.py/);
   assert.match(metadata, /^interface:$/m);
   assert.match(metadata, /^\s+default_prompt: "\$la-review:loupe"$/m);
   assert.match(metadata, /^policy:$/m);

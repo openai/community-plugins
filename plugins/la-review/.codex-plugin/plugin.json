@@ -1,12 +1,12 @@
 {
   "name": "la-review",
-  "version": "0.2.6",
+  "version": "0.2.8",
   "description": "Independent multi-reviewer code review with verification and consolidation for Codex.",
   "author": {
     "name": "Philipp Allgeuer",
     "url": "https://github.com/pallgeuer"
   },
-  "homepage": "https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/loupe.md",
+  "homepage": "https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/skills/loupe.md",
   "repository": "https://github.com/pallgeuer/la-dev-codex-plugins",
   "license": "MIT",
   "keywords": [
@@ -29,7 +29,7 @@
       "Review working trees, branches, commits, and pull requests",
       "Use bounded parallel review and configurable reasoning effort"
     ],
-    "websiteURL": "https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/loupe.md",
+    "websiteURL": "https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/docs/skills/loupe.md",
     "privacyPolicyURL": "https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/pallgeuer/la-dev-codex-plugins/blob/main/TERMS.md",
     "supportURL": "https://github.com/pallgeuer/la-dev-codex-plugins/issues",
