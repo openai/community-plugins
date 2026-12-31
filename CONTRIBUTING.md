@@ -90,11 +90,13 @@ Use the [review and publish checklist](docs/review-and-publish.md) before asking
 for review. New plugins should include their own validation coverage and update
 the marketplace-wide checks when they introduce a new package shape.
 
-Before merging, a CDE maintainer listed in `CODEOWNERS` must approve the latest
-changes, the applicable OpenAI Contributor License Agreement (CLA) must be
-verified, and all required test and security checks must pass. New changes
-require renewed code-owner review. Maintainers must confirm the CLA integration
-is configured; a missing check is not evidence of a signed CLA. See the
+Before merging, obtain approval from a human CDE code owner other than
+the PR author on the latest revision. Non-owners, bots and forks always
+use this route. See the [proposed owner-only exception](SECURITY.md#code-owner-approval).
+New changes require fresh review. Verify the applicable OpenAI Contributor
+License Agreement (CLA) and pass all required test and security checks.
+Maintainers must confirm the CLA integration is configured. A missing check
+does not establish that a contributor signed the CLA. See the
 [maintainer guide](docs/maintainer-guide.md) for the required repository controls.
 
 Read [the Community Plugins CLA](CLA.md). When the CLA Assistant asks, sign by

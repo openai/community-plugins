@@ -53,8 +53,10 @@ test("inspect and render report the winning portable source and preserve strict 
     writeActions(path.join(repository, ".codex", "toolkit_perform_actions"), "90-repository.json", { "find-todos": { agnostic: { ...base, prompt: "Repository override." } } });
 
     const inspected = invoke("get_perform_action.py", ["--inspect=find-todos[agnostic]"]);
-    const rendered = invoke("get_perform_action.py", ["--render=find-todos[agnostic]"]);
     assert.equal(inspected.status, 0, inspected.stderr);
+    assert.ok(inspected.payload.definition_revision);
+    const guardedArgs = ["--render=find-todos[agnostic]", `--expected-revision=${inspected.payload.definition_revision}`];
+    const rendered = invoke("get_perform_action.py", guardedArgs);
     assert.equal(rendered.status, 0, rendered.stderr);
     assert.equal(inspected.payload.prompt, "No edits. Repository override.");
     assert.equal(rendered.payload.prompt, "No edits. Repository override.");
@@ -62,6 +64,12 @@ test("inspect and render report the winning portable source and preserve strict 
     assert.equal(inspected.payload.definition_source.kind, "repository");
     assert.equal(inspected.payload.definition_source.path, "./.codex/toolkit_perform_actions/90-repository.json");
     assert.ok(inspected.payload.definition_source.source_order > bundledResult.payload.definition_source.source_order);
+
+    writeActions(path.join(repository, ".codex", "toolkit_perform_actions"), "90-repository.json", { "find-todos": { agnostic: { ...base, prompt: "Changed after inspection." } } });
+    const stale = invoke("get_perform_action.py", guardedArgs);
+    assert.equal(stale.status, 2);
+    assert.equal(stale.payload.error.code, "action_changed");
+    assert.equal(stale.payload.prompt, undefined);
 
     const missingStrict = invoke("get_perform_action.py", ["--inspect=find-todos[python]"]);
     assert.equal(missingStrict.status, 2);
@@ -99,13 +107,16 @@ test("invalid variants block their action without disabling unrelated or exact s
     writeActions(path.join(repository, ".codex", "toolkit_perform_actions"), "90-invalid.json", {
       "find-todos": { agnostic: invalidFind },
       "audit-project-setup": { agnostic: invalidAudit },
+      "independent-check": { agnostic: invalidFind, python: { ...bundled.actions["find-todos"].agnostic, prompt: "Independent variant." } },
     });
 
     const listed = invoke("list_perform_actions.py");
     assert.equal(listed.status, 0, listed.stderr);
     assert.ok(listed.payload.blocked_actions.includes("find-todos"));
     assert.ok(listed.payload.blocked_actions.includes("audit-project-setup"));
-    assert.ok(listed.payload.variants.some((value) => value.selector === "audit-project-setup[python]"));
+    // The bundled Python variant inherits fields from the invalid base. A complete variant needs no such fallback.
+    assert.ok(!listed.payload.variants.some((value) => value.selector === "audit-project-setup[python]"));
+    assert.ok(listed.payload.variants.some((value) => value.selector === "independent-check[python]"));
     assert.ok(!listed.payload.variants.some((value) => value.selector === "find-todos[agnostic]"));
 
     const named = invoke("list_perform_actions.py", ["--name=find-todos", "--fallback"]);
@@ -115,9 +126,19 @@ test("invalid variants block their action without disabling unrelated or exact s
     assert.equal(strict.status, 2);
     assert.equal(strict.payload.error.code, "invalid_override");
 
-    const sibling = invoke("get_perform_action.py", ["--inspect=audit-project-setup[python]"]);
+    const inherited = invoke("get_perform_action.py", ["--inspect=audit-project-setup[python]"]);
+    const ambiguous = invoke("list_perform_actions.py", ["--name=independent-check", "--fallback"]);
+    for (const result of [inherited, ambiguous]) {
+      assert.equal(result.status, 2, result.stderr);
+      assert.equal(result.payload.error.code, "invalid_override");
+    }
+    const sibling = invoke("get_perform_action.py", ["--inspect=independent-check[python]"]);
     const unrelated = invoke("get_perform_action.py", ["--inspect=check-cross-platform[agnostic]"]);
     assert.equal(sibling.status, 0, sibling.stderr);
+    assert.equal(sibling.payload.prompt, "No edits. Independent variant.");
+    const exact = invoke("get_perform_action.py", ["--render=independent-check[python]"]);
+    assert.equal(exact.status, 0, exact.stderr);
+    assert.equal(exact.payload.prompt, sibling.payload.prompt);
     assert.equal(unrelated.status, 0, unrelated.stderr);
 
     const output = path.join(repository, "catalog.md");

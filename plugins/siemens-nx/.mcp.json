@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "siemens-nx": {
+      "command": "node",
+      "args": [
+        "./runtime/server.mjs"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "SIEMENS_NX_WORKSPACE",
+        "SIEMENS_NX_RUNNER",
+        "SIEMENS_NX_RUNNER_SHA256",
+        "SIEMENS_NX_ALLOW_EDIT",
+        "SIEMENS_NX_FIT_PYTHON"
+      ],
+      "tool_timeout_sec": 3000
+    }
+  }
+}

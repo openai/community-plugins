@@ -110,7 +110,7 @@ An explicit nonempty `CODEX_HOME` must name an existing readable and traversable
 
 A current-user `~` in `CODEX_HOME` is expanded from `HOME`; named-user tildes and environment-variable-looking text are not expanded. Public APIs that receive an explicit environment mapping use only that mapping: when both `CODEX_HOME` and `HOME` are absent or empty, no default user source is loaded, and Git repository discovery receives the same mapping. If two source paths resolve through symlinks to the same directory, that directory is loaded once at the higher precedence.
 
-Missing optional action directories are normal. An applicable path that is not a directory, or a directory that cannot be read safely, makes precedence incomplete because higher-precedence overrides cannot be determined. A malformed or unreadable applicable JSON file has the same blocking effect: its intended overrides cannot be known. Listing can retain partial results and diagnostics, but configured action inspection, rendering, catalogue generation, and launch preparation are blocked. Immutable built-in help remains available.
+Missing optional action directories are normal. An applicable path that is not a directory, or a directory that cannot be read safely, makes precedence incomplete because higher-precedence overrides cannot be determined. An applicable JSON file that cannot be read or validated at the root also makes precedence incomplete. Listing can retain partial results and diagnostics. Configured inspection, rendering, catalogue generation, and launch preparation are blocked. Immutable help remains available.
 
 Prefer user or repository overrides to editing bundled files, which belong to the installed plugin and may change when the plugin is updated.
 
@@ -124,9 +124,7 @@ bundled < system < user < repository
 
 Within one directory, filenames are ordered by their exact UTF-8 bytes, and later filenames have higher precedence. Prefix filenames with numbers such as `10-team.json`, `50-personal.json`, and `90-overrides.json` when their order matters. Ordering is case-sensitive and locale-independent.
 
-The override identity is the exact `(action name, language)` pair. Overriding `check-config[json]` does not replace `check-config[yaml]`.
-
-An identifiable invalid variant blocks its strict selector rather than allowing a lower-precedence definition to run. Bare-name and natural-language selection exclude the entire affected action name so they cannot silently choose a different variant. An explicitly requested valid sibling selector and unrelated valid actions remain usable. The list script reports affected names in `blocked_actions`; a named list request for one of them returns `invalid_override`. Fix the diagnostic before retrying that action.
+The override identity is the exact `(action name, language)` pair. Overriding `check-config[json]` does not replace `check-config[yaml]`. An identifiable invalid variant blocks its exact selector and excludes that name from bare or natural-language selection. Unrelated valid actions and exact self-contained siblings remain usable. A sibling that needs inherited fields is blocked if it would use an agnostic base superseded by an invalid definition. It can inherit from a valid agnostic base of higher precedence than the invalid definition. The exact invalid selector stays blocked until the offending definition is fixed or removed.
 
 ## Action-file format
 
@@ -151,26 +149,26 @@ Action names match `^[a-z0-9][a-z0-9._-]*$`. Language names match `^[a-z0-9][a-z
 
 The action name `help` is reserved for immutable built-in help. Action files cannot define, override, or ignore it.
 
-Root-level errors make configured-action precedence incomplete and block configured action inspection, rendering, catalogue generation, and launch preparation until the file is fixed; immutable built-in help remains available. An action file that was discovered but cannot be read has the same blocking effect. Invalid ignores are nonfatal. An identifiable invalid action or variant definition blocks its strict selector and ambiguous selection of its action name instead of falling back to a lower-precedence definition. Unrelated valid actions and explicitly selected valid sibling variants remain usable.
+Root-level errors block configured actions with `fatal_catalog` because the affected overrides cannot be determined. Invalid individual ignore selectors remain nonfatal. An invalid language map for an identifiable action blocks its whole name. An invalid language key for an identifiable action blocks ambiguous selection of the name while exact valid siblings remain available. An invalid action-name key is diagnosed and cannot block another action with a valid name.
 
 ## Action fields
 
 A complete variant contains every field below. An `agnostic` definition must always be complete. A language-specific definition may omit inherited fields as described in [Action variants and inheritance](#action-variants-and-inheritance).
 
-| Field                   | Meaning and valid value                                                                                                                                                                                              |
-|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `gloss`                 | A concise, nonempty single-line description without control or line-separator characters, used when listing and selecting the action.                                                                                |
-| `model`                 | `"default"` or a model identifier matching `^[A-Za-z0-9][A-Za-z0-9._:+/-]*$`. A nondefault value is consumed by the standalone launcher.                                                                             |
-| `reasoning_effort`      | The requested effort outside Plan mode. Use a lowercase identifier matching `^[a-z][a-z0-9_-]*$`.                                                                                                                    |
-| `goal_mode`             | Boolean. When true, launchers create or request a goal whose objective is the final rendered prompt.                                                                                                                 |
-| `plan_mode`             | Boolean. When true, the action requires an existing interactive Plan-mode chat and cannot be launched by the standalone CLI.                                                                                         |
-| `plan_reasoning_effort` | The requested Plan-mode effort, using the same format as `reasoning_effort`.                                                                                                                                         |
-| `no_edits`              | Boolean. When true, rendering prefixes the prompt with the exact text `No edits. `.                                                                                                                                  |
-| `prompt_vars`           | An object mapping bare variable names such as `Area` to concise, nonempty single-line descriptions. Use `{}` when no variables are needed. Use variables in the prompt via `%...%` syntax, like `%Area%`.            |
-| `prompt`                | The nonempty prompt template. Newlines are preserved; NUL and Unicode surrogate characters are rejected.                                                                                                             |
-| `requires_interactive`  | Boolean. When true, the standalone launcher rejects `--non-interactive` and `--json`; when false, either explicit noninteractive mode is permitted. The standalone launcher otherwise defaults to interactive Codex. |
-| `custom_codex_args`     | Reviewed flag-only global Codex options inserted by the standalone launcher. Use `[]` when none are needed.                                                                                                          |
-| `notes`                 | User-facing text displayed before interactive, verbose, and JSONL execution, or when a final-response-only launch fails; it is never included in the prompt. Use `""` when no note is needed.                        |
+| Field                   | Meaning and valid value                                                                                                                                                                                                                     |
+|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `gloss`                 | A concise, nonempty single-line description without control or line-separator characters, used when listing and selecting the action.                                                                                                       |
+| `model`                 | `"default"` or a model identifier matching `^[A-Za-z0-9][A-Za-z0-9._:+/-]*$`. A nondefault value is consumed by the standalone launcher.                                                                                                    |
+| `reasoning_effort`      | The requested effort outside Plan mode. Use a lowercase identifier matching `^[a-z][a-z0-9_-]*$`.                                                                                                                                           |
+| `goal_mode`             | Boolean. When true, launchers create or request a goal whose objective is the final rendered prompt.                                                                                                                                        |
+| `plan_mode`             | Boolean. When true, the action requires an existing interactive Plan-mode chat and cannot be launched by the standalone CLI.                                                                                                                |
+| `plan_reasoning_effort` | The requested Plan-mode effort, using the same format as `reasoning_effort`.                                                                                                                                                                |
+| `no_edits`              | Boolean. When true, rendering prefixes the prompt with the exact text `No edits. `.                                                                                                                                                         |
+| `prompt_vars`           | An object mapping bare variable names such as `Area` to concise, nonempty single-line descriptions. Use `{}` when no variables are needed. Use variables in the prompt via `%...%` syntax, like `%Area%`.                                   |
+| `prompt`                | The nonempty prompt template. Newlines are preserved; NUL and Unicode surrogate characters are rejected.                                                                                                                                    |
+| `requires_interactive`  | Boolean. When true, the standalone launcher rejects `--non-interactive` and `--json`; when false, either explicit noninteractive mode is permitted. The standalone launcher otherwise defaults to interactive Codex.                        |
+| `custom_codex_args`     | Reviewed flag-only global Codex options inserted by the standalone launcher. Use `[]` when none are needed.                                                                                                                                 |
+| `notes`                 | Optional notices for the user as the selected action starts executing. Normally use `""`; include only extra information the user needs then that the prompt and Codex's execution do not already cover. See [Action notes](#action-notes). |
 
 Some guidance on and rules related to the fields:
 
@@ -181,6 +179,14 @@ Some guidance on and rules related to the fields:
 - Set `requires_interactive` to true whenever the action might interrupt its ordinary workflow to ask a question, request a decision, or require other user interaction. Do not set it merely because an exceptional external failure or fundamentally broken precondition would require user intervention.
 - The in-chat skill does not apply `model`, `reasoning_effort`, `plan_reasoning_effort`, `requires_interactive`, or `custom_codex_args`; the standalone CLI launcher consumes them.
 - The exact supported `custom_codex_args` entries are `--search`, `--no-alt-screen`, and `--strict-config`. They are flag-only global options. Toolkit rejects values, aliases, and every unknown current or future option until it is explicitly reviewed. Action files cannot request `--ephemeral`; an explicit standalone caller can request it only for a noninteractive, non-Goal launch. See [Standalone Perform CLI](standalone_cli.md#render-and-override-an-action) for caller argument rules and placement.
+
+### Action notes
+
+`notes` is text to print for the user when the selected action starts executing. By then, selection and input preparation are complete. Include a note only when the user specifically needs information at that point that is not already covered by the prompt and Codex's execution of it. Most actions need no note: use `""` by default, rather than adding text merely to populate the field.
+
+Put advice about when or why to select an action in its `gloss`, input guidance in `prompt_vars` descriptions, and instructions for Codex in `prompt`. Notes never guide Codex's selection or execution. Avoid repeating the prompt, describing routine behavior, or telling the user how to invoke an action that is already starting. For example, do not repeat exclusions already specified in the prompt or remind the user to supply an input that must already have been bound.
+
+Nonempty notes are displayed at startup for in-chat, interactive CLI, verbose noninteractive, and JSONL execution. A successful final-response-only CLI launch suppresses notes; a failed launch displays them. Notes never enter the prompt or Goal objective.
 
 ## Action variants and inheritance
 
@@ -305,7 +311,7 @@ The generated Markdown starts with a `Built-in` section for code-defined actions
 
 Each section retains the stable table columns for actions, languages, descriptions, and required inputs, with stable action and language ordering. When one base action has effective language variants whose latest explicit definitions come from different files, that action appears in each applicable section with only the variants defined there. Inherited `agnostic` fields do not change a language-specific variant's defining file. The catalogue omits full prompts, runtime settings, timestamps, and diagnostics.
 
-The writer creates absent or empty targets and replaces only files whose first line carries its generated marker. It follows symlinks in parent directories but refuses a symlink in the final target component, non-file targets, and nonempty unmarked files; catalogue output is intentionally not confined to the repository. A new file receives the normal `0666` mode filtered through the process umask, while replacing a marked file preserves its existing mode. Writes use an atomic same-directory replacement. If the generated bytes are unchanged, the file and modification time remain untouched. Incomplete catalog precedence or invalid action variants block catalogue projection and writing so the output cannot silently omit definitions.
+The writer creates absent or empty targets and replaces only files whose first line carries its generated marker. It follows symlinks in parent directories but refuses a symlink in the final target component, non-file targets, and nonempty unmarked files; catalogue output is intentionally not confined to the repository. A new file receives the normal `0666` mode filtered through the process umask, while replacing a marked file preserves its existing mode. Writes use an atomic same-directory replacement. If the generated bytes are unchanged, the file and modification time remain untouched. Incomplete catalog precedence or an identifiable invalid action definition blocks catalogue projection and writing before the writer changes the target.
 
 ## Catalog-facing Python API
 
@@ -313,14 +319,14 @@ Import the runtime from the resolved plugin's `skills/perform/scripts` directory
 
 Important catalog operations are:
 
-- `ActionCatalog.list_actions(name=None)` returns stable valid `ActionSummary` values and includes immutable `help[agnostic]`. Invalid selectors are omitted; `blocked_action_names()` identifies names unsafe for bare or natural-language selection.
-- `ActionCatalog.catalogue_entries()` returns read-only `ActionCatalogueEntry` values for Markdown catalogue rendering. Each entry contains immutable action identity, gloss, prompt variables, and an optional `ActionDefinitionSource`; built-in entries have no definition source. Definition sources expose their semantic kind, displayed source directory, JSON filename, and precedence order without adding provenance to ordinary `ActionSummary` values or effective actions. This operation rejects catalogs with incomplete precedence.
+- `ActionCatalog.list_actions(name=None)` returns valid `ActionSummary` values and includes immutable `help[agnostic]`. `blocked_action_names()` returns sorted names excluded from bare or natural-language selection.
+- `ActionCatalog.catalogue_entries()` returns read-only `ActionCatalogueEntry` values for Markdown catalogue rendering. Each entry contains immutable action identity, gloss, prompt variables, and an optional `ActionDefinitionSource`; built-in entries have no definition source. Definition sources expose their semantic kind, displayed source directory, JSON filename, and precedence order without adding provenance to ordinary `ActionSummary` values or effective actions. This operation rejects incomplete precedence or identifiable invalid definitions.
 - `action_catalogue.render_action_catalogue(entries, repository_root=None)` accepts an iterable of `ActionCatalogueEntry` values plus optional repository context and returns portable Markdown with action and variant counts without writing a file.
-- `ActionCatalog.inspect(selector)` returns an `ActionInspection`; its `base_prompt` is automatically prefixed, and `to_dict()` adds the execution mode, `definition_source`, and nonempty variables or notes.
-- `ActionCatalog.render(selector, variables, qualification=None)` accepts a dictionary keyed by bare variable names, performs literal binding, and returns a `RenderedAction` whose `prompt` and `definition_source` are authoritative. For built-in help, the qualification is rendered as a user question. A configured definition source has `kind`, a portable `path`, and zero-based `source_order`; built-in help has a null source.
+- `ActionCatalog.inspect(selector)` returns an `ActionInspection`; its `base_prompt` is automatically prefixed, and `to_dict()` adds the execution mode, `definition_source`, an opaque `definition_revision`, and any nonempty variables or notes.
+- `ActionCatalog.render(selector, variables, qualification=None, expected_revision=None)` accepts a dictionary keyed by bare variable names, performs literal binding, and returns a `RenderedAction` whose `prompt` and `definition_source` are authoritative. Both inspect and render expose the latest definition as `kind`, a portable `path`, and zero-based `source_order`. The revision covers the canonical selector, all effective fields including inherited fields, and defining provenance. Pass the inspected revision as `expected_revision` to reject a change before rendering with `action_changed`. The bundled script exposes this guard as `--expected-revision`. Direct callers that only render may omit it. Built-in help has a null source and renders the qualification as a user question.
 - `ActionCatalog.launch_config(selector)` returns an `ActionLaunchConfig` snapshot containing identity and every materialized action field.
 - `ActionCatalog.prepare_launch(selector, variables, qualification=None)` returns an `ActionLaunchSpec` pairing the rendered prompt with that configuration.
-- `ActionCatalog.precedence_incomplete` identifies catalogs whose applicable source or whole-file validation failed; they may be listed partially but cannot safely support mutable prompt-sensitive operations. Immutable built-in help remains inspectable, renderable, and launchable.
+- `ActionCatalog.precedence_incomplete` identifies catalogs that may be listed partially but cannot safely support mutable prompt-sensitive operations. Immutable built-in help remains inspectable, renderable, and launchable.
 
 `discover_action_directories(..., system_actions_dir="/etc/codex/toolkit_perform_actions")` exposes conventional discovery metadata and allows callers to replace the system action directory directly. `load_action_catalog(...)` accepts the same `system_actions_dir` keyword when it performs conventional discovery. The optional environment mapping controls home resolution and is forwarded to bounded Git discovery without consulting process globals. `run_bounded_git_root(cwd, popen_factory=None, timeout=5, env=None)` accepts the same explicit environment. `explicit_discovery(...)` constructs metadata for caller-supplied ordered sources. Lower-level consumers can inspect `DiscoveryResult`, `SourceDirectory`, diagnostics, action summaries, inspections, rendered actions, and the exported selector grammars.
 
@@ -354,7 +360,7 @@ Save this in `$CODEX_HOME/toolkit_perform_actions/50-personal.json` or the defau
         "prompt": "Scan the repository for unfinished, temporary, obsolete, or cleanup-related work. Exclude vendor/ and generated/.",
         "requires_interactive": false,
         "custom_codex_args": [],
-        "notes": "This user override excludes vendor/ and generated/."
+        "notes": ""
       },
       "python": {
         "gloss": "Enumerate unfinished Python work",
@@ -369,7 +375,7 @@ The complete `agnostic` definition replaces the bundled base. `python` inherits 
 
 ### Repository action and ignores
 
-At the resolved repository root, create `.codex/config.toml`, then save this as `.codex/toolkit_perform_actions/90-project.json`:
+At the resolved repository root, create `.codex/config.toml`, then merge this into `.codex/toolkit_perform_actions/actions.json`. One conventional file suits a small custom collection; multiple files and deliberate filename ordering remain supported. Inspect existing definitions and precedence before consolidating files:
 
 ```json
 {
@@ -394,7 +400,7 @@ At the resolved repository root, create `.codex/config.toml`, then save this as 
         "prompt": "Audit %Area% against all applicable project rules and report exact file and line references.",
         "requires_interactive": false,
         "custom_codex_args": [],
-        "notes": "Specify the area to audit when invoking this action."
+        "notes": ""
       }
     }
   }
@@ -412,9 +418,8 @@ Common causes of missing or blocked actions include:
 - The file is not a direct child of an active `toolkit_perform_actions` directory or does not end in lowercase `.json`.
 - Repository actions lack `.codex/config.toml` at the resolved VCS root.
 - An explicit `CODEX_HOME` does not exist or cannot be read and traversed.
-- A JSON file has duplicate keys, invalid syntax, invalid UTF-8, unknown root fields, or an unsupported version; configured action execution is blocked until that file is fixed.
-- A variant is incomplete, contains an unknown or invalid field, has conflicting modes, or has prompt-variable declarations that disagree with its materialized prompt.
-- A higher-priority variant is invalid. Perform blocks that strict selector and bare selection of its action name instead of falling back to an earlier definition.
+- A JSON file has duplicate keys, invalid syntax, invalid UTF-8, unknown root fields, or an unsupported version. Fix the file before running configured actions.
+- A variant is incomplete, contains an unknown or invalid field, has conflicting modes, or has prompt-variable declarations that disagree with its materialized prompt. An identifiable blocked selector or blocked bare name returns `invalid_override`.
 - A partial language variant has no valid `agnostic` base.
 - A higher-precedence ignore or override removed or replaced the expected variant.
 - An applicable source path cannot be read safely. Listing may show partial results, but prompt-sensitive operations are blocked because final precedence is unknown.

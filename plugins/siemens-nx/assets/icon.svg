@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Machined panel with a rectangular port">
+  <rect width="96" height="96" rx="21" fill="#102c36"/>
+  <path d="m15 38 52-19 15 10-52 20z" fill="#a4e4d4"/>
+  <path d="m15 38 15 11v31L15 68z" fill="#299589"/>
+  <path fill="#53c5b0" fill-rule="evenodd" d="m30 49 52-20v31L30 80zm11 6v12l30-11V44z"/>
+  <path d="M41 55v12l8-3v-8L71 48v-4z" fill="#206258"/>
+  <ellipse cx="36" cy="62" rx="2.2" ry="2.9" fill="#102c36"/>
+  <ellipse cx="76" cy="47" rx="2.2" ry="2.9" fill="#102c36"/>
+</svg>

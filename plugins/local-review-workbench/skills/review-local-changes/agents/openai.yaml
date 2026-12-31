@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Local Changes"
+  short_description: "Explain changes and validate review findings"
+  default_prompt: "Use $local-review-workbench:review-local-changes to explain my changes and report verified issues. Leave files unchanged."
+policy:
+  allow_implicit_invocation: false

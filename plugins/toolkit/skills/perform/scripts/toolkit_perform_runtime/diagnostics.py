@@ -22,6 +22,7 @@ class Diagnostic:
     """One deterministic catalog or discovery issue."""
 
     __slots__ = (
+        "blocked_identity",
         "code",
         "fatality",
         "filename_sort_key",
@@ -44,8 +45,10 @@ class Diagnostic:
         fatality="nonfatal",
         source_order=-1,
         filename_sort_key=b"",
+        blocked_identity=None,
     ):
-        """Store diagnostic content and its deterministic ordering metadata."""
+        """Store diagnostic content and ordering metadata. In a blocked pair, None for the language blocks every variant of the named action."""
+        self.blocked_identity = blocked_identity
         self.severity = severity
         self.code = code
         self.message = message
@@ -81,6 +84,7 @@ class Diagnostic:
             self.json_path,
             self.selector,
             self.fatality,
+            self.blocked_identity,
         )
 
 

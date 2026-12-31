@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "local-review-workbench",
+      "source": {
+        "source": "local",
+        "path": "./plugins/local-review-workbench"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "grafana-observability",
       "source": {
         "source": "local",
@@ -45,6 +57,42 @@
       "source": {
         "source": "local",
         "path": "./plugins/autodesk-fusion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "siemens-nx",
+      "source": {
+        "source": "local",
+        "path": "./plugins/siemens-nx"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "physical-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/physical-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
+      "name": "pcba-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pcba-engineering"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -1,0 +1,2 @@
+# Optional standalone STEP checker. The NXOpen journal uses NX's own Python.
+cadquery-ocp-novtk==8.0.1.1.0

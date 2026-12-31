@@ -1,0 +1,11 @@
+# Pip A, Betaflight 4.5.3, single cell only. Review before entering in CLI.
+# Start with fresh target defaults and no propellers. No ARM mode is assigned.
+# 445 is the cell detection ceiling in hundredths of a volt, never a charge target.
+set force_battery_cell_count = 1
+set vbat_max_cell_voltage = 445
+set vbat_warning_cell_voltage = 350
+set vbat_min_cell_voltage = 330
+set bat_capacity = 300
+set failsafe_procedure = DROP
+set enable_stick_arming = OFF
+save

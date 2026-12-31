@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Pip · Flight controller</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#153733;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1170px;margin:clamp(16px,4vh,56px) auto;padding:0 clamp(15px,4vw,50px)}
+header,footer,nav,.choices{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:13px 0}
+header{border-bottom:1px solid #cbd6d3}
+header b{font-size:21px;letter-spacing:-.04em}
+nav{gap:18px}
+a{color:#155e56;text-underline-offset:4px}
+section{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:clamp(22px,4vw,54px);margin:30px 0}
+figure{margin:0;min-width:0}
+svg{display:block;background:#e7eeec;border-radius:20px;width:100%;max-height:68vh}
+.track{stroke:#41615d;stroke-linecap:round;fill:none}
+.back{stroke-dasharray:.45 .32}
+.pads{fill:#a5b4a6}
+.track.on{stroke:#ffb34c}
+.pads.on{fill:#ffb34c}
+text{fill:#a3dfc7;text-anchor:middle;dominant-baseline:central;font-weight:720}
+.number{font-size:.77px;fill:#163632}
+figcaption,footer,.detail{font-size:13px;color:#526763}
+figcaption{margin:12px auto 0;max-width:60ch}
+button,select{font:600 14px system-ui;color:#17463f;background:#e5ece8;border:0;border-radius:24px;padding:10px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#145f56;color:white}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a45a06;outline-offset:3px}
+.choices{gap:5px}
+h1{font-size:clamp(31px,3.6vw,51px);line-height:1.05;letter-spacing:-.045em;margin:.5em 0}
+h2{font-size:15px;margin:24px 0 8px}
+p{margin:12px 0}
+output{display:block;font:600 16px/1.5 ui-monospace,monospace;background:#fff0d8;color:#663900;border-radius:8px;padding:12px}
+footer{border-top:1px solid #cbd6d3}
+[hidden]{display:none!important}
+@media(max-width:740px){section{grid-template-columns:1fr;margin:14px 0}svg{max-height:43vh}figcaption{font-size:12px}header{font-size:14px}button{padding:10px 12px}h1{font-size:32px}}
+</style>
+<main>
+<header><b>Pip / F405 flight controller</b><nav><a href="schematic.pdf">Schematic</a><a href="project/pip-fc.kicad_pcb">KiCad layout</a><a href="release/bom.csv">Board BOM</a></nav></header>
+<section>
+<figure>
+<svg viewBox="-22 -23.8 44 46" role="img" aria-label="Controller viewed from above, nose up. Selected connections appear in amber.">
+<text x="0" y="-22" style="fill:#27564e;font-size:1.03px;letter-spacing:.12px">▲ NOSE</text>
+<!-- copper -->
+</svg>
+<figcaption><button id="zoom" aria-pressed="false">Zoom to signal</button> Top view of the KiCad layout. Solid tracks run on the front, dashed tracks on the back. Numbers identify solder pads (TP). Inner copper planes and fills are hidden.</figcaption>
+</figure>
+<article>
+<div class="choices" aria-label="Follow a signal">
+<button data-part="imu" aria-pressed="true">Gyro</button>
+<button data-part="radio" aria-pressed="false">Radio</button>
+<button data-part="motor" aria-pressed="false">Motors</button>
+<button data-part="eyes" aria-pressed="false">Eyes</button>
+</div>
+<div aria-live="polite"><h1 id="title"></h1><p id="why"></p></div>
+<label id="pick">Follow
+<select id="path"></select></label>
+<h2>Highlighted in amber</h2>
+<output id="route"></output>
+<p id="note"></p>
+<p class="detail" id="test"></p>
+</article>
+</section>
+<footer><span>Physical Engineering in Codex · Pip revision A</span><a href="release/manifest.json">Check the export</a></footer>
+</main>
+<script>
+'use strict';
+// KiCad source SHA-256 <!-- revision -->
+const chapters={
+ imu:{title:'Pip rolls to the right.',
+ why:'The pilot wants to hold level. The gyro in the ICM-42688-P senses a roll to the right. It signals the F405, which reads the rotation rate over a serial bus called SPI.',
+ paths:[
+ ['Gyro data','SPI1_MISO','U2 pin 1 → PA6 on U1','Follow the return path. Each clock pulse lets the F405 read another bit from the sensor.'],
+ ['New sample','IMU_INT1','U2 pin 4 → PB0 on U1','The interrupt tells the processor when fresh data is available. The measurements travel on the SPI bus.'],
+ ['Clock','SPI1_SCK','PA5 on U1 → U2 pin 13','The processor sets the timing for each transfer.'],
+ ['Read command','SPI1_MOSI','PA7 on U1 → U2 pin 14','The processor sends the address of the register it wants to read.'],
+ ['Chip select','IMU_CS','PA4 on U1 → U2 pin 12','The processor pulls this line low to select the motion sensor.']],
+ test:'Bench check with props off. Tilt Pip by hand and confirm that the attitude display follows roll and pitch in the right directions.'},
+ radio:{title:'What did the pilot ask for?',
+ why:'The ExpressLRS receiver decodes the radio link. Two wires carry commands and telemetry between the receiver and the F405 using the CRSF protocol.',
+ paths:[
+ ['Pilot commands','CRSF_RX','Receiver TX → TP7 → PA10','Wire the receiver’s transmit pin to the flight controller’s receive pin.'],
+ ['Telemetry','CRSF_TX','PA9 → TP6 → receiver RX','This is the return channel to the radio. Power the receiver from the 5 V feed at TP23 and use a common ground.']],
+ test:'With props removed, check channel order, throttle minimum and the response to losing the radio link.'},
+ motor:{title:'Which motor gets the correction?',
+ why:'To stop the right roll, the controller calls for more thrust on the right relative to the left. Follow motor 2. The F405 sends a DShot command to the speed controller, which switches battery current into the windings.',
+ paths:[
+ ['Motor 1 · rear right','MOTOR1','PB6 → TP1 → ESC input 1','Rear right turns clockwise.'],
+ ['Motor 2 · front right','MOTOR2','PB7 → TP2 → ESC input 2','Front right turns counterclockwise.'],
+ ['Motor 3 · rear left','MOTOR3','PB8 → TP3 → ESC input 3','Rear left turns counterclockwise.'],
+ ['Motor 4 · front left','MOTOR4','PB9 → TP4 → ESC input 4','Front left turns clockwise.']],
+ test:'Look down with the nose pointing away. Verify each motor number and direction individually with all four propellers removed.'},
+ eyes:{title:'Where do the eyes get power?',
+ why:'A boost converter raises the single cell to 5 V. U3 regulates that down to 3.3 V for the processor, the gyro and the little board in the nose.',
+ paths:[
+ ['Eye supply','V3P3','U3 → TP21 → eye board J1 pin 1','The two LEDs each have their own 680 Ω resistor. Return J1 pin 2 to TP22. The inner supply plane connects the highlighted pads.'],
+ ['5 V input','VIN_5V','Boost output → TP19 → U3','The receiver also takes 5 V at TP23. The motor power bypasses this supply.'],
+ ['Battery reading','VBAT_SENSE','R5 / R6 divider → PA0','TP14 samples the raw cell through a switched divider. At 4.2 V the processor should see about 2.1 V.']],
+ test:'Check polarity and both rails on a current-limited supply before connecting the receiver, eyes or speed controller.'}
+};
+const el=id=>document.getElementById(id);
+let current;
+const svg=document.querySelector('svg'),full=svg.getAttribute('viewBox');
+function frame(){
+  if(el('zoom').getAttribute('aria-pressed')!=='true'){svg.setAttribute('viewBox',full);return;}
+  const b=document.querySelector('.pads.on').getBBox(),size=Math.max(b.width,b.height,5)+4;
+  svg.setAttribute('viewBox',[b.x+(b.width-size)/2,b.y+(b.height-size)/2,size,size].join(' '));
+}
+el('zoom').onclick=()=>{
+  const on=el('zoom').getAttribute('aria-pressed')!=='true';
+  el('zoom').setAttribute('aria-pressed',String(on));
+  el('zoom').textContent=on?'Whole board':'Zoom to signal';frame();
+};
+function show(){
+  const [,net,route,note]=current.paths[Number(el('path').value)];
+  el('route').textContent=route;
+  el('note').textContent=note;
+  document.querySelectorAll('[data-net]').forEach(g=>{
+    const active=g.dataset.net===net;
+    g.classList.toggle('on',active);
+    if(active) g.parentNode.append(g);
+  });
+  frame();
+}
+function select(name){
+  current=chapters[name];
+  for(const id of ['title','why','test']) el(id).textContent=current[id];
+  document.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===name)));
+  el('path').replaceChildren(...current.paths.map(([label],i)=>new Option(label,i)));
+  if(name==='motor')el('path').value='1';
+  show();
+}
+document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>select(b.dataset.part));
+el('path').onchange=show;
+select('imu');
+</script>
+</html>

@@ -95,7 +95,7 @@ codex-perform list check-config
 codex-perform list --language rust
 ```
 
-List filters are searches rather than selections. A valid bare name, strict selector, or language filter with no matches succeeds with an empty `variants` list; incomplete catalog precedence still reports exit code 3.
+An unmatched list filter succeeds with an empty `variants` list. JSON listings include the sorted `blocked_actions` list. A filter naming a blocked bare action or an exact invalid variant returns `invalid_override` and exit code 2. A valid exact sibling or a bare name with an explicitly selected valid language remains listable. An incomplete catalog can return partial results and diagnostics with exit code 3. This fail-closed behavior uses launcher API v1 and can return exit 2 where an older Toolkit returned exit 0 with fallback variants. Automation that needs the diagnostic inventory can use unfiltered `list --json` and read `blocked_actions` when present.
 
 Generate or update the stable Markdown catalogue without launching Codex:
 
@@ -187,6 +187,8 @@ The default frontend is always interactive Codex. `--non-interactive` selects or
 
 Interactive launches display nonempty notes under `NOTES TO USER:`, `PERFORM: SELECTOR`, and nonempty action-defined Codex arguments on stderr. They omit a separate `PROMPT:` preview because the submitted prompt is the first content shown in the opened interactive Codex session.
 
+Notes are optional notices for the user as the selected action starts executing; normally actions use `""`. They contain only extra information the user needs then that the prompt and Codex's execution do not already cover. See [Action notes](action_files.md#action-notes). Successful final-response-only launches suppress notes; failed launches display them.
+
 Final-response-only, verbose noninteractive, and JSONL launches additionally display the rendered prompt under `PROMPT:` on stderr. The preview renders backslashes and untrusted control characters as visible escapes while preserving ordinary line breaks; the unmodified prompt is submitted to Codex. Prompt color is enabled only when stderr is a terminal and neither `NO_COLOR` nor `TERM=dumb` disables it.
 
 An ordinary `--non-interactive` launch displays the preview, suppresses Codex progress on successful runs, and leaves only Codex's final response on stdout. It captures Codex stderr in a temporary file without buffering it in memory. If Codex fails, the launcher replays the captured diagnostics after the already displayed preview and returns the Codex status. The supervisor isolates the Codex process tree, relays `SIGINT`, `SIGTERM`, `SIGHUP`, and `SIGQUIT`, cleans up surviving descendants, and returns the conventional `128 + signal` status. `--non-interactive --verbose` restores live progress. `--verbose` without `--non-interactive`, or combined with `--json`, is invalid.
@@ -265,11 +267,11 @@ The API builds data only; it never starts Codex. A caller can inspect `invocatio
 ### Preferred standalone facade
 
 - `load_standalone_launcher(cwd, env=None)` performs conventional discovery and returns one `StandaloneLauncher` that owns the loaded catalog. The optional environment mapping supplies the exact environment used for home resolution and bounded Git discovery without mutating process globals; missing `HOME` never falls back to the host process.
-- `StandaloneLauncher.list_actions(action=None, language=None)` applies standalone filtering and returns JSON-ready variants, blocked action names, and diagnostics. A bare blocked action or blocked strict selector raises `invalid_override`; an explicitly selected valid sibling remains available.
+- `StandaloneLauncher.list_actions(action=None, language=None)` applies standalone filtering and returns JSON-ready variants, blocked action names, and any diagnostics.
 - `StandaloneLauncher.show_action(action, language=None)` deterministically selects an action and returns its complete JSON-ready configuration, including the generated immutable configuration for built-in help.
 - `StandaloneLauncher.write_action_catalogue(output=None)` safely writes the stable Markdown catalogue and returns its absolute path, changed status, action count, variant count, and diagnostics.
 - `StandaloneLauncher.prepare_launch(action, language=None, variable_bindings=None, qualification=None)` validates selection and `Name=VALUE` bindings, renders the action, and returns an `ActionLaunchSpec`.
-- `StandaloneLauncher.precedence_incomplete` reports whether a partial listing requires exit code 3.
+- `StandaloneLauncher.precedence_incomplete` reports whether a fatal discovery or file diagnostic makes a partial listing exit with code 3.
 
 These methods own the standalone selector grammar, bare-action preference for `agnostic`, ambiguity handling, help selection, diagnostics, binding parsing, and catalog-precedence checks. Immutable help remains available when mutable catalog precedence is incomplete. The methods raise `PerformRequestError`; its `status`, `message`, `alternatives`, and `diagnostics` attributes are the structured error interface. `diagnostics` contains the same stable human-ready catalog strings returned at the top level of successful response payloads. The bundled CLI preserves that list as a top-level `diagnostics` field for JSON errors and as escaped `Diagnostic:` lines on stderr for human errors.
 

@@ -1,0 +1,51 @@
+{
+  "name": "physical-engineering",
+  "version": "0.5.0-preview.3",
+  "description": "Design parts and assemblies, check fit and motion, and trace changes across CAD, electronics, simulations and test results.",
+  "author": {
+    "name": "Tony Loehr",
+    "url": "https://github.com/tonyloehr"
+  },
+  "homepage": "https://github.com/openai/community-plugins/tree/main/plugins/physical-engineering",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "cad",
+    "engineering",
+    "build123d",
+    "text-to-cad",
+    "mechanical-design",
+    "kicad",
+    "pcb",
+    "bill-of-materials",
+    "requirements",
+    "step",
+    "ecad",
+    "design-verification",
+    "procurement",
+    "simulation",
+    "mujoco",
+    "isaac-sim"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Physical Engineering",
+    "shortDescription": "Design and verify hardware",
+    "longDescription": "Build editable Python CAD, measure clearance between STEP exports and check simulation results. Trace which parts and tests a change affects, then hand off the revised design with its evidence. Native PCB editing and checks use KiCad. Other board editors can supply exports and reports. Running simulations (eg MuJoCo or Isaac Sim) requires a separate installation.",
+    "developerName": "Tony Loehr",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/openai/community-plugins/tree/main/plugins/physical-engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#147D92",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": [
+      "Use $verify-engineering-design to compare Lantern 65 Studio’s MuJoCo and Isaac Sim data. Did both recover within 0.90 s?",
+      "Use $engineer-subsystem to build the two-jaw slot gauge. Measure the 4.0 ± 0.1 mm opening and show the assembly.",
+      "Use $prepare-engineering-handoff to turn my board and enclosure checks into a short prototype review with open questions."
+    ]
+  }
+}

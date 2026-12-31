@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern 65 · Physical Engineering in Codex</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+:root { --ink:#182b32; --sea:#11665f; --line:#cbd6d0; --paper:#f8f8f4 }
+body { margin:auto; padding:0 clamp(16px,4vw,64px); max-width:1540px; color:var(--ink);
+  background:var(--paper); font:16px/1.48 system-ui,sans-serif }
+header,nav,footer,.links,.controls,.row { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header,footer,.row { justify-content:space-between }
+header { padding:21px 0 16px; font-size:14px }
+header strong { font-size:16px; letter-spacing:-.025em }
+a { color:var(--sea); text-underline-offset:4px }
+a:hover { color:#082e29 }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:3px solid #2e66c1; outline-offset:3px }
+nav { gap:0; border-block:1px solid var(--line) }
+nav a { flex:1; padding:14px 4px; border-bottom:3px solid transparent; text-decoration:none;
+  color:#46625f; font-size:14px; white-space:nowrap }
+nav span,.eyebrow { font:600 12px/1.4 ui-monospace,monospace; letter-spacing:.09em; color:var(--sea) }
+nav span { margin-right:.65em }
+nav [aria-current] { border-color:var(--sea); font-weight:700; color:var(--ink) }
+section { display:grid; grid-template-columns:minmax(290px, .85fr) minmax(0,1.65fr);
+  align-items:center; gap:clamp(18px,3vw,58px); padding:clamp(22px,4vh,46px) 0 }
+h1 { margin:12px 0 18px; font-size:clamp(31px,3.65vw,62px); line-height:1.03;
+  font-weight:650; letter-spacing:-.055em; text-wrap:balance }
+#aircraft h1 { font-size:clamp(47px,5.7vw,90px) }
+h2 { font-size:22px; line-height:1.15; letter-spacing:-.03em; margin:0 0 10px }
+p { margin:0 0 15px; max-width:54ch }
+.lead { font-size:clamp(17px,1.45vw,21px); line-height:1.38 }
+small,figcaption,.note,footer { color:#475f5d; font-size:13px }
+.links { gap:8px 15px; font-size:14px; margin-top:20px }
+figure { margin:0; min-width:0 }
+figcaption { margin:12px 0 0 }
+iframe { display:block; width:100%; height:clamp(390px,65vh,750px); border:0 }
+img { display:block; width:100%; max-height:54vh; object-fit:contain }
+button,select,.go { font:600 14px/1.3 system-ui; border:1px solid #aabeb6; background:white;
+  color:var(--ink); border-radius:22px; padding:10px 16px; cursor:pointer; max-width:100% }
+button:hover,select:hover { background:#e1eee9 }
+button[aria-pressed=true],.go { background:var(--sea); color:white; border-color:var(--sea) }
+.go { text-decoration:none; padding:12px 20px }
+.go:hover { background:#0d4b46; color:white }
+footer { border-top:1px solid var(--line); padding:16px 0 25px }
+.controls { gap:6px; margin:0 0 16px }
+input[type=range] { width:100%; margin:12px 0; accent-color:var(--sea); cursor:pointer }
+output,dd,.gap { font-variant-numeric:tabular-nums }
+.gap { padding:16px 0; border-block:1px solid var(--line); margin:0 0 18px }
+.gap strong { font-size:26px; letter-spacing:-.035em }
+#status { font-weight:700; color:#ab361f }
+#status.pass { color:var(--sea) }
+dl { display:grid; grid-template-columns:auto 1fr; gap:8px 16px; font-size:14px }
+dt { color:#475f5d }
+dd { margin:0; overflow-wrap:anywhere }
+#part { width:100%; margin-top:6px }
+#shop img { max-height:41vh; cursor:zoom-in; margin-bottom:20px }
+.prompt { border-top:1px solid var(--line); padding:16px 0 }
+.prompt p { white-space:pre-wrap; overflow-wrap:anywhere; margin:8px 0; max-width:none }
+summary { cursor:pointer; font-weight:600; color:var(--sea) }
+details p { margin:10px 0 }
+@media(max-width:830px) {
+  section { grid-template-columns:minmax(0,1fr); gap:22px }
+  nav a { text-align:center; font-size:13px }
+  nav span { display:block; margin:0 }
+  iframe { height:clamp(360px,55vh,570px) }
+  p { max-width:none }
+  #aircraft,#controller { display:flex; flex-direction:column; align-items:stretch }
+  #aircraft article,#controller article { display:contents }
+  #aircraft figure,#controller figure { order:1 }
+  .more { order:2 }
+  article>div:first-child p:last-child { margin-bottom:0 }
+}
+@media(max-width:530px) {
+  header { gap:6px; padding:14px 0 }
+  header strong { font-size:14px }
+  header a { font-size:12px }
+  nav a { padding:9px 1px; font-size:12px }
+  .controls button { font-size:12px; padding:9px 10px }
+  #aircraft h1 { margin:4px 0 10px }
+  footer .go { margin-left:auto }
+}
+</style>
+<header>
+  <strong>Codex &nbsp;/&nbsp; Physical Engineering</strong>
+  <a href="https://github.com/openai/community-plugins/pull/65#lantern-65" target="_blank" rel="noopener">Watch the film · 6 min ↗</a>
+</header>
+<nav aria-label="Design review">
+  <a href="#aircraft"><span>01</span>Aircraft</a>
+  <a href="#controller"><span>02</span>Board</a>
+  <a href="#fit"><span>03</span>Fit</a>
+  <a href="#shop"><span>04</span>Quote</a>
+  <a href="#live"><span>05</span>Try it</a>
+</nav>
+<main>
+<section id="aircraft">
+  <article>
+    <div>
+      <div class="eyebrow">65 MM QUADCOPTER</div>
+      <h1>Lantern 65</h1>
+      <p class="lead">All four mounting holes line up. The flight controller still cuts into the frame. Can we keep the board?</p>
+    </div>
+    <div class="more">
+      <p>Choose <b>Exploded</b> to lift off the camera pod. The diamond underneath is the custom controller. Below it, a separate board drives all four motors.</p>
+      <p>Each BETAFPV 0702SE II motor sits on three screws and spins a 31 mm Gemfan propeller. The guards leave 0.90 mm at the tips after a 0.50 mm allowance for shaft offset.</p>
+      <div class="links">
+        <a href="Aircraft/assembly.step" download>Assembly STEP</a>
+        <a href="Aircraft/source/design/geometry/aero_frame.py" download>Frame source</a>
+        <a href="Aircraft/print/frame.stl" download>Frame STL</a>
+        <a href="Aircraft/print/carrier.stl" download>Carrier STL</a>
+        <a href="Aircraft/print/canopy.stl" download>Canopy STL</a>
+      </div>
+    </div>
+  </article>
+  <figure><iframe src="views/assembly.html" title="Orbit and separate the aircraft"></iframe></figure>
+</section>
+<section id="controller" hidden>
+  <article>
+    <div>
+      <div class="eyebrow">KICAD · FOUR COPPER LAYERS</div>
+      <h1>From a turn to a motor command</h1>
+      <p class="lead">When Lantern rolls, the gyro senses the rotation. Follow the signal through the copper.</p>
+    </div>
+    <div class="more">
+      <p><b>SPI clock.</b> The STM32F405 processor (U1) selects the motion sensor (U2) and clocks each bit across the bus. A separate interrupt can tell U1 when a sample is ready.</p>
+      <p><b>Gyro data.</b> U2 sends the reading back on MISO. Flight software would compare that rate with the pilot’s command.</p>
+      <p><b>Motor 4.</b> Follow the processor output to the solder pad. This wire carries a command. The separate speed controller switches motor current.</p>
+      <div class="links">
+        <a href="Flight-controller/evidence/schematic.pdf">Schematic PDF</a>
+        <a href="Flight-controller/design/Whoop-F405-A.kicad_pcb">Board layout</a>
+        <a href="Flight-controller/evidence/erc.json">Electrical checks</a>
+        <a href="Flight-controller/evidence/drc.json">Layout checks</a>
+      </div>
+      <small>In KiCad, open Whoop-F405-A.kicad_pro inside Flight-controller/design to keep the project libraries together.</small>
+    </div>
+  </article>
+  <figure><iframe src="views/board.html" title="Trace three signals on the flight controller"></iframe></figure>
+</section>
+<section id="fit" hidden>
+  <article>
+    <div class="eyebrow">INSTALLED BOARD · THREE FRAME REVISIONS</div>
+    <h1>Can we clear the frame?</h1>
+    <div class="controls" aria-label="Frame revision" role="group">
+      <button>First fit</button><button>Four pockets</button><button>Nose relief</button>
+    </div>
+    <div class="gap" aria-live="polite">
+      <div class="row"><strong id="gap"></strong><span id="status"></span></div>
+      <div id="reason"></div>
+    </div>
+    <div class="row"><label for="limit">Required gap</label><output id="target" for="limit"></output></div>
+    <input id="limit" type="range" min="30" max="90" value="50" step="1">
+    <p class="note">Try 0.70 mm. The slider compares the saved 3D measurements with your limit. In the last step you can cut new geometry in Codex.</p>
+    <div class="links"><a id="frame" download>Frame STEP</a><a id="report">3D measurements</a>
+      <a href="Flight-controller/assembly/Whoop-F405-A-mechanical.step" download>Populated board STEP</a></div>
+  </article>
+  <figure>
+    <a id="detail"><img id="slice" src="views/fit-0.svg" alt="Section through the board and frame"></a>
+    <figcaption>Looking down, nose up. The cut at Z = 6.35 mm shows the laminate. The fit check also includes components above this plane. Open the drawing for detail.</figcaption>
+  </figure>
+</section>
+<section id="shop" hidden>
+  <article>
+    <div class="eyebrow">26 PLACEMENTS · 11 ORDER CODES</div>
+    <h1>Find the gyro in the order files</h1>
+    <p>Pick any reference. Its bill of materials entry tells the shop what to buy. The placement file tells the machine where to put it.</p>
+    <label for="part">Board reference</label>
+    <select id="part"></select>
+    <dl>
+      <dt>Part number</dt><dd id="mpn"></dd>
+      <dt>Supplier</dt><dd><a id="supplier" target="_blank" rel="noopener"></a> ↗</dd>
+      <dt>Footprint</dt><dd id="footprint"></dd>
+      <dt>Placement</dt><dd id="position"></dd>
+      <dt>Fitted quantity</dt><dd id="quantity"></dd>
+    </dl>
+    <div class="links">
+      <a href="Flight-controller/assembly-documents/assembly-guide.html">Assembly guide</a>
+      <a href="Flight-controller/fabrication/jlc/BOM.csv">Board BOM</a>
+      <a href="Flight-controller/fabrication/jlc/CPL.csv">Placements</a>
+      <a href="Flight-controller/fabrication/Whoop-F405-A-Gerber-drill.zip" download>Gerbers + drills</a>
+      <a href="Procurement/Lantern-65-BOM.xlsx" download>Full aircraft workbook</a>
+    </div>
+  </article>
+  <figure>
+    <a href="views/quote.png"><img src="views/quote.png" alt="Open the saved JLCPCB cart at full size"></a>
+    <h2>Five assembled controllers · $293.45</h2>
+    <p>JLCPCB quoted $277.94 for five 0.80 mm boards with an ENIG finish and top-side assembly. Estimated shipping added $25.51. A coupon took $10 off.</p>
+    <figcaption>Saved November 28, 2026. Tax was unspecified. Motors, radio, camera and other aircraft parts are separate. No order was placed.</figcaption>
+  </figure>
+</section>
+<section id="live" hidden>
+  <article>
+    <div class="eyebrow">LIVE CHANGE · CODEX DESKTOP</div>
+    <h1>What if we need 0.70 mm?</h1>
+    <p class="lead">Open the folder containing index.html in Codex with Physical Engineering enabled and its CAD runtime ready. Give it one prompt at a time.</p>
+    <p>Keep the controller, mounting holes and motor seats fixed. Check how much material the change leaves around the canopy screws.</p>
+    <p class="note">This is a digital prototype. Several purchased parts use simplified shapes. Next, dry-fit the hardware. With props off and the speed controller disconnected, check the 3.0 V rail and read the gyro ID over SPI. Expect 0x47. Flight control software, thrust margin and flight tests remain open.</p>
+    <div class="links">
+      <a href="Flight-controller/bench/README.md">Bench procedure (build the probe first)</a>
+      <a href="Flight-controller/bench/probe.c">Probe source</a>
+      <a href="https://github.com/openai/community-plugins/blob/46087278d9a7da54ea8a7199c48fe349d4292eab/docs/media/physical-engineering/lantern-65/Lantern-65-design-kit.zip?raw=1">Complete film sources ↗</a>
+    </div>
+  </article>
+  <div>
+    <div class="prompt"><div class="row"><h2>1. Measure the shortfall</h2><button>Copy prompt</button></div>
+      <p>__MEASURE__</p></div>
+    <div class="prompt"><div class="row"><h2>2. Change one dimension</h2><button>Copy prompt</button></div>
+      <p>__REVISE__</p></div>
+    <details><summary>Compare with a measured solution</summary><p>__RESULT__</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Digital prototype · Fit measured in CAD · Hardware untested</span>
+  <a href="CREDITS.txt">Licenses and credits</a>
+  <a class="go" id="next" href="#controller">Trace the board →</a>
+</footer>
+<script>
+const data = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const pages = [...document.querySelectorAll('nav a')];
+const next = ['Trace the board', 'Check the fit', 'Price the board', 'Try a new requirement', 'Back to the aircraft'];
+function navigate() {
+  const i = Math.max(0, pages.findIndex(a => a.hash === location.hash));
+  pages.forEach((a, j) => {
+    $(a.hash.slice(1)).hidden = i !== j;
+    if (i === j) a.setAttribute('aria-current','step');
+    else a.removeAttribute('aria-current');
+  });
+  $('next').href = pages[(i+1)%pages.length].hash;
+  $('next').textContent = next[i] + ' →';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', navigate);
+navigate();
+
+let revision = 0;
+const notes = [
+  'Four board corners cut into the guards. Two resistor bodies also hit above the section. Total overlap is 15.189 mm³.',
+  'Four pockets remove every collision. Now the closest point is at the nose, beside a canopy screw post.',
+  'A curved cut in each canopy post opens the gap. The screw axes, board outline and copper stay fixed.'
+];
+const buttons = [...document.querySelectorAll('.controls button')];
+function measure() {
+  const r = data.studies[revision], limit = Number($('limit').value) / 100;
+  const pass = !r.hits && r.gap >= limit;
+  buttons.forEach((b,i) => b.setAttribute('aria-pressed', String(i === revision)));
+  $('target').textContent = limit.toFixed(2) + ' mm';
+  $('limit').setAttribute('aria-valuetext', $('target').textContent);
+  $('gap').textContent = r.hits ? r.hits + ' collisions' : r.gap.toFixed(3) + ' mm clear';
+  $('status').textContent = pass ? 'Pass' : 'Fail';
+  $('status').classList.toggle('pass', pass);
+  $('reason').textContent = notes[revision];
+  $('slice').src = $('detail').href = 'views/fit-' + revision + '.svg';
+  $('slice').alt = buttons[revision].textContent + '. ' + notes[revision];
+  $('frame').href = r.frame;
+  $('report').href = r.report;
+}
+buttons.forEach((b,i) => b.onclick = () => { revision = i; measure() });
+$('limit').oninput = measure;
+measure();
+
+const part = $('part');
+for (const ref of Object.keys(data.parts).sort((a,b) => a.localeCompare(b,'en',{numeric:true}))) {
+  part.add(new Option(ref + '   ·   ' + data.parts[ref].value,ref));
+}
+part.value = 'U2';
+part.onchange = () => {
+  const p = data.parts[part.value];
+  $('mpn').textContent = p.mpn;
+  $('supplier').href = p.url;
+  $('supplier').textContent = p.code;
+  $('footprint').textContent = p.footprint;
+  $('position').textContent = 'X ' + p.x.toFixed(2) + ', Y ' + p.y.toFixed(2) + ' mm · ' + p.side + ' · ' + p.angle + '°';
+  $('quantity').textContent = p.count + ' per board · ' + (5*p.count) + ' across five';
+};
+part.onchange();
+
+for (const block of document.querySelectorAll('.prompt')) {
+  const button = block.querySelector('button'), text = block.querySelector('p');
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      button.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = 'Selected · copy with keyboard';
+    }
+  };
+}
+</script>
+</html>
