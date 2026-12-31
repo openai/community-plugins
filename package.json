@@ -23,6 +23,7 @@
     "test:reviewops-auditor-benchmark": "npm run build:reviewops-auditor-benchmark && npm run validate:reviewops-auditor-benchmark && npm run typecheck:reviewops-auditor-benchmark && npm run lint:reviewops-auditor-benchmark && npm run format:check:reviewops-auditor-benchmark && npm --prefix plugins/reviewops-auditor-benchmark run test && npm run coverage:reviewops-auditor-benchmark",
     "test:react-native-to-swiftui": "npm run validate:react-native-to-swiftui && node --test --test-concurrency=1 tests/react-native-to-swiftui/unit/*.test.mjs tests/react-native-to-swiftui/integration/*.test.mjs tests/react-native-to-swiftui/security/*.test.mjs",
     "test:grafana-observability": "npm run test:grafana",
+    "test:la-review": "node --test --test-concurrency=1 tests/la-review/unit/catalog.test.mjs tests/la-review/integration/packaged.test.mjs tests/la-review/integration/runner.test.mjs tests/la-review/security/security.test.mjs",
     "test:grafana": "node --test --test-concurrency=1 tests/grafana-observability/*.test.mjs",
     "test:grafana:live": "GRAFANA_E2E_DOCKER=1 node --test tests/grafana-observability/live.test.mjs",
     "test:grafana:auth": "GRAFANA_E2E_AUTH=1 node --test tests/grafana-observability/authenticated.test.mjs",
