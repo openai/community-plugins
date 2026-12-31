@@ -32,6 +32,7 @@
     "test:grafana:handoff": "GRAFANA_E2E_NATIVE_PROFILE=1 node --test tests/grafana-observability/native-profile-handoff.test.mjs",
     "verify:grafana:source": "node scripts/verify-grafana-source.mjs",
     "validate:autodesk-fusion": "node scripts/validate-autodesk-fusion.mjs",
+    "test:la-watch": "node --test --test-concurrency=1 tests/la-watch/unit/*.test.mjs tests/la-watch/integration/*.test.mjs tests/la-watch/security/*.test.mjs",
     "test:autodesk-fusion": "npm run validate:autodesk-fusion && npm run test:autodesk-fusion:package && npm --prefix plugins/autodesk-fusion run verify && npm run validate:autodesk-fusion",
     "test:autodesk-fusion:package": "node --test --test-concurrency=1 tests/autodesk-fusion/unit/*.test.mjs tests/autodesk-fusion/integration/*.test.mjs tests/autodesk-fusion/security/*.test.mjs",
     "build:autodesk-fusion": "npm --prefix plugins/autodesk-fusion run build",
