@@ -1,0 +1,41 @@
+{
+  "name": "openclips",
+  "version": "1.0.0",
+  "description": "Create brand-consistent video ads, images, voiceovers and reels from prompts, photos or product links with exact upfront Credit quotes.",
+  "author": {
+    "name": "OpenClips",
+    "url": "https://openclips.ai"
+  },
+  "homepage": "https://openclips.ai/mcp",
+  "repository": "https://github.com/openclips/skills",
+  "license": "MIT",
+  "keywords": [
+    "openclips",
+    "video",
+    "images",
+    "audio",
+    "ad-creative",
+    "mcp"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "OpenClips",
+    "shortDescription": "AI video, image and ad studio",
+    "longDescription": "Generate brand-consistent video ads, images, voiceovers and reels from prompts, photos or product links through the hosted OpenClips MCP server. You can ask for an exact Credit quote before anything runs. Requests under 500 Credits in total run without a separate question, and larger ones show the price and wait for your approval. Failed renders refund automatically. Requires an OpenClips account and OAuth sign-in.",
+    "developerName": "OpenClips",
+    "category": "Media & Design",
+    "websiteURL": "https://openclips.ai",
+    "privacyPolicyURL": "https://openclips.ai/legal/privacy",
+    "termsOfServiceURL": "https://openclips.ai/legal/terms",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "List available OpenClips video models and get an exact upfront Credit quote for a 5-second vertical product clip.",
+      "Check an exact upfront Credit quote in OpenClips before turning this product link into a short video ad."
+    ]
+  }
+}
