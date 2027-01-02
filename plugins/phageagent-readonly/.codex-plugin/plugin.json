@@ -1,0 +1,29 @@
+{
+  "name": "phageagent-readonly",
+  "version": "0.1.0",
+  "description": "Check reported PhageScope catalog counts against a cited release and optionally read current totals from PhageAgent.",
+  "author": {
+    "name": "yiyabo",
+    "url": "https://github.com/yiyabo"
+  },
+  "homepage": "https://github.com/yiyabo/phageagent-mcp",
+  "repository": "https://github.com/openai/community-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["phageagent", "phagescope", "catalog", "provenance"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "PhageAgent Read-Only",
+    "shortDescription": "Verify PhageScope catalog counts and cite the release.",
+    "longDescription": "Distinguish indexed records, annotated genomes and mapped records in a report. Check figures locally against PhageScope v2.2, or explicitly request a live catalog summary with a separately configured token.",
+    "developerName": "yiyabo",
+    "category": "Research",
+    "capabilities": ["Read"],
+    "websiteURL": "https://github.com/yiyabo/phageagent-mcp",
+    "privacyPolicyURL": "https://github.com/openai/community-plugins/blob/main/plugins/phageagent-readonly/README.md#privacy-and-permissions",
+    "defaultPrompt": [
+      "Check the claim that PhageScope v2.2 has 2,576,926 annotated core genomes. Cite the release and explain what the number counts.",
+      "Reconcile the indexed, annotated and mapped record counts in the bundled PhageScope release without using the network."
+    ]
+  }
+}
