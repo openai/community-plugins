@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "OpenClips",
     "shortDescription": "AI video, image and ad studio",
-    "longDescription": "Generate brand-consistent video ads, images, voiceovers and reels from prompts, photos or product links through the hosted OpenClips MCP server. Check exact upfront Credit quotes before any paid render runs, and failed renders refund automatically. Requires an OpenClips account and OAuth sign-in, free to try with ⚡30 on signup.",
+    "longDescription": "Generate brand-consistent video ads, images, voiceovers and reels from prompts, photos or product links through the hosted OpenClips MCP server. You can ask for an exact Credit quote before anything runs. Requests under 500 Credits in total run without a separate question, and larger ones show the price and wait for your approval. Failed renders refund automatically. Requires an OpenClips account and OAuth sign-in.",
     "developerName": "OpenClips",
     "category": "Media & Design",
     "websiteURL": "https://openclips.ai",

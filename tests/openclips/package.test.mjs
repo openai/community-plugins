@@ -75,7 +75,7 @@ test("README documents cold-start prompt, OAuth, Credit quote check, timeout and
   const guide = read("plugins/openclips/README.md");
   assert.ok(guide.includes(manifest.interface.defaultPrompt[0]));
   assert.ok(guide.includes(manifest.interface.defaultPrompt[1]));
-  for (const term of ["https://mcp.openclips.ai", "OAuth", "Credit quote", "times out", "Revoke OAuth access"]) {
+  for (const term of ["https://mcp.openclips.ai", "OAuth", "Credit quote", "times out", "500 Credits", "Sign out of OpenClips"]) {
     assert.ok(guide.includes(term), `README missing expected guidance: ${term}`);
   }
 });
