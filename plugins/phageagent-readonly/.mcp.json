@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "phageagent-readonly": {
+      "command": "node",
+      "args": ["./server.mjs"],
+      "cwd": ".",
+      "env_vars": ["PHAGEAGENT_READONLY_TOKEN"],
+      "tool_timeout_sec": 20
+    }
+  }
+}

@@ -99,6 +99,18 @@
         "authentication": "ON_USE"
       },
       "category": "Developer Tools"
+    },
+    {
+      "name": "phageagent-readonly",
+      "source": {
+        "source": "local",
+        "path": "./plugins/phageagent-readonly"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Research"
     }
   ]
 }
